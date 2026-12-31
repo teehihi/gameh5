@@ -1,0 +1,747 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+(?:-[a-z]+)+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "art": {
+            "type": "object",
+            "properties": {
+              "sheet": {
+                "type": "string",
+                "enum": [
+                  "captains",
+                  "companions",
+                  "allies",
+                  "rites"
+                ]
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "sheet",
+              "column",
+              "row"
+            ],
+            "additionalProperties": false
+          },
+          "faction": {
+            "type": "string",
+            "enum": [
+              "moon",
+              "wild",
+              "sun",
+              "gear"
+            ]
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "common",
+              "rare",
+              "legend"
+            ]
+          },
+          "flavor": {
+            "type": "string",
+            "minLength": 5
+          },
+          "kind": {
+            "type": "string",
+            "const": "unit"
+          },
+          "atk": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3000
+          },
+          "def": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3000
+          },
+          "summon": {
+            "type": "object",
+            "properties": {
+              "normal": {
+                "type": "boolean"
+              },
+              "special": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "spell",
+                  "company",
+                  "guard",
+                  "support",
+                  "outnumbered",
+                  "spent",
+                  "tide",
+                  "injured"
+                ]
+              }
+            },
+            "required": [
+              "normal",
+              "special"
+            ],
+            "additionalProperties": false
+          },
+          "ability": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "string",
+                    "const": "present"
+                  },
+                  "effect": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "aura"
+                      },
+                      "target": {
+                        "type": "string",
+                        "enum": [
+                          "self",
+                          "team",
+                          "others"
+                        ]
+                      },
+                      "scale": {
+                        "type": "string",
+                        "enum": [
+                          "one",
+                          "allies",
+                          "guard",
+                          "spell",
+                          "supports",
+                          "tide",
+                          "alone",
+                          "defending",
+                          "spent"
+                        ]
+                      },
+                      "atk": {
+                        "type": "integer",
+                        "minimum": -1200,
+                        "maximum": 1200
+                      },
+                      "def": {
+                        "type": "integer",
+                        "minimum": -1200,
+                        "maximum": 1200
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "target",
+                      "scale",
+                      "atk",
+                      "def"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "when",
+                  "effect"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "string",
+                    "const": "summoned"
+                  },
+                  "effect": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "gain"
+                      },
+                      "draw": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2
+                      },
+                      "heal": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "draw",
+                      "heal"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "when",
+                  "effect"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "string",
+                    "const": "none"
+                  }
+                },
+                "required": [
+                  "when"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "art",
+          "faction",
+          "rarity",
+          "flavor",
+          "kind",
+          "atk",
+          "def",
+          "summon",
+          "ability"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+(?:-[a-z]+)+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "art": {
+            "type": "object",
+            "properties": {
+              "sheet": {
+                "type": "string",
+                "enum": [
+                  "captains",
+                  "companions",
+                  "allies",
+                  "rites"
+                ]
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "sheet",
+              "column",
+              "row"
+            ],
+            "additionalProperties": false
+          },
+          "faction": {
+            "type": "string",
+            "enum": [
+              "moon",
+              "wild",
+              "sun",
+              "gear"
+            ]
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "common",
+              "rare",
+              "legend"
+            ]
+          },
+          "flavor": {
+            "type": "string",
+            "minLength": 5
+          },
+          "kind": {
+            "type": "string",
+            "const": "spell"
+          },
+          "ability": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "string",
+                    "const": "present"
+                  },
+                  "effect": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "aura"
+                      },
+                      "target": {
+                        "type": "string",
+                        "const": "team"
+                      },
+                      "scale": {
+                        "type": "string",
+                        "enum": [
+                          "one",
+                          "allies",
+                          "guard",
+                          "spell",
+                          "supports",
+                          "tide",
+                          "alone",
+                          "defending",
+                          "spent"
+                        ]
+                      },
+                      "atk": {
+                        "type": "integer",
+                        "minimum": -1200,
+                        "maximum": 1200
+                      },
+                      "def": {
+                        "type": "integer",
+                        "minimum": -1200,
+                        "maximum": 1200
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "target",
+                      "scale",
+                      "atk",
+                      "def"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "when",
+                  "effect"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "string",
+                    "const": "played"
+                  },
+                  "effect": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "const": "gain"
+                          },
+                          "draw": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2
+                          },
+                          "heal": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000
+                          }
+                        },
+                        "required": [
+                          "op",
+                          "draw",
+                          "heal"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "const": "alter"
+                          },
+                          "atk": {
+                            "type": "integer",
+                            "minimum": -1200,
+                            "maximum": 1200
+                          },
+                          "def": {
+                            "type": "integer",
+                            "minimum": -1200,
+                            "maximum": 1200
+                          },
+                          "duration": {
+                            "type": "string",
+                            "enum": [
+                              "turn",
+                              "field"
+                            ]
+                          },
+                          "target": {
+                            "type": "string",
+                            "enum": [
+                              "ally",
+                              "enemy",
+                              "allies"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "op",
+                          "atk",
+                          "def",
+                          "duration",
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "const": "rotate"
+                          },
+                          "target": {
+                            "type": "string",
+                            "const": "enemy"
+                          }
+                        },
+                        "required": [
+                          "op",
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "const": "break"
+                          },
+                          "target": {
+                            "type": "string",
+                            "const": "support"
+                          }
+                        },
+                        "required": [
+                          "op",
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "when",
+                  "effect"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "art",
+          "faction",
+          "rarity",
+          "flavor",
+          "kind",
+          "ability"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+(?:-[a-z]+)+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "art": {
+            "type": "object",
+            "properties": {
+              "sheet": {
+                "type": "string",
+                "enum": [
+                  "captains",
+                  "companions",
+                  "allies",
+                  "rites"
+                ]
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "sheet",
+              "column",
+              "row"
+            ],
+            "additionalProperties": false
+          },
+          "faction": {
+            "type": "string",
+            "enum": [
+              "moon",
+              "wild",
+              "sun",
+              "gear"
+            ]
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "common",
+              "rare",
+              "legend"
+            ]
+          },
+          "flavor": {
+            "type": "string",
+            "minLength": 5
+          },
+          "kind": {
+            "type": "string",
+            "const": "trap"
+          },
+          "ability": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "string",
+                    "enum": [
+                      "attack",
+                      "direct"
+                    ]
+                  },
+                  "effect": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "cancel"
+                      },
+                      "heal": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 3000
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "heal"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "when",
+                  "effect"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "string",
+                    "const": "targeted"
+                  },
+                  "effect": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "alter"
+                      },
+                      "atk": {
+                        "type": "integer",
+                        "minimum": -1200,
+                        "maximum": 1200
+                      },
+                      "def": {
+                        "type": "integer",
+                        "minimum": -1200,
+                        "maximum": 1200
+                      },
+                      "duration": {
+                        "type": "string",
+                        "enum": [
+                          "turn",
+                          "field"
+                        ]
+                      },
+                      "target": {
+                        "type": "string",
+                        "enum": [
+                          "attacker",
+                          "defender"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "atk",
+                      "def",
+                      "duration",
+                      "target"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "when",
+                  "effect"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "string",
+                    "const": "special"
+                  },
+                  "effect": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "const": "rotate"
+                          }
+                        },
+                        "required": [
+                          "op"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "const": "alter"
+                          },
+                          "atk": {
+                            "type": "integer",
+                            "minimum": -1200,
+                            "maximum": 1200
+                          },
+                          "def": {
+                            "type": "integer",
+                            "minimum": -1200,
+                            "maximum": 1200
+                          },
+                          "duration": {
+                            "type": "string",
+                            "enum": [
+                              "turn",
+                              "field"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "op",
+                          "atk",
+                          "def",
+                          "duration"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "when",
+                  "effect"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "art",
+          "faction",
+          "rarity",
+          "flavor",
+          "kind",
+          "ability"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  }
+}

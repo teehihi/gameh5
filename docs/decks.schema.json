@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "faction": {
+        "type": "string",
+        "enum": [
+          "moon",
+          "wild",
+          "sun",
+          "gear"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "style": {
+        "type": "string"
+      },
+      "identity": {
+        "type": "string"
+      },
+      "story": {
+        "type": "string"
+      },
+      "tactic": {
+        "type": "string"
+      },
+      "weakness": {
+        "type": "string"
+      },
+      "combo": {
+        "minItems": 2,
+        "maxItems": 3,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z]+(?:-[a-z]+)+$"
+        }
+      },
+      "cards": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "pattern": "^[a-z]+(?:-[a-z]+)+$"
+        },
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        }
+      }
+    },
+    "required": [
+      "faction",
+      "name",
+      "style",
+      "identity",
+      "story",
+      "tactic",
+      "weakness",
+      "combo",
+      "cards"
+    ],
+    "additionalProperties": false
+  }
+}

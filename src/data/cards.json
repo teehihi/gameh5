@@ -1,0 +1,1069 @@
+[
+  {
+    "id": "moon-mien",
+    "name": "Miên Dệt Nguyệt",
+    "faction": "moon",
+    "rarity": "legend",
+    "art": {
+      "sheet": "captains",
+      "column": 0,
+      "row": 0
+    },
+    "flavor": "Sợi tơ lạc đường rồi cũng tìm được trăng.",
+    "kind": "unit",
+    "atk": 1600,
+    "def": 1300,
+    "summon": {
+      "normal": false,
+      "special": "spell"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "spell",
+        "atk": 200,
+        "def": 0
+      }
+    }
+  },
+  {
+    "id": "moon-dan",
+    "name": "Nhạc Sư Tơ Bạc",
+    "faction": "moon",
+    "rarity": "common",
+    "art": {
+      "sheet": "companions",
+      "column": 0,
+      "row": 0
+    },
+    "flavor": "Dây đàn rung trước khi con sóng đến.",
+    "kind": "unit",
+    "atk": 1200,
+    "def": 1200,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "spell",
+        "atk": 400,
+        "def": 0
+      }
+    }
+  },
+  {
+    "id": "moon-tho",
+    "name": "Thỏ Se Chỉ",
+    "faction": "moon",
+    "rarity": "common",
+    "art": {
+      "sheet": "companions",
+      "column": 0,
+      "row": 1
+    },
+    "flavor": "Hai tai bắt được cả tiếng trăng lên.",
+    "kind": "unit",
+    "atk": 750,
+    "def": 1500,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "summoned",
+      "effect": {
+        "op": "gain",
+        "draw": 0,
+        "heal": 350
+      }
+    }
+  },
+  {
+    "id": "moon-hac",
+    "name": "Hạc Giấy Đêm",
+    "faction": "moon",
+    "rarity": "rare",
+    "art": {
+      "sheet": "companions",
+      "column": 0,
+      "row": 2
+    },
+    "flavor": "Một cánh giấy, một bến về.",
+    "kind": "unit",
+    "atk": 950,
+    "def": 850,
+    "summon": {
+      "normal": true,
+      "special": "spell"
+    },
+    "ability": {
+      "when": "none"
+    }
+  },
+  {
+    "id": "moon-buom",
+    "name": "Ngài Tơ Tím",
+    "faction": "moon",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 0,
+      "row": 0
+    },
+    "flavor": "Khi kén bung, một điều ước rơi ra.",
+    "kind": "unit",
+    "atk": 1050,
+    "def": 1100,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "summoned",
+      "effect": {
+        "op": "gain",
+        "draw": 1,
+        "heal": 0
+      }
+    }
+  },
+  {
+    "id": "moon-an",
+    "name": "Ẩn Sư Bán Diện",
+    "faction": "moon",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 0,
+      "row": 1
+    },
+    "flavor": "Nửa gương mặt còn lại thuộc về thuỷ triều.",
+    "kind": "unit",
+    "atk": 1450,
+    "def": 900,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "none"
+    }
+  },
+  {
+    "id": "moon-suot",
+    "name": "Suốt Tơ Hồng",
+    "faction": "moon",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 0,
+      "row": 2
+    },
+    "flavor": "Nút thắt thu nhỏ cả một cánh buồm.",
+    "kind": "spell",
+    "ability": {
+      "when": "played",
+      "effect": {
+        "op": "alter",
+        "atk": -600,
+        "def": -600,
+        "duration": "turn",
+        "target": "enemy"
+      }
+    }
+  },
+  {
+    "id": "moon-guong",
+    "name": "Gương Nguyệt",
+    "faction": "moon",
+    "rarity": "rare",
+    "art": {
+      "sheet": "rites",
+      "column": 0,
+      "row": 0
+    },
+    "flavor": "Chỉ ánh trăng mới nhìn thấy mọi sợi tơ.",
+    "kind": "spell",
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "team",
+        "scale": "one",
+        "atk": 150,
+        "def": 150
+      }
+    }
+  },
+  {
+    "id": "moon-so",
+    "name": "Sổ Tơ",
+    "faction": "moon",
+    "rarity": "common",
+    "art": {
+      "sheet": "rites",
+      "column": 0,
+      "row": 1
+    },
+    "flavor": "Không ai lạc khi tên mình còn trong sổ.",
+    "kind": "spell",
+    "ability": {
+      "when": "played",
+      "effect": {
+        "op": "gain",
+        "draw": 1,
+        "heal": 250
+      }
+    }
+  },
+  {
+    "id": "moon-luoi",
+    "name": "Lưới Ngân Tuyến",
+    "faction": "moon",
+    "rarity": "rare",
+    "art": {
+      "sheet": "rites",
+      "column": 0,
+      "row": 2
+    },
+    "flavor": "Mỗi lưỡi kiếm đều có một đường chỉ chờ sẵn.",
+    "kind": "trap",
+    "ability": {
+      "when": "targeted",
+      "effect": {
+        "op": "alter",
+        "atk": -600,
+        "def": 0,
+        "duration": "turn",
+        "target": "attacker"
+      }
+    }
+  },
+  {
+    "id": "moon-thuc",
+    "name": "Nguyệt Thực",
+    "faction": "moon",
+    "rarity": "rare",
+    "art": {
+      "sheet": "rites",
+      "column": 0,
+      "row": 3
+    },
+    "flavor": "Vịnh im trong một nhịp thở.",
+    "kind": "trap",
+    "ability": {
+      "when": "attack",
+      "effect": {
+        "op": "cancel",
+        "heal": 0
+      }
+    }
+  },
+  {
+    "id": "wild-loc",
+    "name": "Lộc Vương Vân Đỉnh",
+    "faction": "wild",
+    "rarity": "legend",
+    "art": {
+      "sheet": "captains",
+      "column": 1,
+      "row": 0
+    },
+    "flavor": "Khi rừng rời đất, ngài dẫn đường cho rễ cây.",
+    "kind": "unit",
+    "atk": 1450,
+    "def": 1250,
+    "summon": {
+      "normal": false,
+      "special": "company"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "allies",
+        "atk": 150,
+        "def": 100
+      }
+    }
+  },
+  {
+    "id": "wild-ly",
+    "name": "Hồ Ly Chuông Ngọc",
+    "faction": "wild",
+    "rarity": "rare",
+    "art": {
+      "sheet": "companions",
+      "column": 1,
+      "row": 0
+    },
+    "flavor": "Nó thuộc từng lối tắt giữa những tầng mây.",
+    "kind": "unit",
+    "atk": 800,
+    "def": 950,
+    "summon": {
+      "normal": true,
+      "special": "company"
+    },
+    "ability": {
+      "when": "none"
+    }
+  },
+  {
+    "id": "wild-ho",
+    "name": "Hổ Vân",
+    "faction": "wild",
+    "rarity": "common",
+    "art": {
+      "sheet": "companions",
+      "column": 1,
+      "row": 1
+    },
+    "flavor": "Số vằn trên lưng hổ bằng số bạn đường.",
+    "kind": "unit",
+    "atk": 1350,
+    "def": 1000,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "allies",
+        "atk": 100,
+        "def": 0
+      }
+    }
+  },
+  {
+    "id": "wild-gau",
+    "name": "Gấu Lá Sen",
+    "faction": "wild",
+    "rarity": "common",
+    "art": {
+      "sheet": "companions",
+      "column": 1,
+      "row": 2
+    },
+    "flavor": "Chiếc lá luôn đủ rộng cho hai kẻ trú mưa.",
+    "kind": "unit",
+    "atk": 700,
+    "def": 1600,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "summoned",
+      "effect": {
+        "op": "gain",
+        "draw": 0,
+        "heal": 300
+      }
+    }
+  },
+  {
+    "id": "wild-long",
+    "name": "Long Mộc",
+    "faction": "wild",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 1,
+      "row": 0
+    },
+    "flavor": "Mùa mưa đến trên sống lưng màu ngọc.",
+    "kind": "unit",
+    "atk": 1500,
+    "def": 850,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "none"
+    }
+  },
+  {
+    "id": "wild-cong",
+    "name": "Công Lưu Ly",
+    "faction": "wild",
+    "rarity": "rare",
+    "art": {
+      "sheet": "allies",
+      "column": 1,
+      "row": 1
+    },
+    "flavor": "Mỗi mắt lông soi một người bạn.",
+    "kind": "unit",
+    "atk": 1000,
+    "def": 1200,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "others",
+        "scale": "one",
+        "atk": 200,
+        "def": 100
+      }
+    }
+  },
+  {
+    "id": "wild-sao",
+    "name": "Sáo Gọi Bầy",
+    "faction": "wild",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 1,
+      "row": 2
+    },
+    "flavor": "Từ khe đá đến đỉnh trời, không tiếng gọi nào đơn độc.",
+    "kind": "spell",
+    "ability": {
+      "when": "played",
+      "effect": {
+        "op": "alter",
+        "atk": 300,
+        "def": 0,
+        "duration": "turn",
+        "target": "allies"
+      }
+    }
+  },
+  {
+    "id": "wild-cay",
+    "name": "Cội Mây",
+    "faction": "wild",
+    "rarity": "rare",
+    "art": {
+      "sheet": "rites",
+      "column": 1,
+      "row": 0
+    },
+    "flavor": "Mỗi cành là một cầu cảng trên cao.",
+    "kind": "spell",
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "team",
+        "scale": "one",
+        "atk": 100,
+        "def": 200
+      }
+    }
+  },
+  {
+    "id": "wild-sen",
+    "name": "Sen Mở Sương",
+    "faction": "wild",
+    "rarity": "common",
+    "art": {
+      "sheet": "rites",
+      "column": 1,
+      "row": 1
+    },
+    "flavor": "Mặt trời nhỏ mọc giữa đầm.",
+    "kind": "spell",
+    "ability": {
+      "when": "played",
+      "effect": {
+        "op": "rotate",
+        "target": "enemy"
+      }
+    }
+  },
+  {
+    "id": "wild-gai",
+    "name": "Vòng Mây Gai",
+    "faction": "wild",
+    "rarity": "rare",
+    "art": {
+      "sheet": "rites",
+      "column": 1,
+      "row": 2
+    },
+    "flavor": "Những mầm non luôn biết khi có kẻ lạ.",
+    "kind": "trap",
+    "ability": {
+      "when": "special",
+      "effect": {
+        "op": "rotate"
+      }
+    }
+  },
+  {
+    "id": "wild-mat",
+    "name": "Mắt Rừng",
+    "faction": "wild",
+    "rarity": "common",
+    "art": {
+      "sheet": "rites",
+      "column": 1,
+      "row": 3
+    },
+    "flavor": "Rừng vẫn dõi theo dù cành lá đã rời đi.",
+    "kind": "trap",
+    "ability": {
+      "when": "direct",
+      "effect": {
+        "op": "cancel",
+        "heal": 400
+      }
+    }
+  },
+  {
+    "id": "sun-kha",
+    "name": "Kha Giữ Bình Minh",
+    "faction": "sun",
+    "rarity": "legend",
+    "art": {
+      "sheet": "captains",
+      "column": 2,
+      "row": 0
+    },
+    "flavor": "Còn ai ngoài vịnh, cửa thành còn mở.",
+    "kind": "unit",
+    "atk": 1650,
+    "def": 1400,
+    "summon": {
+      "normal": false,
+      "special": "guard"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "guard",
+        "atk": 150,
+        "def": 100
+      }
+    }
+  },
+  {
+    "id": "sun-khien",
+    "name": "Vệ Binh Khiên Son",
+    "faction": "sun",
+    "rarity": "common",
+    "art": {
+      "sheet": "companions",
+      "column": 2,
+      "row": 0
+    },
+    "flavor": "Trời rực hồng trên mặt khiên.",
+    "kind": "unit",
+    "atk": 800,
+    "def": 1700,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "none"
+    }
+  },
+  {
+    "id": "sun-thuong",
+    "name": "Kỵ Thương",
+    "faction": "sun",
+    "rarity": "common",
+    "art": {
+      "sheet": "companions",
+      "column": 2,
+      "row": 1
+    },
+    "flavor": "Một khoảng hở là đủ cho vó ngựa.",
+    "kind": "unit",
+    "atk": 1350,
+    "def": 1000,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "guard",
+        "atk": 300,
+        "def": 0
+      }
+    }
+  },
+  {
+    "id": "sun-ung",
+    "name": "Ưng Lửa",
+    "faction": "sun",
+    "rarity": "rare",
+    "art": {
+      "sheet": "companions",
+      "column": 2,
+      "row": 2
+    },
+    "flavor": "Bóng lửa đầu tiên trên tường thành.",
+    "kind": "unit",
+    "atk": 950,
+    "def": 800,
+    "summon": {
+      "normal": true,
+      "special": "outnumbered"
+    },
+    "ability": {
+      "when": "none"
+    }
+  },
+  {
+    "id": "sun-cung",
+    "name": "Cung Thủ Nắng",
+    "faction": "sun",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 2,
+      "row": 0
+    },
+    "flavor": "Nàng đo gió bằng nhịp cờ.",
+    "kind": "unit",
+    "atk": 1250,
+    "def": 1200,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "tide",
+        "atk": 200,
+        "def": 200
+      }
+    }
+  },
+  {
+    "id": "sun-bua",
+    "name": "Lão Tướng Búa Đồng",
+    "faction": "sun",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 2,
+      "row": 1
+    },
+    "flavor": "Ông từng dùng chính cây búa này dựng cổng.",
+    "kind": "unit",
+    "atk": 1450,
+    "def": 1350,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "none"
+    }
+  },
+  {
+    "id": "sun-kiem",
+    "name": "Kiếm Ban Mai",
+    "faction": "sun",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 2,
+      "row": 2
+    },
+    "flavor": "Ngọn lửa dẫn đoàn thuyền vượt bình minh.",
+    "kind": "spell",
+    "ability": {
+      "when": "played",
+      "effect": {
+        "op": "alter",
+        "atk": 600,
+        "def": 0,
+        "duration": "turn",
+        "target": "ally"
+      }
+    }
+  },
+  {
+    "id": "sun-thanh",
+    "name": "Lũy Mặt Trời",
+    "faction": "sun",
+    "rarity": "rare",
+    "art": {
+      "sheet": "rites",
+      "column": 2,
+      "row": 0
+    },
+    "flavor": "Trong tường thành còn một vầng dương.",
+    "kind": "spell",
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "team",
+        "scale": "one",
+        "atk": 100,
+        "def": 250
+      }
+    }
+  },
+  {
+    "id": "sun-co",
+    "name": "Cờ Hiệu Phá Vây",
+    "faction": "sun",
+    "rarity": "common",
+    "art": {
+      "sheet": "rites",
+      "column": 2,
+      "row": 1
+    },
+    "flavor": "Dưới dải lụa đỏ, ai cũng tìm được đường về.",
+    "kind": "spell",
+    "ability": {
+      "when": "played",
+      "effect": {
+        "op": "break",
+        "target": "support"
+      }
+    }
+  },
+  {
+    "id": "sun-vom",
+    "name": "Vòm Lửa",
+    "faction": "sun",
+    "rarity": "common",
+    "art": {
+      "sheet": "rites",
+      "column": 2,
+      "row": 2
+    },
+    "flavor": "Bóng tên rụng xuống như tro.",
+    "kind": "trap",
+    "ability": {
+      "when": "direct",
+      "effect": {
+        "op": "cancel",
+        "heal": 400
+      }
+    }
+  },
+  {
+    "id": "sun-su",
+    "name": "Khiên Sư Tử",
+    "faction": "sun",
+    "rarity": "rare",
+    "art": {
+      "sheet": "rites",
+      "column": 2,
+      "row": 3
+    },
+    "flavor": "Sư tử gầm khi lưỡi giáo chạm vành khiên.",
+    "kind": "trap",
+    "ability": {
+      "when": "targeted",
+      "effect": {
+        "op": "alter",
+        "atk": 400,
+        "def": 600,
+        "duration": "turn",
+        "target": "defender"
+      }
+    }
+  },
+  {
+    "id": "gear-khoi",
+    "name": "Hải Khôi Số Chín",
+    "faction": "gear",
+    "rarity": "legend",
+    "art": {
+      "sheet": "captains",
+      "column": 3,
+      "row": 0
+    },
+    "flavor": "Nhịp đầu tiên là tiếng chuông bên trong.",
+    "kind": "unit",
+    "atk": 1500,
+    "def": 1450,
+    "summon": {
+      "normal": false,
+      "special": "support"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "supports",
+        "atk": 150,
+        "def": 0
+      }
+    }
+  },
+  {
+    "id": "gear-rua",
+    "name": "Quy Máy",
+    "faction": "gear",
+    "rarity": "common",
+    "art": {
+      "sheet": "companions",
+      "column": 3,
+      "row": 0
+    },
+    "flavor": "Chiếc mai là ụ tàu nhỏ nhất vịnh.",
+    "kind": "unit",
+    "atk": 900,
+    "def": 1550,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "supports",
+        "atk": 0,
+        "def": 100
+      }
+    }
+  },
+  {
+    "id": "gear-duoi",
+    "name": "Đuối Phản Lực",
+    "faction": "gear",
+    "rarity": "rare",
+    "art": {
+      "sheet": "companions",
+      "column": 3,
+      "row": 1
+    },
+    "flavor": "Một tia lửa sót lại cũng đủ cho nó bay.",
+    "kind": "unit",
+    "atk": 1050,
+    "def": 900,
+    "summon": {
+      "normal": true,
+      "special": "spent"
+    },
+    "ability": {
+      "when": "none"
+    }
+  },
+  {
+    "id": "gear-tho",
+    "name": "Thợ Máy San Hô",
+    "faction": "gear",
+    "rarity": "common",
+    "art": {
+      "sheet": "companions",
+      "column": 3,
+      "row": 2
+    },
+    "flavor": "Mọi con ốc đều có một cái tên.",
+    "kind": "unit",
+    "atk": 1050,
+    "def": 1000,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "summoned",
+      "effect": {
+        "op": "gain",
+        "draw": 1,
+        "heal": 0
+      }
+    }
+  },
+  {
+    "id": "gear-cang",
+    "name": "Càng Kẹp Đồng",
+    "faction": "gear",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 3,
+      "row": 0
+    },
+    "flavor": "Càng siết chặt khi động cơ lên nhịp.",
+    "kind": "unit",
+    "atk": 1350,
+    "def": 950,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "supports",
+        "atk": 150,
+        "def": 0
+      }
+    }
+  },
+  {
+    "id": "gear-den",
+    "name": "Máy Soi Đáy",
+    "faction": "gear",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 3,
+      "row": 1
+    },
+    "flavor": "Đốm sáng cuối cùng giữa biển đen.",
+    "kind": "unit",
+    "atk": 1350,
+    "def": 1250,
+    "summon": {
+      "normal": true,
+      "special": "never"
+    },
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "self",
+        "scale": "alone",
+        "atk": 200,
+        "def": 0
+      }
+    }
+  },
+  {
+    "id": "gear-loi",
+    "name": "Lõi Tăng Áp",
+    "faction": "gear",
+    "rarity": "common",
+    "art": {
+      "sheet": "allies",
+      "column": 3,
+      "row": 2
+    },
+    "flavor": "Trọn công suất, chỉ trong một hơi thở.",
+    "kind": "spell",
+    "ability": {
+      "when": "played",
+      "effect": {
+        "op": "alter",
+        "atk": 650,
+        "def": 0,
+        "duration": "turn",
+        "target": "ally"
+      }
+    }
+  },
+  {
+    "id": "gear-xuong",
+    "name": "Xưởng Nổi",
+    "faction": "gear",
+    "rarity": "rare",
+    "art": {
+      "sheet": "rites",
+      "column": 3,
+      "row": 0
+    },
+    "flavor": "Dòng nước đưa phụ tùng đến tận tay.",
+    "kind": "spell",
+    "ability": {
+      "when": "present",
+      "effect": {
+        "op": "aura",
+        "target": "team",
+        "scale": "one",
+        "atk": 100,
+        "def": 150
+      }
+    }
+  },
+  {
+    "id": "gear-siet",
+    "name": "Siết Khớp",
+    "faction": "gear",
+    "rarity": "common",
+    "art": {
+      "sheet": "rites",
+      "column": 3,
+      "row": 1
+    },
+    "flavor": "Vặn đến khi nghe tiếng chuông.",
+    "kind": "spell",
+    "ability": {
+      "when": "played",
+      "effect": {
+        "op": "alter",
+        "atk": 250,
+        "def": 250,
+        "duration": "field",
+        "target": "ally"
+      }
+    }
+  },
+  {
+    "id": "gear-neo",
+    "name": "Xoáy Neo",
+    "faction": "gear",
+    "rarity": "rare",
+    "art": {
+      "sheet": "rites",
+      "column": 3,
+      "row": 2
+    },
+    "flavor": "Sợi xích rời mỏ neo trong ánh chớp.",
+    "kind": "trap",
+    "ability": {
+      "when": "attack",
+      "effect": {
+        "op": "cancel",
+        "heal": 0
+      }
+    }
+  },
+  {
+    "id": "gear-xich",
+    "name": "Xích Quá Tải",
+    "faction": "gear",
+    "rarity": "rare",
+    "art": {
+      "sheet": "rites",
+      "column": 3,
+      "row": 3
+    },
+    "flavor": "Nước tràn vào từng khớp nối.",
+    "kind": "trap",
+    "ability": {
+      "when": "special",
+      "effect": {
+        "op": "alter",
+        "atk": -450,
+        "def": -450,
+        "duration": "field"
+      }
+    }
+  }
+]

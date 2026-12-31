@@ -1,0 +1,110 @@
+[
+  {
+    "faction": "moon",
+    "name": "Dệt Trăng",
+    "style": "Phù thủy",
+    "identity": "Phép thuật · Kiểm soát",
+    "story": "Miên chăng tơ qua hai đầu vịnh để vá lại vầng trăng vỡ. Mỗi nút thắt giữ một ký ức của người đi biển.",
+    "tactic": "Dùng Sổ Tơ rút bài để mở đường gọi Miên. Đặt Miên vào Cột Triều và giữ Hạc Giấy cho đợt công tiếp theo.",
+    "weakness": "Phụ thuộc bài phép. Phá Gương Nguyệt và ép các pháp sư yếu DEF đổi thế trước khi Miên xuất hiện.",
+    "combo": [
+      "moon-so",
+      "moon-mien",
+      "moon-hac"
+    ],
+    "cards": {
+      "moon-mien": 2,
+      "moon-dan": 3,
+      "moon-tho": 2,
+      "moon-hac": 2,
+      "moon-buom": 2,
+      "moon-an": 2,
+      "moon-suot": 2,
+      "moon-guong": 2,
+      "moon-so": 3,
+      "moon-luoi": 2,
+      "moon-thuc": 2
+    }
+  },
+  {
+    "faction": "wild",
+    "name": "Vân Lộc",
+    "style": "Linh thú",
+    "identity": "Triệu hồi · Hợp lực",
+    "story": "Khi biển dâng qua tán cổ thụ, chuông ngọc của Linh Lộc gọi muôn thú vượt mây, gieo những khu rừng lên đảo mới.",
+    "tactic": "Gọi Hổ Vân, thêm Hồ Ly rồi gọi Linh Lộc. Đồng đội càng đông, đàn thú càng mạnh. Canh ô sáng cho mũi công.",
+    "weakness": "Dễ hụt tài nguyên khi mất cả đàn. Hạ Hồ Ly và các thú hỗ trợ trước để giảm sức mạnh chủ lực.",
+    "combo": [
+      "wild-ho",
+      "wild-ly",
+      "wild-loc"
+    ],
+    "cards": {
+      "wild-loc": 2,
+      "wild-ly": 3,
+      "wild-ho": 3,
+      "wild-gau": 2,
+      "wild-long": 2,
+      "wild-cong": 2,
+      "wild-sao": 2,
+      "wild-cay": 2,
+      "wild-sen": 2,
+      "wild-gai": 2,
+      "wild-mat": 2
+    }
+  },
+  {
+    "faction": "sun",
+    "name": "Nhật Vệ",
+    "style": "Kỵ sĩ",
+    "identity": "Phòng thủ · Phản công",
+    "story": "Thành Bình Minh đúc cánh cửa từ những lá chắn đầu tiên. Kha gác cổng phía đông, đợi chiếc thuyền cuối cùng qua vịnh.",
+    "tactic": "Đặt Vệ Binh Khiên Son ở thế thủ để gọi Kha. Dành Kiếm Ban Mai cho lượt phản công khi Cột Triều trở lại.",
+    "weakness": "Đội hình cần một quân phòng thủ. Bẻ tư thế hoặc giảm DEF trước khi công, dụ bẫy bằng đòn nhỏ.",
+    "combo": [
+      "sun-khien",
+      "sun-kha",
+      "sun-kiem"
+    ],
+    "cards": {
+      "sun-kha": 2,
+      "sun-khien": 3,
+      "sun-thuong": 3,
+      "sun-ung": 2,
+      "sun-cung": 2,
+      "sun-bua": 2,
+      "sun-kiem": 2,
+      "sun-thanh": 2,
+      "sun-co": 2,
+      "sun-vom": 2,
+      "sun-su": 2
+    }
+  },
+  {
+    "faction": "gear",
+    "name": "Hải Cơ",
+    "style": "Cơ giới",
+    "identity": "Lắp ráp · Nâng cấp",
+    "story": "Thợ lặn vớt chuông đồng từ đáy vịnh và lắp vào lồng ngực máy. Từ đêm đó, Hải Khôi nghe được tiếng của tàu chìm.",
+    "tactic": "Đặt Xưởng Nổi hoặc một bẫy để gọi Hải Khôi. Gắn Siết Khớp lên máy còn sống lâu và dự trữ một ô hậu tuyến.",
+    "weakness": "Phụ thuộc ô phép và bẫy. Phá hạ tầng trước khi công hoặc đánh vào máy yếu khi bẫy vừa rời sân.",
+    "combo": [
+      "gear-xuong",
+      "gear-khoi",
+      "gear-siet"
+    ],
+    "cards": {
+      "gear-khoi": 2,
+      "gear-rua": 3,
+      "gear-duoi": 2,
+      "gear-tho": 3,
+      "gear-cang": 2,
+      "gear-den": 2,
+      "gear-loi": 2,
+      "gear-xuong": 2,
+      "gear-siet": 2,
+      "gear-neo": 2,
+      "gear-xich": 2
+    }
+  }
+]
