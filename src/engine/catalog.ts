@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import rawCards from '../data/cards.json'
-import rawDecks from '../data/decks.json'
+import rawCards from '../data/cards.json' with { type: 'json' }
+import rawDecks from '../data/decks.json' with { type: 'json' }
 
 export const factions = ['moon', 'wild', 'sun', 'gear'] as const
 export const DECK_SIZE = 24

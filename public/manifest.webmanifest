@@ -1,0 +1,17 @@
+{
+  "name": "Đấu bài chiến thuật 1v1",
+  "short_name": "Đấu bài",
+  "description": "Bốn phe trên quần đảo trôi. Đấu với máy ngay cả khi ngoại tuyến.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "lang": "vi",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#071326",
+  "theme_color": "#071326",
+  "icons": [
+    {"src":"./ui/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./ui/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

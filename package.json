@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run tests",
-    "test:e2e": "playwright test",
+    "test:e2e": "npm run build && playwright test",
     "balance": "tsx scripts/balance.ts",
     "validate": "tsx scripts/validate.ts",
     "check": "npm run lint && npm run validate && npm test && npm run build"
