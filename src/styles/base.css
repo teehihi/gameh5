@@ -234,7 +234,17 @@ button {
   transform: translate(-50%, -50%) scale(1.016);
   background-repeat: no-repeat;
 }
+.art.companions > i {
+  background-image: url('/art/companions.webp');
+}
+.art.allies > i {
+  background-image: url('/art/allies.webp');
+}
+.art.rites > i {
+  background-image: url('/art/rites.webp');
+}
 .art.captains > i {
+  background-image: url('/art/captains.webp');
   width: max(100cqw, 37.5cqh);
   height: max(266.6667cqw, 100cqh);
   transform: translate(-50%, -28%) scale(1.02);

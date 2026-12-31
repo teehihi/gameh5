@@ -8,11 +8,11 @@ export const button = (page: Page, name: string) => page.getByRole('button', { n
 export const zone = (page: Page, id: string) => page.locator('[data-zone="' + id + '"]')
 export const press = async (el: Locator) => (test.info().project.use.hasTouch ? el.tap() : el.click())
 
-export async function start(page: Page, me: Faction, opponent: Faction, seed: number) {
+export async function start(page: Page, me: Faction, opponent: Faction, seed: number, entry = './') {
   await page.addInitScript((n) => {
     Math.random = () => n / 4294967296
   }, seed)
-  await page.goto('./', { waitUntil: 'load' })
+  await page.goto(entry, { waitUntil: 'load' })
   await press(button(page, 'Tắt âm thanh'))
   await press(button(page, 'Chọn ' + schools[me].name))
   await press(button(page, 'Thiết lập trận đấu'))

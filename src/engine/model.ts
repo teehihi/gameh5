@@ -14,7 +14,7 @@ export type Unit = Instance & {
   entered: number
   rotated: number
   attacked: number
-  modifiers: Alter[]
+  modifiers: (Alter & { source: string })[]
 }
 export type Support = Instance & { placed: number }
 export interface Player {

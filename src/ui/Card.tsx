@@ -35,7 +35,7 @@ export function Tile({ card, hand = false, count }: { card: Card; hand?: boolean
         <Art card={card} />
       </span>
       <span className="tile-shadow" />
-      <span className="tile-frame" style={{ backgroundImage: 'url(./ui/frame-' + kind + '.svg)' }} />
+      <span className="tile-frame" />
       <span className="type-badge" aria-label={cardType(card)}>
         <Mark name={kind} />
       </span>
@@ -89,8 +89,14 @@ export function CardRules({ card }: { card: Card }) {
   )
 }
 
-type DetailProps = { ids: string[]; start?: number; close: () => void; footer?: (c: Card) => ReactNode }
-export function CardDetail({ ids, start = 0, close, footer }: DetailProps) {
+type DetailProps = {
+  ids: string[]
+  start?: number
+  close: () => void
+  footer?: (c: Card) => ReactNode
+  liveStats?: ReactNode
+}
+export function CardDetail({ ids, start = 0, close, footer, liveStats }: DetailProps) {
   const [index, setIndex] = useState(start)
   const card = catalog[ids[index]]
   const count = ids.length
@@ -116,18 +122,19 @@ export function CardDetail({ ids, start = 0, close, footer }: DetailProps) {
             <span className={card.rarity}>{rarityText[card.rarity]}</span>
           </div>
           <h3>{card.name}</h3>
-          {card.kind === 'unit' && (
-            <div className="detail-stats">
-              <span>
-                <Mark name="atk" />
-                ATK <b>{card.atk}</b>
-              </span>
-              <span>
-                <Mark name="def" />
-                DEF <b>{card.def}</b>
-              </span>
-            </div>
-          )}
+          {liveStats ??
+            (card.kind === 'unit' && (
+              <div className="detail-stats">
+                <span>
+                  <Mark name="atk" />
+                  ATK <b>{card.atk}</b>
+                </span>
+                <span>
+                  <Mark name="def" />
+                  DEF <b>{card.def}</b>
+                </span>
+              </div>
+            ))}
           <div className="rules">
             <CardRules card={card} />
           </div>

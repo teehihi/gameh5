@@ -16,6 +16,7 @@ describe('combat matrix', () => {
     const value = stance === 'attack' ? stats(s, 1, 2).atk : stats(s, 1, 2).def
     s.players[0].field[0]!.modifiers.push({
       op: 'alter',
+      source: 'fixture',
       atk: value + diff - stats(s, 0, 0).atk,
       def: 0,
       duration: 'turn',

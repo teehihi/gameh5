@@ -42,5 +42,8 @@ if (process.env.CAPTURE) {
     if (!(await page.locator('.ranks.s0 .focused').count())) await press(zone(page, 'unit-0-0'))
     await expect(page.locator('.forecast').first()).toBeVisible()
     await shot('target')
+    await click('Xem chi tiết')
+    await expect(page.locator('.live-stats')).toBeVisible()
+    await shot('stats')
   })
 }

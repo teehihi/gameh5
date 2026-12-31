@@ -33,7 +33,7 @@ export function Header({
   return (
     <header className="main-header">
       <nav>
-        <img src="./ui/compass.svg" width="58" height="58" className="compass" alt="" />
+        <span aria-hidden="true" className="compass" />
         <i className="nav-sep" />
         {(
           [

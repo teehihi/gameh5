@@ -49,6 +49,15 @@
   background-size: 100% 100%;
   z-index: 3;
 }
+.tile.unit .tile-frame {
+  background-image: url('/ui/frame-unit.svg');
+}
+.tile.spell .tile-frame {
+  background-image: url('/ui/frame-spell.svg');
+}
+.tile.trap .tile-frame {
+  background-image: url('/ui/frame-trap.svg');
+}
 .tile-shadow {
   background:
     linear-gradient(transparent 36%, #040c191d 48%, #030917c9 63%, #091323f5 75%, #08101fff 98%),
@@ -592,6 +601,34 @@
 .detail-stats b {
   font-size: 1.25em;
   color: #fff;
+}
+.live-stats {
+  width: 100%;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  color: #e2ecfa;
+  border-collapse: collapse;
+}
+.live-stats th,
+.live-stats td {
+  padding: 0.2em 0.36em;
+  font-weight: 500;
+  text-align: right;
+}
+.live-stats th:first-child {
+  text-align: left;
+}
+.live-stats thead,
+.live-stats small {
+  color: #b2c8e1;
+}
+.live-stats tbody {
+  background-color: #06142577;
+}
+.live-stats tfoot {
+  border-top: 1px solid var(--accent);
+  font-size: 1.1em;
+  color: var(--warm);
 }
 .rules {
   border-top: 1px solid #afc0d036;

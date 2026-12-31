@@ -114,6 +114,14 @@ export function Log({ entries, compact = false }: { entries: Entry[]; compact?: 
 
 export function Info({ match: s, selected: item, pick, overlay, options }: BoardProps) {
   const card = selectedCard(s, item)
+  const details = () => {
+    if (card)
+      overlay({
+        kind: 'card',
+        id: card.id,
+        field: item?.kind === 'unit' ? { seat: item.owner, lane: item.lane } : undefined,
+      })
+  }
   const hero = item?.kind === 'unit' ? s.players[item.owner].field[item.lane] : null
   const values =
     item?.kind === 'unit' && hero
@@ -151,11 +159,7 @@ export function Info({ match: s, selected: item, pick, overlay, options }: Board
           {card ? (
             <>
               <div className="readout-top">
-                <button
-                  className="zoom"
-                  aria-label="Phóng to lá bài"
-                  onClick={() => overlay({ kind: 'card', id: card.id })}
-                >
+                <button className="zoom" aria-label="Phóng to lá bài" onClick={details}>
                   <Art card={card} />
                   <Eye />
                 </button>
@@ -181,7 +185,7 @@ export function Info({ match: s, selected: item, pick, overlay, options }: Board
                   Đang đặt úp
                 </span>
               )}
-              <button className="detail-open" onClick={() => overlay({ kind: 'card', id: card.id })}>
+              <button className="detail-open" onClick={details}>
                 <Eye />
                 Xem chi tiết
               </button>

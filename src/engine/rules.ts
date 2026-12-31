@@ -72,19 +72,28 @@ function factor(s: Match, owner: Seat, lane: number, scale: Aura['scale']) {
   }
 }
 
-// Recompute from the visible board, never mutate printed values or recursively invoke auras.
-export function stats(s: Match, owner: Seat, lane: number) {
+type StatPart = {
+  kind: 'tide' | 'turn' | 'field' | 'present' | 'minimum'
+  source?: string
+  atk: number
+  def: number
+}
+// The detailed view and combat use exactly the same calculation. Only allocate
+// a breakdown for a player who requests one, never for the AI simulation.
+function computeStats(s: Match, owner: Seat, lane: number, parts?: StatPart[]) {
   const p = s.players[owner],
     u = p.field[lane]
   if (!u) throw new Error('Ô trống.')
   const c = catalog[u.id]
   if (c.kind !== 'unit') throw new Error('Sai loại quái.')
   const bonus = tide(s.turn) === lane ? TIDE_BONUS : 0
+  if (bonus) parts?.push({ kind: 'tide', atk: bonus, def: bonus })
   let atk = c.atk + bonus,
     def = c.def + bonus
   for (const mod of u.modifiers) {
     atk += mod.atk
     def += mod.def
+    parts?.push({ kind: mod.duration, source: mod.source, atk: mod.atk, def: mod.def })
   }
   for (const source of [...p.field, ...p.back]) {
     if (!source) continue
@@ -96,8 +105,17 @@ export function stats(s: Match, owner: Seat, lane: number) {
     const n = factor(s, owner, lane, a.scale)
     atk += a.atk * n
     def += a.def * n
+    if (n) parts?.push({ kind: 'present', source: source.id, atk: a.atk * n, def: a.def * n })
   }
+  if (atk < 0 || def < 0)
+    parts?.push({ kind: 'minimum', atk: Math.max(0, -atk), def: Math.max(0, -def) })
   return { atk: Math.max(0, atk), def: Math.max(0, def) }
+}
+
+export const stats = (s: Match, owner: Seat, lane: number) => computeStats(s, owner, lane)
+export function explainStats(s: Match, owner: Seat, lane: number) {
+  const parts: StatPart[] = []
+  return { ...computeStats(s, owner, lane, parts), parts }
 }
 
 export const nextStance = (u: Unit) => (u.stance === 'attack' ? 'defense' : 'attack')

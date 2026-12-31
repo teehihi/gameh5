@@ -142,9 +142,9 @@ function damage(s: Match, seat: Seat, amount: number) {
   emit(s, seat, 'damage', 'Mất ' + value + ' LP, còn ' + p.lp + '.', { amount: value })
   if (!p.lp) finish(s, seat, 'lp')
 }
-function change(s: Match, seat: Seat, lane: number, mod: Alter) {
+function change(s: Match, seat: Seat, lane: number, mod: Alter, source: string) {
   const u = s.players[seat].field[lane]!
-  u.modifiers.push({ op: 'alter', atk: mod.atk, def: mod.def, duration: mod.duration })
+  u.modifiers.push({ op: 'alter', atk: mod.atk, def: mod.def, duration: mod.duration, source })
   const sign = (n: number) => (n > 0 ? '+' + n : String(n))
   const parts = [mod.atk ? sign(mod.atk) + ' ATK' : '', mod.def ? sign(mod.def) + ' DEF' : ''].filter(
     Boolean,
@@ -206,7 +206,7 @@ function trigger(s: Match, seat: Seat, eligible: (a: Trap['ability']) => boolean
   if (!trap) return null
   emit(s, seat, 'trap', 'Lật ' + trap.name + '.', { slot: index, card: trap.id })
   removeSupport(s, seat, index, false)
-  return trap.ability
+  return trap
 }
 
 function gain(s: Match, seat: Seat, e: { draw: number; heal: number }) {
@@ -236,14 +236,15 @@ function onSummon(s: Match, move: Extract<HandMove, { type: 'summon' }>, instanc
   )
   if (c.ability.when === 'summoned') gain(s, seat, c.ability.effect)
   if (mode !== 'special' || s.result) return
-  const a = trigger(
+  const trap = trigger(
     s,
     other(seat),
     (a) => a.when === 'special' && (a.effect.op !== 'rotate' || stance === 'attack'),
   )
-  if (a?.when === 'special') {
+  if (trap?.ability.when === 'special') {
+    const a = trap.ability
     if (a.effect.op === 'rotate') rotate(s, seat, lane)
-    else change(s, seat, lane, a.effect)
+    else change(s, seat, lane, a.effect, trap.id)
   }
 }
 
@@ -278,9 +279,9 @@ function playFromHand(s: Match, move: HandMove) {
     case 'alter':
       if (e.target === 'allies') {
         p.field.forEach((u, lane) => {
-          if (u) change(s, seat, lane, e)
+          if (u) change(s, seat, lane, e, c.id)
         })
-      } else change(s, e.target === 'ally' ? seat : foe, move.target!, e)
+      } else change(s, e.target === 'ally' ? seat : foe, move.target!, e, c.id)
   }
 }
 
@@ -298,15 +299,20 @@ function strike(s: Match, lane: number, target: number | null) {
     name + (defender ? ' đánh ' + catalog[defender.id].name : ' tấn công trực tiếp') + '.',
     { lane, target, card: attacker.id },
   )
-  const a = trigger(s, foe, (a) => a.when === 'attack' || a.when === (defender ? 'targeted' : 'direct'))
+  const trap = trigger(
+    s,
+    foe,
+    (a) => a.when === 'attack' || a.when === (defender ? 'targeted' : 'direct'),
+  )
+  const a = trap?.ability
   if (a?.when === 'direct' || a?.when === 'attack') {
     emit(s, foe, 'cancel', 'Chặn đòn đánh.')
     heal(s, foe, a.effect.heal)
     return
   }
-  if (a?.when === 'targeted') {
+  if (trap && a?.when === 'targeted') {
     const toSelf = a.effect.target === 'defender'
-    change(s, toSelf ? foe : seat, toSelf ? target! : lane, a.effect)
+    change(s, toSelf ? foe : seat, toSelf ? target! : lane, a.effect, trap.id)
   }
 
   // Read both numbers once, after the reaction and before either unit leaves.

@@ -17,6 +17,8 @@
   gap: clamp(8px, 1.3vw, 24px);
 }
 .compass {
+  display: block;
+  background: url('/ui/compass.svg') center/contain no-repeat;
   height: 70%;
   width: auto;
   aspect-ratio: 1;

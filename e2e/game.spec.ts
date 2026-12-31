@@ -1,5 +1,7 @@
 import { test, expect, button, press, start, through, zone } from './driver'
 import { type Page } from '@playwright/test'
+import { pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
 
 const errors = new WeakMap<Page, string[]>()
 test.beforeEach(({ page }) => {
@@ -95,6 +97,53 @@ test('offers guard choice, concealed trap, pause, history and surrender', async 
   await expect(page.getByRole('heading', { name: 'Thất bại' })).toBeVisible()
   await press(button(page, 'Về sảnh'))
   await expect(button(page, 'Vào trận')).toBeVisible()
+})
+
+test('going second draws once, exposes two traps separately and explains live ATK and DEF', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Math.random = () => 42 / 4294967296
+  })
+  const click = (name: string) => press(button(page, name))
+  await page.goto('./')
+  await click('Thiết lập trận đấu')
+  await click('Hải Cơ')
+  await click('Máy')
+  await click('Nhanh ×2')
+  await click('Xác nhận')
+  await click('Vào trận')
+  await expect(page.locator('.phase small')).toHaveText('Lượt 2', { timeout: 15000 })
+  await expect(page.locator('.hand-card')).toHaveCount(6)
+  await expect(zone(page, 'deck-0').locator('b')).toHaveText('18')
+  await expect(page.locator('.s1 .facedown')).toHaveCount(2)
+  await expect(
+    page.getByRole('button', { name: /Cột Triều phải cộng 200, tiếp theo trái/ }),
+  ).toBeVisible()
+  await click('Miên Dệt Nguyệt')
+  await expect(page.locator('.action-text')).toContainText('Đã dùng phép')
+  await click('Sổ Tơ')
+  await click('Dùng phép')
+  await click('Miên Dệt Nguyệt')
+  await press(zone(page, 'unit-0-2'))
+  await expect(page.locator('.s1 .facedown')).toHaveCount(1)
+  await expect(page.locator('.normal-state')).toContainText('Còn 1 lần gọi thường')
+  await press(zone(page, 'unit-0-2'))
+  await click('Xem chi tiết')
+  const table = page.getByRole('table', { name: 'Chỉ số trên sân' })
+  await expect(table).toContainText('Cột Triều')
+  await expect(table).toContainText('Xích Quá Tải')
+  await expect(table).not.toContainText('Xoáy Neo')
+  await expect(table.locator('tfoot td')).toHaveText(['1550', '1050'])
+  await click('Đóng')
+  await click('Chiến đấu')
+  await press(zone(page, 'unit-1-2'))
+  await expect(page.locator('.s1 .facedown')).toHaveCount(0)
+  await expect(page.locator('.life.s0 .lp b')).toHaveText('4000')
+  await expect(page.locator('.ranks.s0 .spent-label')).toBeVisible()
+  await click('Nhật ký trận đấu')
+  await expect(page.locator('dialog .feed .trap')).toHaveCount(2)
+  await expect(page.locator('dialog .feed')).toContainText('Chặn đòn đánh.')
 })
 
 test('handles a real pointer drag and rejects a wrong row', async ({ page }, info) => {
@@ -196,5 +245,53 @@ test('reopens cached production game offline with all card artwork', async ({
   await press(button(page, 'Đấu trường'))
   await press(button(page, 'Vào trận'))
   await expect(page.locator('.hand-card')).toHaveCount(5)
+  await context.setOffline(false)
+})
+
+test('plays a full match directly from the standalone file with no network', async ({
+  page,
+  context,
+  browserName,
+}) => {
+  test.skip(!!process.env.DEV_SERVER, 'requires the standalone production build')
+  const file = pathToFileURL(resolve('dist/gameh5-offline.html')).href
+  const extra: string[] = []
+  page.on('request', (request) => {
+    const url = request.url()
+    if (url !== file && !url.startsWith('data:')) extra.push(url.slice(0, 120))
+  })
+  // WebKit's offline emulator rejects even a blank file:// navigation. Block
+  // HTTP(S) for that navigation, then use the offline flag during gameplay.
+  if (browserName === 'webkit') await context.route(/^https?:\/\//, (route) => route.abort())
+  else await context.setOffline(true)
+  const s = await start(page, 'wild', 'gear', 178, file)
+  if (browserName === 'webkit') await context.setOffline(true)
+  const artwork = await page.evaluate(async () => {
+    const urls = new Set(
+      [...document.querySelectorAll('.art > i, .tile-frame, .harbor, .sea-chart, .card-back')]
+        .map((el) => getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)/)?.[1])
+        .filter((url): url is string => !!url),
+    )
+    for (const url of urls) {
+      if (!url.startsWith('data:image/')) throw new Error('External image')
+      const img = new Image()
+      img.src = url
+      await img.decode()
+    }
+    await document.fonts.ready
+    return urls.size
+  })
+  expect(artwork).toBeGreaterThanOrEqual(6)
+  await expect
+    .poll(() =>
+      page
+        .locator('svg.mark use')
+        .first()
+        .evaluate((el) => (el as SVGUseElement).getBBox().width),
+    )
+    .toBeGreaterThan(0)
+  const done = await through(page, s)
+  expect(done.result?.winner).toBe(0)
+  expect(extra).toEqual([])
   await context.setOffline(false)
 })

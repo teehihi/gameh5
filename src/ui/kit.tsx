@@ -3,10 +3,11 @@ import { X, Maximize, Minimize, Volume2, VolumeX, CircleHelp } from 'lucide-reac
 import { type Card, type Faction, cards } from '../engine/catalog'
 
 type Sigil = Faction | Card['kind'] | 'atk' | 'def' | 'rare' | 'tide' | 'buried'
+const marks = document.documentElement.hasAttribute('data-portable') ? '#' : './ui/marks.svg#'
 export function Mark({ name, className = '' }: { name: Sigil; className?: string }) {
   return (
     <svg aria-hidden="true" className={'mark ' + className} viewBox="0 0 64 64">
-      <use href={'./ui/marks.svg#' + name} />
+      <use href={marks + name} />
     </svg>
   )
 }
@@ -15,7 +16,6 @@ export function Art({ card, poster = false }: { card: Card; poster?: boolean }) 
   const { sheet, column, row } = card.art
   const rows = { captains: 1, companions: 3, allies: 3, rites: 4 }[sheet]
   const style: CSSProperties = {
-    backgroundImage: 'url(./art/' + sheet + '.webp)',
     backgroundSize: '400% ' + rows * 100 + '%',
     backgroundPosition: (column / 3) * 100 + '% ' + (rows === 1 ? 0 : (100 * row) / (rows - 1)) + '%',
   }

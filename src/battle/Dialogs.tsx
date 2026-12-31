@@ -12,13 +12,59 @@ import {
   CircleHelp,
 } from 'lucide-react'
 import { schools, catalog } from '../engine/catalog'
-import type { Match } from '../engine/model'
+import type { Match, Seat } from '../engine/model'
+import { explainStats } from '../engine/rules'
 import { CardDetail, Tile } from '../ui/Card'
 import { Guide } from '../ui/Guide'
 import { Flourish, Modal, Portrait } from '../ui/kit'
 import { MatchHistory } from './Hud'
 import { type Overlay } from './selection'
 import type { Settings } from '../ui/preferences'
+
+function LiveStats({ s, seat, lane }: { s: Match; seat: Seat; lane: number }) {
+  const unit = s.players[seat].field[lane]
+  if (!unit) return null
+  const c = catalog[unit.id]
+  if (c.kind !== 'unit') return null
+  const { atk, def, parts } = explainStats(s, seat, lane)
+  const signed = (n: number) => (n === 0 ? '—' : n > 0 ? '+' + n : '−' + Math.abs(n))
+  return (
+    <table className="live-stats" aria-label="Chỉ số trên sân">
+      <thead>
+        <tr>
+          <th>Nguồn</th>
+          <th>ATK</th>
+          <th>DEF</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">In trên lá</th>
+          <td>{c.atk}</td>
+          <td>{c.def}</td>
+        </tr>
+        {parts.map((p, i) => (
+          <tr key={i}>
+            <th scope="row">
+              {p.source ? catalog[p.source].name : p.kind === 'tide' ? 'Cột Triều' : 'Tối thiểu 0'}
+              {p.kind === 'turn' && <small> · hết lượt</small>}
+              {p.kind === 'field' && <small> · đến khi rời sân</small>}
+            </th>
+            <td>{signed(p.atk)}</td>
+            <td>{signed(p.def)}</td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">Trên sân</th>
+          <td>{atk}</td>
+          <td>{def}</td>
+        </tr>
+      </tfoot>
+    </table>
+  )
+}
 
 type Actions = {
   match: Match
@@ -47,7 +93,14 @@ export function More({ match: s, modal, show, pickCard, settings, update, resign
         {detail && <CardDetail ids={[detail]} close={() => setDetail(null)} />}
       </Modal>
     )
-  if (modal.kind === 'card') return <CardDetail ids={[modal.id]} close={close} />
+  if (modal.kind === 'card')
+    return (
+      <CardDetail
+        ids={[modal.id]}
+        close={close}
+        liveStats={modal.field && <LiveStats s={s} {...modal.field} />}
+      />
+    )
   if (modal.kind === 'hand' || modal.kind === 'grave') {
     const hand = modal.kind === 'hand'
     const cards = modal.kind === 'grave' ? [...s.players[modal.seat].grave].reverse() : s.players[0].hand

@@ -8,7 +8,7 @@ export type Selection =
   | { kind: 'support'; owner: Seat; slot: number }
 export type Overlay =
   | { kind: 'pause' | 'tide' | 'help' | 'history' | 'surrender' | 'end' | 'hand' }
-  | { kind: 'card'; id: string }
+  | { kind: 'card'; id: string; field?: { seat: Seat; lane: number } }
   | { kind: 'grave'; seat: Seat }
 
 export const selectHand = (moves: HandMove[], uid: number): Selection => ({
