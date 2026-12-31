@@ -1,27 +1,87 @@
 # Game H5 · Đấu bài chiến thuật 1v1
 
-Prototype web tiếng Việt, tên thương mại đang để mở. Bốn phe tranh quyền dẫn đường cho đoàn thuyền giữa một quần đảo trôi. Cột Triều dịch chuyển mỗi lượt, tăng 200 ATK và DEF cho cả hai phe ở vị trí sáng.
+Bản chơi thử tiếng Việt cho máy tính và điện thoại ngang. Chọn một trong bốn phe trên quần đảo trôi, chỉnh bộ 24 lá rồi đấu với máy. Mỗi lượt, một **Cột Triều** sáng lên và tăng 200 ATK lẫn DEF cho quân ở đó của cả hai bên. Bạn có thể lấy lợi thế ngay hoặc đặt quân thủ vào cột sẽ sáng khi đối thủ hành động.
 
-## Dữ liệu
+![Nhật Vệ gặp Vân Lộc ở lượt 5](docs/screenshots/battle.jpg)
 
-Với Node.js 22.16+ hoặc 24 LTS, chạy `npm ci` rồi `npm run validate`. Có 44 mẫu lá và 4 bộ khởi đầu, mỗi bộ 24 lá. Schema Zod trong `src/engine/catalog.ts` kiểm tra dữ liệu khi nạp. Chạy `npm run validate -- --export` để cập nhật bản JSON Schema trong `docs`.
+[Tải mã nguồn ZIP](https://github.com/teehihi/gameh5/archive/refs/heads/main.zip) · [Luật và sơ đồ lượt](docs/game-design.md) · [Danh mục 44 mẫu](docs/card-list.md) · [Kết quả kiểm thử](docs/testing.md)
 
-## Tiến độ
+## Chạy trên máy
 
-- [x] Dữ liệu thẻ, bộ khởi đầu, hình minh họa và kiểm tra schema
-- [x] Luật thuần TypeScript, đối thủ máy, kiểm thử và cân bằng
-- [x] Sàn đấu, bộ sưu tập, xây bài, hướng dẫn, PWA
-- [ ] Kiểm thử trình duyệt, tài liệu thiết kế, ảnh desktop và mobile
-
-## Chơi thử
+Dùng Node.js 24 hoặc Node.js 22 từ 22.16, kèm npm. Thực hiện từ thư mục chứa `package.json`. Nếu đã tải ZIP, giải nén và bỏ qua hai lệnh đầu.
 
 ```sh
+git clone https://github.com/teehihi/gameh5.git
+cd gameh5
 npm ci
 npm run dev
 ```
 
-Mở địa chỉ Vite hiện trong terminal. Chọn bộ, vào trận và chạm lá có viền sáng. Chọn tư thế rồi chọn ô, hoặc kéo trực tiếp lên sân. Dùng Hướng dẫn để xem các bước. Từ lượt 2, chọn Chiến đấu rồi chọn quái tấn công và mục tiêu. Khi sân địch trống ở lượt 2, chỉ quái tại Cột Triều đánh trực tiếp được. Từ lượt 3, mọi quái thế công đều có thể đánh trực tiếp nếu sân địch trống.
+Mở địa chỉ Vite in trong terminal, thường là `http://localhost:5173/`. Không cần tài khoản, khóa API hay máy chủ trò chơi.
 
-Chạy `npm run check` để kiểm tra dữ liệu, luật, lint, TypeScript và build. Cài Chromium lần đầu bằng `npx playwright install chromium` trước khi chạy `npm run test:e2e`. Dùng `npm run preview` sau build để thử bản production có bộ nhớ đệm ngoại tuyến.
+### Hai cách chơi ngoại tuyến
 
-Đọc [kết quả mô phỏng](docs/simulation.md) và [giấy phép thành phần](public/third-party-licenses.txt).
+- **Một tệp HTML.** Chạy `npm run portable`, rồi mở `dist/gameh5-offline.html` trong trình duyệt trên máy tính. Tệp này chứa trò chơi, chữ, tranh và thông báo giấy phép. Có thể chép riêng tệp sang máy khác. Trình xem trước tệp trên điện thoại có thể không chạy JavaScript. Khả năng lưu thiết lập của tệp cục bộ tùy trình duyệt.
+- **PWA.** Chạy `npm run build` rồi `npm run preview`. Mở địa chỉ localhost được in ra, đợi lần tải đầu và cài bộ nhớ đệm hoàn tất trước khi ngắt mạng. Để chơi trên điện thoại qua mạng, phục vụ nội dung `dist/` bằng HTTPS. Địa chỉ HTTP của máy khác trong mạng LAN có thể chơi trực tuyến nhưng thường không hỗ trợ service worker. Bản dev không bật service worker. Không mở trực tiếp `dist/index.html` bằng giao thức tệp.
+
+## Chơi ván đầu
+
+1. Ở **Đấu trường**, chọn Nhật Vệ để thử phòng thủ hoặc Vân Lộc để thử gọi nhiều quân. Nút **Xem bộ bài** giải thích cách phối hợp. Thiết lập cho phép chọn máy, bên đi trước và tốc độ máy.
+2. Chọn **Vào trận**. Mỗi bên có 4.000 LP và năm lá. Bên mở trận không rút thêm, không tấn công ở lượt 1. Từ lượt sau, mỗi bên tự rút một lá đầu lượt của mình.
+3. Chạm lá có viền sáng, chọn **Công** hoặc **Thủ**, rồi chạm ô sáng. Có thể kéo thả bằng chuột hoặc cảm ứng. Chọn lá mờ để xem lý do. Một lượt có một lần gọi thường và có thể gọi đặc biệt nhiều lần khi thỏa điều kiện, còn chỗ.
+4. Đặt bẫy úp ở hàng sau. Từ lượt kế, bẫy phù hợp tự lật. Phép tức thì dùng trực tiếp từ tay. Phép duy trì dùng chung hai ô hàng sau với bẫy.
+5. Chọn **Chiến đấu** để khóa bước chuẩn bị, chọn quân có kiếm vàng rồi chạm đích đỏ. Bẫy có thể thay đổi dự báo. Khi đối phương hết quái, đánh vào chân dung. Riêng lượt 2, sương chỉ cho quân ở cột sáng đánh trực tiếp. Đánh quái không bị giới hạn theo cột.
+6. Chọn **Kết lượt**. Mỗi lượt có 90 giây. Bạn thua khi hết giờ hai lượt liên tiếp của mình, không đủ lá khi phải rút, đầu hàng hoặc LP về 0. Mở hướng dẫn, lịch sử, chi tiết hoặc tạm dừng sẽ dừng cả máy lẫn đồng hồ trong chế độ offline.
+
+Chạm quái trên sân và mở **Xem chi tiết** để đọc nguồn từng thay đổi chỉ số. Nút đếm lá trên avatar của bạn mở cả tay. **Bộ sưu tập** tìm được tên không dấu. **Xây bộ bài** cho phép chỉnh, lưu hoặc phục hồi bộ gốc từng phe. Trình duyệt lưu bộ và tùy chọn bằng `localStorage` nếu được phép. Tải lại trang sẽ bỏ ván đang chơi.
+
+## Giao diện thực tế
+
+![Dự báo đòn trên màn hình ngang 844 × 390](docs/screenshots/target-mobile.jpg)
+
+| Màn hình | Ảnh từ bản production |
+|---|---|
+| Sảnh | [Desktop](docs/screenshots/lobby.jpg) · [Mobile ngang](docs/screenshots/lobby-mobile.jpg) |
+| Chuẩn bị | [Desktop](docs/screenshots/battle.jpg) · [Mobile ngang](docs/screenshots/battle-mobile.jpg) |
+| Chọn đích | [Desktop](docs/screenshots/target.jpg) · [Mobile ngang](docs/screenshots/target-mobile.jpg) |
+| Nguồn ATK/DEF | [Desktop](docs/screenshots/stats.jpg) · [Mobile ngang](docs/screenshots/stats-mobile.jpg) |
+| Quản lý lá | [Sưu tập](docs/screenshots/collection.jpg) · [Chi tiết](docs/screenshots/detail.jpg) · [Xây bộ](docs/screenshots/builder.jpg) |
+
+## Tài liệu bàn giao
+
+| Nội dung | Nơi xem |
+|---|---|
+| Phân tích năm dòng game, định vị và thử nghiệm cơ chế sân | [Nghiên cứu](docs/research.md) |
+| GDD v1, sơ đồ lượt, chiến đấu, ưu tiên bẫy, mất kết nối | [Luật chính thức của bản thử](docs/game-design.md) |
+| Tám tên đề xuất, ba hướng mỹ thuật, cốt truyện, tài sản và rủi ro IP | [Nhận diện](docs/identity.md) · [Tranh](public/art) · [Khung và biểu tượng](public/ui) |
+| Bốn bộ, chuỗi phối hợp, cách đối phó, giới hạn và xác suất | [Phân tích](docs/decks.md) · [44 mẫu lá](docs/card-list.md) · [20.000 ván máy](docs/simulation.md) |
+| Dữ liệu có thể sửa và hợp đồng dữ liệu | [Thẻ](src/data/cards.json) · [Bộ](src/data/decks.json) · [Schema thẻ](docs/cards.schema.json) · [Schema bộ](docs/decks.schema.json) |
+| Kiểm chứng và giới hạn | [Các phép thử](docs/testing.md) · [Giấy phép thành phần](public/third-party-licenses.txt) |
+
+## Kiểm thử và thay đổi dữ liệu
+
+```sh
+npm run check
+npx playwright install chromium
+npm run test:e2e
+npm run balance -- 1000
+```
+
+- `npm run check` chạy ESLint, kiểm tra JSON và tài liệu sinh tự động, Vitest, TypeScript cùng bản build Vite. Có thể chạy riêng `npm run lint`, `npm run validate`, `npm test` và `npm run build`.
+- `npm run test:e2e` dựng cả bản PWA và HTML độc lập, tự mở máy chủ xem thử cổng 4187 rồi chạy Playwright desktop và cảm ứng ngang. Xem [hướng dẫn chạy thêm Firefox, WebKit và chụp lại ảnh](docs/testing.md).
+- Sau khi sửa thẻ, chạy `npm run validate -- --export` để tái tạo schema và danh mục. Chạy `npm run balance -- 1000 --save` để cập nhật báo cáo. Đổi thứ tự đi trước trên cùng tay mở đầu để giảm ảnh hưởng của hạt xáo bài.
+
+**Kết quả chính.** Cả 55 ca Vitest và 51 ca Playwright áp dụng cho Chromium, Firefox và WebKit đều đạt. Năm ca kéo thả được bỏ qua ở những cấu hình không dùng loại đầu vào tương ứng. Cả bốn phe đã chơi từ sảnh đến chiến thắng và đấu lại. Trong 20.000 ván máy, trung vị là 12 lượt đơn. Tỉ lệ thắng khi đấu khác phe trải từ 48,3% đến 52,7%. Bên đi trước thắng 46,0% trên toàn mẫu. Các con số đo hành vi của máy, cần tiếp tục đối chiếu với người chơi.
+
+## Kiến trúc và phạm vi
+
+[Rule engine](src/engine) là TypeScript thuần. `newMatch` nhận hai bộ, hạt xáo, thời gian và thứ tự. `legal` sinh lệnh hợp lệ. `submit` kiểm tra ghế, phiên bản và thời hạn. `tick` xử lý hết giờ. `viewFor` ẩn bài và `presence`, `settle` xử lý cửa sổ nối lại ở mức mô hình. Dữ liệu không chứa mã thực thi. React điều khiển [sảnh và bộ bài](src/ui), [trận đấu](src/battle), [CSS và hiệu ứng](src/styles). Phông chữ, tranh và biểu tượng phục vụ từ cùng bản build.
+
+Bản thử đấu máy tại chỗ, không có dịch vụ PvP, ghép trận, tài khoản, gacha hay cửa hàng. Nếu đóng gói Capacitor sau này, dùng bản build web, kiểm tra vùng an toàn, thao tác quay lại, vòng đời ứng dụng và lưu dữ liệu trên thiết bị thật. Bản PvP tương lai cần đồng hồ, xáo bài, xác thực và lưu trạng thái do máy chủ kiểm soát.
+
+## Quyết định còn mở
+
+- Chọn tên quốc tế sau khi thử phát âm và tra cứu nhãn hiệu tại thị trường dự kiến. **Chưa chốt tên thương mại.**
+- Đo với người thật trước khi chốt 24 lá, giới hạn bản sao, mức +200, sương lượt 2, hai ô hàng sau và ưu tiên bẫy tự động.
+- Kiểm tra lại chênh lệch đi trước, cặp Nhật Vệ gặp Hải Cơ, thời lượng 90 giây và quy tắc hai lần hết giờ.
+- Xác nhận chính sách hai bên cùng mất kết nối và cửa sổ 30 giây trước khi làm PvP. Chọn thiết bị mục tiêu, cách phân phối và quy trình duyệt quyền tài sản trước khi phát hành.
