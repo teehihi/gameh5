@@ -9,6 +9,6 @@ Với Node.js 22.16+ hoặc 24 LTS, chạy `npm ci` rồi `npm run validate`. C�
 ## Tiến độ
 
 - [x] Dữ liệu thẻ, bộ khởi đầu, hình minh họa và kiểm tra schema
-- [ ] Luật thuần TypeScript, đối thủ máy, kiểm thử và cân bằng
+- [x] Luật thuần TypeScript, đối thủ máy, kiểm thử và cân bằng
 - [ ] Sàn đấu, bộ sưu tập, xây bài, hướng dẫn, PWA
 - [ ] Kiểm thử trình duyệt, tài liệu thiết kế, ảnh desktop và mobile
