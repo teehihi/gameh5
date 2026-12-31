@@ -213,13 +213,30 @@ test('reopens cached production game offline with all card artwork', async ({
   context,
   browserName,
 }) => {
-  test.skip(browserName !== 'chromium' || !!process.env.DEV_SERVER, 'production Chromium cache check')
-  await page.goto('./', { waitUntil: 'networkidle' })
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
+  test.skip(!!process.env.DEV_SERVER, 'requires a production service worker')
+  // Start and stop a real, isolated origin. In particular, WebKit's simulated
+  // offline mode can suppress navigation itself, including cache-only loads.
+  const { preview } = await import('vite')
+  const origin = await preview({
+    configFile: false,
+    logLevel: 'error',
+    base: '/gameh5/',
+    preview: { host: '127.0.0.1', port: 0 },
   })
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller)
-  await context.setOffline(true)
+  try {
+    const address = origin.httpServer.address()
+    if (!address || typeof address === 'string') throw new Error('Missing preview port')
+    await page.goto('http://127.0.0.1:' + address.port + '/gameh5/', { waitUntil: 'networkidle' })
+    await page.waitForFunction(
+      () => navigator.serviceWorker.controller?.state === 'activated',
+      undefined,
+      { timeout: 15000 },
+    )
+  } finally {
+    await origin.close()
+  }
+  expect(origin.httpServer.listening).toBe(false)
+  if (browserName === 'chromium') await context.setOffline(true)
   await page.reload({ waitUntil: 'load' })
   await press(button(page, 'Bộ sưu tập'))
   await expect(page.locator('.tile')).toHaveCount(44)
@@ -294,4 +311,57 @@ test('plays a full match directly from the standalone file with no network', asy
   expect(done.result?.winner).toBe(0)
   expect(extra).toEqual([])
   await context.setOffline(false)
+})
+
+test('keeps summon options and turn controls reachable across rotation with motion enabled', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 667, height: 375 })
+  await start(page, 'moon', 'wild', 12)
+  const click = (name: string) => press(button(page, name))
+  const inFrame = async () => {
+    await expect
+      .poll(() =>
+        page.locator('.console button:visible').evaluateAll((buttons) => {
+          return buttons
+            .filter((b) => {
+              const box = b.getBoundingClientRect()
+              return (
+                box.top < -1 ||
+                box.bottom > innerHeight + 1 ||
+                box.left < -1 ||
+                box.right > innerWidth + 1
+              )
+            })
+            .map((b) => b.getAttribute('aria-label') ?? b.textContent)
+        }),
+      )
+      .toEqual([])
+  }
+  await click('Sổ Tơ')
+  await click('Dùng phép')
+  await click('Hạc Giấy Đêm')
+  await expect(button(page, 'Đặc biệt')).toHaveAttribute('aria-pressed', 'true')
+  await inFrame()
+  await page.setViewportSize({ width: 320, height: 568 })
+  await inFrame()
+  await click('Thường')
+  await click('Thủ')
+  await press(zone(page, 'unit-0-1'))
+  await expect(zone(page, 'unit-0-1')).toHaveClass(/defense/)
+  await expect(page.locator('.fx-flash')).toHaveCSS('animation-name', 'flash')
+  await expect(page.locator('.normal-state')).toContainText('Đã gọi thường')
+  await inFrame()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await inFrame()
+  await click('Tạm dừng')
+  await click('Tiếp tục')
+  await page.setViewportSize({ width: 568, height: 320 })
+  await press(zone(page, 'unit-0-1'))
+  await click('Xem chi tiết')
+  await expect(page.locator('.live-stats tfoot td')).toHaveText(['1150', '1050'])
+  await click('Đóng')
+  await click('Hủy chọn')
+  await inFrame()
 })

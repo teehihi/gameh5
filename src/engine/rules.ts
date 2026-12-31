@@ -17,9 +17,9 @@ export const specialText: Record<Special, string> = {
   company: 'Có một quái khác bên mình.',
   guard: 'Có quái bên mình đang thủ.',
   spell: 'Đã dùng phép trong lượt này.',
-  support: 'Có ít nhất một lá trên hàng phép và bẫy.',
+  support: 'Hàng sau bên mình có ít nhất một lá.',
   outnumbered: 'Số quái bên mình ít hơn đối thủ.',
-  spent: 'Có ít nhất hai lá trong khu bài đã dùng.',
+  spent: 'Khu đã dùng bên mình có ít nhất hai lá.',
   tide: 'Có quái bên mình ở Cột Triều.',
   injured: 'LP bên mình thấp hơn đối thủ.',
 }

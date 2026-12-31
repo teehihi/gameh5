@@ -56,9 +56,9 @@ Chỉ số là giá trị gốc trước hiệu ứng sân. Mọi quái trừ ch
 
 | Lá và mã | Số bản | Loại | Độ hiếm | ATK / DEF | Triệu hồi và hiệu ứng |
 |:--|--:|:--|:--|--:|:--|
-| **Hải Khôi Số Chín**<br>`gear-khoi` | 2 | Quái chủ lực | Huyền thoại | 1450 / 1400 | Chỉ gọi đặc biệt khi có ít nhất một lá trên hàng phép và bẫy. Lá này được +150 ATK với mỗi lá ở hàng sau bên mình. |
+| **Hải Khôi Số Chín**<br>`gear-khoi` | 2 | Quái chủ lực | Huyền thoại | 1450 / 1400 | Chỉ gọi đặc biệt khi hàng sau bên mình có ít nhất một lá. Lá này được +150 ATK với mỗi lá ở hàng sau bên mình. |
 | **Quy Máy**<br>`gear-rua` | 3 | Quái | Thường | 900 / 1500 | Triệu hồi thường. Lá này được +100 DEF với mỗi lá ở hàng sau bên mình. |
-| **Đuối Phản Lực**<br>`gear-duoi` | 2 | Quái | Hiếm | 1050 / 900 | Có thể gọi đặc biệt khi có ít nhất hai lá trong khu bài đã dùng. |
+| **Đuối Phản Lực**<br>`gear-duoi` | 2 | Quái | Hiếm | 1050 / 900 | Có thể gọi đặc biệt khi khu đã dùng bên mình có ít nhất hai lá. |
 | **Thợ Máy San Hô**<br>`gear-tho` | 3 | Quái | Thường | 1050 / 1000 | Triệu hồi thường. Khi vào sân, rút 1 lá. |
 | **Càng Kẹp Đồng**<br>`gear-cang` | 2 | Quái | Thường | 1350 / 950 | Triệu hồi thường. Lá này được +150 ATK với mỗi lá ở hàng sau bên mình. |
 | **Máy Soi Đáy**<br>`gear-den` | 2 | Quái | Thường | 1350 / 1250 | Triệu hồi thường. Lá này được +200 ATK khi là quái duy nhất bên mình. |
