@@ -339,6 +339,12 @@
   background: #ffd670;
   animation: beckon 1.8s infinite;
 }
+.ready-dot.pending {
+  top: 3%;
+  right: 3%;
+  height: 23%;
+  animation: none;
+}
 .spent-label {
   aspect-ratio: auto;
   left: auto;

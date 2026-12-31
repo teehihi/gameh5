@@ -16,10 +16,13 @@ export function useDuel(setup: Rules, paused: boolean, fast: boolean, audio: boo
   const { match, start } = frame
   const [seconds, setSeconds] = useState(() => secondsLeft(match, setup.now))
   const pauseOffset = useRef(0)
+  const pausedAt = useRef<number | null>(null)
   const seen = useRef(-1)
   const act = useCallback(
     (action?: Play | 'resign') => {
-      const now = Date.now() - pauseOffset.current
+      // A dialog may submit "end" or "resign" before its effect cleans up.
+      // Such commands have the same logical time as when it opened.
+      const now = (pausedAt.current ?? Date.now()) - pauseOffset.current
       setFrame((old) => {
         if (old.match.revision !== match.revision || old.match.result) return old
         const next = advance(old.match, Math.max(now, old.match.lastTime), action)
@@ -45,8 +48,10 @@ export function useDuel(setup: Rules, paused: boolean, fast: boolean, audio: boo
     if (match.result) return
     if (paused) {
       const start = Date.now()
+      pausedAt.current = start
       return () => {
         pauseOffset.current += Math.max(0, Date.now() - start)
+        pausedAt.current = null
       }
     }
     const update = () => {

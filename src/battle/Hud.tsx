@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import { catalog, schools } from '../engine/catalog'
 import { laneName, tide, title, TURN_MS, type Entry, type Match } from '../engine/model'
-import { handMoves, nextStance, stats } from '../engine/rules'
+import { canStrike, handMoves, nextStance, stats } from '../engine/rules'
 import { cardType, effectText } from '../engine/text'
 import { Art, Mark, Portrait, Tools } from '../ui/kit'
 import { Values } from '../ui/Card'
@@ -430,16 +430,17 @@ export function Commands(props: ControlProps) {
                 Đánh trực tiếp
               </button>
             )}
-            {prepare && (!item || (item.kind === 'unit' && item.owner === 0 && enter)) && (
-              <button
-                className={'fight ' + (enter ? 'gold' : 'outline')}
-                disabled={!enter}
-                onClick={() => enter && act(enter)}
-              >
-                <Swords />
-                Chiến đấu
-              </button>
-            )}
+            {prepare &&
+              (!item || (item.kind === 'unit' && item.owner === 0 && canStrike(s, item.lane))) && (
+                <button
+                  className={'fight ' + (enter ? 'gold' : 'outline')}
+                  disabled={!enter}
+                  onClick={() => enter && act(enter)}
+                >
+                  <Swords />
+                  Chiến đấu
+                </button>
+              )}
             {context ? (
               <button className="outline" onClick={() => pick(null)}>
                 <X />

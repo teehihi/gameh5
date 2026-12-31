@@ -104,9 +104,6 @@ export const nextStance = (u: Unit) => (u.stance === 'attack' ? 'defense' : 'att
 export function canShift(s: Match, u: Unit) {
   return s.phase === 'prepare' && u.entered < s.turn && u.rotated < s.turn && u.attacked < s.turn
 }
-export function ready(s: Match, u: Unit) {
-  return s.turn > 1 && u.stance === 'attack' && u.attacked < s.turn
-}
 
 export function spellTargets(s: Match, c: Spell): (number | null)[] {
   if (c.ability.when !== 'played') return []
@@ -183,6 +180,12 @@ export function unavailable(s: Match, c: Card) {
 export const mistBlocks = (s: Match, lane: number) =>
   s.turn === 2 && lane !== tide(s.turn) && !s.players[other(s.active)].field.some(Boolean)
 
+// Applies to entering battle and to choosing an attacker once in battle.
+export function canStrike(s: Match, lane: number): boolean {
+  const u = s.players[s.active].field[lane]
+  return !s.result && s.turn > 1 && u?.stance === 'attack' && u.attacked < s.turn && !mistBlocks(s, lane)
+}
+
 export function legal(s: Match): Play[] {
   if (s.result) return []
   const p = s.players[s.active]
@@ -195,13 +198,12 @@ export function legal(s: Match): Play[] {
     p.back.forEach((b, slot) => {
       if (b && catalog[b.id].kind === 'spell') choices.push({ type: 'dismiss', slot })
     })
-    if (p.field.some((u, lane) => u && ready(s, u) && !mistBlocks(s, lane)))
-      choices.push({ type: 'battle' })
+    if (p.field.some((_, lane) => canStrike(s, lane))) choices.push({ type: 'battle' })
   } else {
     const targets: (number | null)[] = indices(s.players[other(s.active)].field)
     if (!targets.length) targets.push(null)
-    p.field.forEach((u, lane) => {
-      if (u && ready(s, u) && !mistBlocks(s, lane))
+    p.field.forEach((_, lane) => {
+      if (canStrike(s, lane))
         for (const target of targets) choices.push({ type: 'attack', lane, target })
     })
   }

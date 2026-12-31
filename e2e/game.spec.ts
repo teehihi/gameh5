@@ -146,6 +146,19 @@ test('pauses the clock in the guide and times out at 90 seconds', async ({ page 
   await expect(page.locator('dialog .feed')).toContainText('Hết giờ')
 })
 
+test('ending from a paused confirmation never charges that wait to either player', async ({ page }) => {
+  await page.clock.install()
+  await start(page, 'moon', 'wild', 858993459)
+  await press(button(page, 'Kết lượt'))
+  await expect(button(page, 'Kết lượt ngay')).toBeVisible()
+  await page.clock.fastForward(200000)
+  await press(button(page, 'Kết lượt ngay'))
+  await expect(page.locator('.phase small')).toHaveText('Lượt 2')
+  await press(button(page, 'Nhật ký trận đấu'))
+  await expect(page.locator('dialog .feed')).not.toContainText('Hết giờ')
+  await expect(page.locator('dialog .feed')).toContainText('Kết thúc lượt.')
+})
+
 test('reopens cached production game offline with all card artwork', async ({
   page,
   context,

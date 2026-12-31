@@ -1,6 +1,6 @@
 import { catalog, type Card } from '../engine/catalog'
 import { other, type HandMove, type Match, type Play, type Seat, type Stance } from '../engine/model'
-import { handMoves, mistBlocks, stats, unavailable } from '../engine/rules'
+import { canStrike, handMoves, mistBlocks, stats, unavailable } from '../engine/rules'
 
 export type Selection =
   | { kind: 'hand'; uid: number; mode: 'normal' | 'special'; stance: Stance }
@@ -87,12 +87,21 @@ export function hint(s: Match, item: Selection | null, options: Play[], card?: C
     if (item.owner === 1) return 'Quái của đối thủ.'
     const u = s.players[0].field[item.lane]!
     if (u.attacked === s.turn) return 'Quái này đã tấn công trong lượt.'
+    if (s.turn === 1) return 'Lượt 1 chưa được tấn công hoặc đổi thế.'
+    if (u.stance === 'attack' && mistBlocks(s, item.lane))
+      return 'Lượt 2 chỉ cột sáng được đánh trực tiếp.'
     if (s.phase === 'battle') {
       if (u.stance === 'defense') return 'Đang thủ. Chỉ đổi thế khi chuẩn bị.'
-      if (mistBlocks(s, item.lane)) return 'Lượt 2 chỉ cột sáng được đánh trực tiếp.'
       return s.players[1].field.some(Boolean)
-        ? 'Chọn mục tiêu viền đỏ.'
+        ? 'Chọn mục tiêu viền đỏ. Bẫy có thể đổi kết quả.'
         : 'Chạm chân dung đối thủ để đánh trực tiếp.'
+    }
+    if (canStrike(s, item.lane)) {
+      return u.entered === s.turn
+        ? 'Vừa vào sân. Có thể tấn công, chưa thể đổi thế.'
+        : u.rotated === s.turn
+          ? 'Đã đổi thế. Có thể tấn công.'
+          : 'Có thể đổi thế hoặc vào chiến đấu.'
     }
     if (u.entered === s.turn) return 'Quái vừa vào sân. Chưa thể đổi thế.'
     if (u.rotated === s.turn) return 'Đã đổi thế lượt này.'

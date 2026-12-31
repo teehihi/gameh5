@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight, Plus, Shield, Swords, Sparkles } from 'lucide-react'
 import { catalog } from '../engine/catalog'
 import { laneName, tide, title, type Entry, type Match, type Play, type Seat } from '../engine/model'
-import { stats, handMoves } from '../engine/rules'
+import { canStrike, stats, handMoves } from '../engine/rules'
 import { Mark, Art } from '../ui/kit'
 import { Tile, Values } from '../ui/Card'
 import { forecast, selectHand, supportZone, unitZone, type Overlay, type Selection } from './selection'
@@ -40,6 +40,7 @@ export function Ranks({
         const chosen = selected?.kind === 'unit' && selected.owner === seat && selected.lane === lane
         const item: Selection = { kind: 'unit', owner: seat, lane }
         const ready = seat === 0 && options.some((m) => m.type === 'attack' && m.lane === lane)
+        const pending = seat === 0 && s.active === 0 && s.phase === 'prepare' && canStrike(s, lane)
         const base = (seat ? 'Quái máy ' : 'Quái bạn ') + laneName(lane)
         const classes = [
           'unit-slot',
@@ -84,7 +85,7 @@ export function Ranks({
               exhausted ? 'spent' : '',
             ].join(' ')}
             data-zone={zone}
-            aria-label={message}
+            aria-label={message + (pending || ready ? ' • Sẵn sàng tấn công' : '')}
             aria-pressed={chosen}
             {...controls.handle(item, c, ready, () =>
               target ? act(target) : pick(chosen ? null : item),
@@ -99,8 +100,8 @@ export function Ranks({
               <Values atk={atk} def={def} active={u.stance} />
             </span>
             {target?.type === 'attack' && <span className="forecast">{forecast(s, target)}</span>}
-            {ready && !chosen && (
-              <span className="ready-dot">
+            {(ready || (pending && !selected)) && !chosen && (
+              <span className={pending ? 'ready-dot pending' : 'ready-dot'}>
                 <Mark name="atk" />
               </span>
             )}
