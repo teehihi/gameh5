@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { X, Maximize, Minimize, Volume2, VolumeX, CircleHelp } from 'lucide-react'
 import { type Card, type Faction, cards } from '../engine/catalog'
+import foxManga from '../assets/wild-ly-manga.webp?inline'
+import mienManga from '../assets/moon-mien-manga.webp?inline'
+
+const mangaArt: Record<string, string> = { 'wild-ly': foxManga, 'moon-mien': mienManga }
 
 type Sigil = Faction | Card['kind'] | 'atk' | 'def' | 'rare' | 'tide' | 'buried'
 const marks = document.documentElement.hasAttribute('data-portable') ? '#' : './ui/marks.svg#'
@@ -13,6 +17,13 @@ export function Mark({ name, className = '' }: { name: Sigil; className?: string
 }
 
 export function Art({ card, poster = false }: { card: Card; poster?: boolean }) {
+  const sample = mangaArt[card.id]
+  if (sample)
+    return (
+      <span aria-hidden="true" className={'art manga-sample' + (poster ? ' poster' : '')}>
+        <i style={{ backgroundImage: 'url(' + sample + ')' }} />
+      </span>
+    )
   const { sheet, column, row } = card.art
   const rows = { captains: 1, companions: 3, allies: 3, rites: 4 }[sheet]
   const style: CSSProperties = {

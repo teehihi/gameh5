@@ -5,6 +5,7 @@ import { catalog } from '../engine/catalog'
 import { Tile } from '../ui/Card'
 import { Mark } from '../ui/kit'
 import { playerZone, unitZone, supportZone } from './selection'
+import { hasSummonModel } from './summonModels'
 
 function point(zone: string) {
   const bounds = document
@@ -16,7 +17,7 @@ function point(zone: string) {
 
 // Anchor each one-shot effect to the actual DOM positions. A fast AI turn
 // never waits for an animation and selecting a card cannot replay a cue.
-export default function Effects({ events }: { events: Entry[] }) {
+export default function Effects({ events, models3d }: { events: Entry[]; models3d: boolean }) {
   const layer = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const el = layer.current!
@@ -43,6 +44,20 @@ export default function Effects({ events }: { events: Entry[] }) {
         line.style.top = a.y + 'px'
         line.style.width = Math.hypot(b.x - a.x, b.y - a.y) + 'px'
         line.style.rotate = Math.atan2(b.y - a.y, b.x - a.x) + 'rad'
+        const projectile = el.querySelector<HTMLElement>('[data-projectile="' + i + '"]')
+        if (projectile) {
+          projectile.style.left = a.x + 'px'
+          projectile.style.top = a.y + 'px'
+          projectile.style.setProperty('--travel', Math.hypot(b.x - a.x, b.y - a.y) + 'px')
+          projectile.style.setProperty('--angle', Math.atan2(b.y - a.y, b.x - a.x) + 'rad')
+          projectile.style.rotate = Math.atan2(b.y - a.y, b.x - a.x) + 'rad'
+        }
+        const hit = el.querySelector<HTMLElement>('[data-fx="hit-' + i + '"]')
+        if (hit) {
+          hit.style.left = b.x + 'px'
+          hit.style.top = b.y + 'px'
+          hit.style.setProperty('--angle', Math.atan2(b.y - a.y, b.x - a.x) + 'rad')
+        }
       }
       if (e.type === 'break' || e.type === 'trap' || e.type === 'boost' || e.type === 'summon') {
         if (e.lane !== undefined) place(String(i), unitZone(e.seat, e.lane))
@@ -51,17 +66,55 @@ export default function Effects({ events }: { events: Entry[] }) {
     })
   }, [events])
   const spell = events.find((e) => e.type === 'spell' && e.slot === undefined)
+  const attack = events.find((e) => e.type === 'attack')
+  const modelStrike = !!(models3d && attack?.card && hasSummonModel(attack.card))
+  const cancelled = events.some((e) => e.type === 'cancel')
   return (
-    <div className="fx" aria-hidden="true" ref={layer}>
+    <div className={'fx' + (modelStrike ? ' fx-model-clash' : '')} aria-hidden="true" ref={layer}>
       {events.map((e, i) => {
-        if (e.type === 'attack')
+        if (e.type === 'attack') {
+          const school = e.card ? catalog[e.card].faction : ''
+          const ranged = school === 'moon' || school === 'gear'
           return (
-            <span key={i} className="strike-line" data-fx={i}>
-              <i />
-              <b />
-              <em />
+            <span
+              className={'attack-cue ' + school + (modelStrike ? ' physical' : ranged ? ' ranged' : '')}
+              key={i}
+            >
+              <span className="strike-line" data-fx={i}>
+                <i />
+                <b />
+                <em />
+              </span>
+              {ranged && !modelStrike && <span className="spell-trail" data-projectile={i} />}
+              <span className={'clash-impact' + (cancelled ? ' guarded' : '')} data-fx={'hit-' + i}>
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  {cancelled ? (
+                    <>
+                      <circle cx="60" cy="60" r="44" className="ward-outer" />
+                      <path className="ward-inner" d="m60 24 31 14v26q-1 20-31 34Q30 84 29 64V38Z" />
+                      <path d="m48 60 8 9 17-21" fill="none" strokeWidth="5" />
+                    </>
+                  ) : (
+                    <>
+                      <path
+                        className="claw-shadow"
+                        d="M15 95Q37 34 103 16Q58 50 44 106ZM3 65Q31 27 81 12Q52 40 29 81ZM47 110Q69 73 116 42Q90 78 81 112Z"
+                      />
+                      <path
+                        className="claw-core"
+                        d="M21 91Q45 39 98 21Q54 53 42 100ZM9 63Q34 32 76 18Q49 42 28 76ZM53 105Q74 76 110 48Q88 80 79 107Z"
+                      />
+                      <path
+                        className="claw-glint"
+                        d="m17 21 5 10 9 2-8 5-1 10-5-10-10-2 8-5ZM93 83l4 10 10 4-10 3-4 10-4-10-10-3 10-4Z"
+                      />
+                    </>
+                  )}
+                </svg>
+              </span>
             </span>
           )
+        }
         if (e.type === 'trap' && e.card)
           return (
             <span key={i} className="fx-trap" data-fx={i}>

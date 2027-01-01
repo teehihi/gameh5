@@ -1,26 +1,41 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import {
-  ACESFilmicToneMapping,
   Box3,
   CanvasTexture,
   Color,
+  DataTexture,
   DirectionalLight,
   Group,
   HemisphereLight,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
+  MeshToonMaterial,
+  NearestFilter,
   OrthographicCamera,
   PlaneGeometry,
+  RedFormat,
   Scene,
   SRGBColorSpace,
   Vector3,
   WebGLRenderer,
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { other, type Entry } from '../engine/model'
+import { playerZone, unitZone } from './selection'
+import { clashPose, reactionPose, CLASH_MS, CONTACT_MS } from './clashMotion'
 import { MODELS } from './summonModels'
 
-type Figurine = { group: Group; shadow: Mesh; entered: number; slot: HTMLElement }
+type Figurine = {
+  group: Group
+  shadow: Mesh
+  entered: number
+  slot: HTMLElement
+  zone: string
+  model: string
+}
+type Clash = { source: string; destination: string; at: number; cancelled: boolean; broken: Set<string> }
+type Bounds = { x: number; y: number; width: number; height: number }
 
 function shade() {
   const canvas = document.createElement('canvas')
@@ -35,18 +50,71 @@ function shade() {
   return new CanvasTexture(canvas)
 }
 
-/**
- * One transparent WebGL renderer for the entire match. Each miniature is
- * rendered only within its own visual slot, never on top of another slot.
- * HTML still owns cards, labels, input and all gameplay state. If no model
- * exists or WebGL2 fails, the unmodified illustrated card remains playable.
+function zoneElement(name: string) {
+  return document.querySelector<HTMLElement>('[data-zone="' + name + '"]')
+}
+function boundsOf(zone: string): Bounds | null {
+  const el = zoneElement(zone)
+  if (!el) return null
+  const r = el.getBoundingClientRect()
+  // A 3D stage occupies the same picture-size area whether a target survived
+  // or its authoritative game state already removed the card.
+  return {
+    x: r.x - r.width * 0.035,
+    y: r.y - r.height * 0.12,
+    width: r.width * 1.07,
+    height: r.height * 0.84,
+  }
+}
+
+/** One transparent WebGL renderer. Slot positions are measured from the real
+ * board. An attack is a short one-shot 3D movement between those coordinates;
+ * the rule engine has already resolved the move and never waits on this layer.
+ * Destroyed figures are kept briefly for the visual recoil, then released.
  */
-export function SummonStage({ active, paused }: { active: boolean; paused: boolean }) {
+export function SummonStage({
+  active,
+  paused,
+  aiTurn,
+  events,
+  revision,
+}: {
+  active: boolean
+  paused: boolean
+  aiTurn: boolean
+  events: Entry[]
+  revision: number
+}) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const pausedRef = useRef(paused)
+  const aiRef = useRef(aiTurn)
+  useEffect(() => {
+    aiRef.current = aiTurn
+  }, [aiTurn])
+  const clashRef = useRef<Clash | null>(null)
+  const seen = useRef(-1)
   useEffect(() => {
     pausedRef.current = paused
   }, [paused])
+  useLayoutEffect(() => {
+    if (seen.current === revision) return
+    seen.current = revision
+    const attack = events.find((e) => e.type === 'attack' && e.lane !== undefined)
+    if (!attack) return
+    canvas.current?.removeAttribute('data-contact-fired')
+    const foe = other(attack.seat)
+    clashRef.current = {
+      source: unitZone(attack.seat, attack.lane!),
+      destination: attack.target == null ? playerZone(foe) : unitZone(foe, attack.target),
+      at: performance.now(),
+      cancelled: events.some((e) => e.type === 'cancel'),
+      broken: new Set(
+        events.flatMap((e) =>
+          e.type === 'break' && e.lane !== undefined ? [unitZone(e.seat, e.lane)] : [],
+        ),
+      ),
+    }
+  }, [events, revision])
   useEffect(() => {
     const surface = canvas.current
     const arena = surface?.parentElement
@@ -56,7 +124,7 @@ export function SummonStage({ active, paused }: { active: boolean; paused: boole
       renderer = new WebGLRenderer({
         canvas: surface,
         alpha: true,
-        antialias: true,
+        antialias: false,
         powerPreference: 'low-power',
       })
     } catch {
@@ -67,27 +135,25 @@ export function SummonStage({ active, paused }: { active: boolean; paused: boole
     const gl = renderer.getContext()
     const debugInfo = gl.getExtension('WEBGL_debug_renderer_info')
     const rendererName = debugInfo ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)) : ''
-    // Software rendering, e.g. remote desktops and otherwise GPU-less browsers,
-    // is not a reason to drop controls or run the GPU at 24 fps indefinitely.
     let economical = /swiftshader|llvmpipe|software/i.test(rendererName)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, economical ? 0.82 : 1.35))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, economical ? 0.9 : 1.35))
     renderer.setClearColor(new Color(0), 0)
     renderer.outputColorSpace = SRGBColorSpace
-    renderer.toneMapping = ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.02
     renderer.autoClear = false
     const scene = new Scene()
-    scene.add(new HemisphereLight(0xffefd9, 0x284e47, 1.65))
-    const key = new DirectionalLight(0xffe3b8, 2.25)
+    // Narrow color bands, warm light and cool ink-side shadows. Unlike a
+    // glossy PBR miniature, the existing real mesh reads like a manga sculpt.
+    scene.add(new HemisphereLight(0xf1e4cd, 0x294639, 0.93))
+    const key = new DirectionalLight(0xffdfb4, 1.52)
     key.position.set(3, 6, 5)
     scene.add(key)
-    const rim = new DirectionalLight(0xa5ece4, 0.86)
+    const rim = new DirectionalLight(0xa5ece4, 0.32)
     rim.position.set(-4, 3, -4)
     scene.add(rim)
-    const fill = new DirectionalLight(0xf2b867, 0.7)
-    fill.position.set(-4, 2, 4)
-    scene.add(fill)
-
+    const gradient = new DataTexture(new Uint8Array([56, 105, 158, 220]), 4, 1, RedFormat)
+    gradient.minFilter = gradient.magFilter = NearestFilter
+    gradient.generateMipmaps = false
+    gradient.needsUpdate = true
     const camera = new OrthographicCamera(-2, 2, 2, -2, 0.1, 50)
     camera.position.set(4.2, 3.4, 8)
     camera.lookAt(0, 1.14, 0)
@@ -96,7 +162,7 @@ export function SummonStage({ active, paused }: { active: boolean; paused: boole
     const shadowMat = new MeshBasicMaterial({
       map: shadowTex,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.78,
       depthWrite: false,
     })
     const figures = new Map<string, Figurine>()
@@ -105,15 +171,17 @@ export function SummonStage({ active, paused }: { active: boolean; paused: boole
     const loading = new Set<string>()
     const loader = new GLTFLoader()
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let alive = true
-    let raf = 0
-    let previous = 0
-    let lastWidth = 0
-    let lastHeight = 0
-    let renders = 0
-    let signature = ''
-    let costlyFrames = 0
-    let assetChanged = true
+    let alive = true,
+      raf = 0,
+      previous = 0,
+      lastWidth = 0,
+      lastHeight = 0,
+      renders = 0
+    let signature = '',
+      costlyFrames = 0,
+      assetChanged = true,
+      wasClashing = false
+
     function clearSlots() {
       arena!
         .querySelectorAll('[data-model-rendered]')
@@ -131,18 +199,42 @@ export function SummonStage({ active, paused }: { active: boolean; paused: boole
             })
             return
           }
+          const converted = new Map<MeshStandardMaterial, MeshToonMaterial | MeshBasicMaterial>()
           gltf.scene.traverse((obj) => {
             if (!(obj instanceof Mesh)) return
-            for (const material of Array.isArray(obj.material) ? obj.material : [obj.material]) {
-              if (material instanceof MeshStandardMaterial && material.metalness < 0.3) {
-                material.roughness = Math.max(0.75, material.roughness)
+            const convert = (mat: MeshStandardMaterial) => {
+              if (!(mat instanceof MeshStandardMaterial)) return mat
+              let ink = converted.get(mat)
+              if (!ink) {
+                ink =
+                  id === 'gear-cang'
+                    ? new MeshBasicMaterial({
+                        color: mat.color,
+                        vertexColors: mat.vertexColors,
+                        side: mat.side,
+                        toneMapped: false,
+                      })
+                    : new MeshToonMaterial({
+                        color: mat.color,
+                        map: mat.map,
+                        vertexColors: mat.vertexColors,
+                        gradientMap: gradient,
+                        toneMapped: false,
+                        opacity: mat.opacity,
+                        side: mat.side,
+                        transparent: mat.transparent,
+                      })
+                converted.set(mat, ink)
+                mat.dispose()
               }
+              return ink
             }
+            obj.material = Array.isArray(obj.material)
+              ? obj.material.map(convert)
+              : convert(obj.material)
           })
           const bounds = new Box3().setFromObject(gltf.scene)
           const center = bounds.getCenter(new Vector3())
-          // Model feet and volume center share the same reference, so it can
-          // lift from or land on the printed card rather than floating at random.
           gltf.scene.position.set(-center.x, -bounds.min.y, -center.z)
           const base = new Group()
           base.add(gltf.scene)
@@ -157,6 +249,11 @@ export function SummonStage({ active, paused }: { active: boolean; paused: boole
           assetChanged = true
         },
       )
+    }
+    function remove(uid: string, f: Figurine) {
+      f.slot.removeAttribute('data-model-rendered')
+      scene.remove(f.group, f.shadow)
+      figures.delete(uid)
     }
     function stop() {
       alive = false
@@ -173,52 +270,62 @@ export function SummonStage({ active, paused }: { active: boolean; paused: boole
     function frame(now: number) {
       if (!alive) return
       raf = requestAnimationFrame(frame)
-      // Never monopolize a phone's refresh budget. Hidden tabs and modals do
-      // not spin up a draw loop; reduced-motion users get a static sculpture.
       if (document.hidden || (pausedRef.current && renders > 0)) return
-      if (now - previous < (motion.matches || economical ? 125 : 41)) return
+      // On a known CPU-only renderer, keep the bot turn responsive instead of
+      // blocking its short timers with new GL draws. Illustrated cards return
+      // during that turn; the actual models settle again when it is yours.
+      if (economical && aiRef.current) {
+        if (surface!.dataset.state !== 'deferred') {
+          clearSlots()
+          surface!.dataset.state = 'deferred'
+          signature = ''
+          assetChanged = true
+        }
+        return
+      }
+      if (now - previous < (motion.matches || economical ? 90 : 34)) return
       previous = now
       const root = arena!.getBoundingClientRect()
       const w = Math.round(root.width),
         h = Math.round(root.height)
       if (w < 1 || h < 1) return
       const slots = [...arena!.querySelectorAll<HTMLElement>('[data-summon-model]')]
-      if (motion.matches || economical) {
-        const stillRising = !motion.matches && [...figures.values()].some((f) => now - f.entered < 1150)
-        const nextSignature = [
-          w,
-          h,
-          ...slots.map((slot) => {
-            const b = slot.querySelector('.summon-stage')!.getBoundingClientRect()
-            return [
-              slot.dataset.summonUid,
-              slot.className,
-              Math.round(b.x),
-              Math.round(b.y),
-              Math.round(b.width),
-              Math.round(b.height),
-            ].join(':')
-          }),
-        ].join('/')
-        if (nextSignature === signature && !assetChanged && !stillRising) return
-        signature = nextSignature
-        assetChanged = false
-      }
+      const clash = motion.matches ? null : clashRef.current
+      const age = clash ? Math.max(0, now - clash.at) : Infinity
+      const fighting = !!clash && age < CLASH_MS
+      const stillRising = !motion.matches && [...figures.values()].some((f) => now - f.entered < 1050)
+      const nextSignature = [
+        w,
+        h,
+        ...slots.map((slot) => {
+          const b = slot.querySelector('.summon-stage')!.getBoundingClientRect()
+          return [
+            slot.dataset.summonUid,
+            slot.className,
+            Math.round(b.x),
+            Math.round(b.y),
+            Math.round(b.width),
+            Math.round(b.height),
+          ].join(':')
+        }),
+      ].join('/')
+      // Static frames are retained even on hardware GPUs. No expensive idle
+      // loop with ten slots; only summon, strike, resize or real UI changes.
+      if (nextSignature === signature && !assetChanged && !stillRising && !fighting && !wasClashing)
+        return
+      signature = nextSignature
+      assetChanged = false
+      wasClashing = fighting
       if (w !== lastWidth || h !== lastHeight) {
         renderer.setSize(w, h, false)
         lastWidth = w
         lastHeight = h
       }
       const started = performance.now()
-      renderer.setScissorTest(false)
-      renderer.clear(true, true, true)
       const live = new Set<string>()
-      renderer.setScissorTest(true)
-      // Bounds are derived from actual card positions every frame, including
-      // resize, portrait rotation, card placement, and attack CSS transforms.
       for (const slot of slots) {
-        const id = slot.dataset.summonModel!
-        const uid = slot.dataset.summonUid!
+        const id = slot.dataset.summonModel!,
+          uid = slot.dataset.summonUid!
         live.add(uid)
         requestAsset(id)
         const original = sources.get(id)
@@ -230,71 +337,143 @@ export function SummonStage({ active, paused }: { active: boolean; paused: boole
           shadow.rotation.x = -Math.PI / 2
           shadow.position.y = 0.015
           scene.add(group, shadow)
-          f = { group, shadow, entered: now, slot }
+          f = {
+            group,
+            shadow,
+            entered: economical && slot.dataset.zone?.startsWith('unit-1-') ? now - 1050 : now,
+            slot,
+            zone: slot.dataset.zone!,
+            model: id,
+          }
           figures.set(uid, f)
         }
         f.slot = slot
-        const host = slot.querySelector<HTMLElement>('.summon-stage')
-        if (!host) continue
-        const rect = host.getBoundingClientRect()
-        const left = Math.max(0, Math.round(rect.left - root.left))
-        const bottom = Math.max(0, Math.round(root.bottom - rect.bottom))
-        const cw = Math.min(w - left, Math.round(rect.width))
-        const ch = Math.min(h - bottom, Math.round(rect.height))
-        if (cw < 12 || ch < 12) continue
-        for (const other of figures.values()) {
-          other.group.visible = other.shadow.visible = other === f
+        f.zone = slot.dataset.zone!
+        slot.dataset.modelRendered = 'true'
+      }
+      // An immediately defeated model still exists until contact. Its actual
+      // lane remains clickable/vacant and the DOM never holds stale game state.
+      for (const [uid, f] of figures) {
+        if (!live.has(uid) && !(fighting && clash!.broken.has(f.zone))) remove(uid, f)
+      }
+
+      renderer.setScissorTest(false)
+      renderer.clear(true, true, true)
+      renderer.setScissorTest(true)
+      const ordered = [...figures.entries()].sort(
+        ([, a], [, b]) => (a.zone === clash?.source ? 1 : 0) - (b.zone === clash?.source ? 1 : 0),
+      )
+      let visible = 0
+      for (const [uid, f] of ordered) {
+        const current = live.has(uid)
+        const host = current && f.slot.querySelector<HTMLElement>('.summon-stage')
+        const hostRect = host ? host.getBoundingClientRect() : null
+        const base = hostRect
+          ? { x: hostRect.x, y: hostRect.y, width: hostRect.width, height: hostRect.height }
+          : boundsOf(f.zone)
+        if (!base) continue
+        const attacking = fighting && f.zone === clash!.source
+        const defending = fighting && f.zone === clash!.destination
+        const broken = fighting && clash!.broken.has(f.zone)
+        const pose = clashPose(age, clash?.cancelled)
+        const react = reactionPose(age, !!broken)
+        let x = base.x,
+          y = base.y
+        let cw = Math.round(base.width),
+          ch = Math.round(base.height)
+        let yaw = f.model === 'gear-cang' ? -0.32 : f.slot.classList.contains('defense') ? -0.2 : 0.05
+        let tilt = 0,
+          scale = 1
+        if (attacking) {
+          const origin = boundsOf(f.zone) ?? base
+          const dest = boundsOf(clash!.destination)
+          if (dest) {
+            const dx = dest.x + dest.width / 2 - origin.x - origin.width / 2
+            const dy = dest.y + dest.height / 2 - origin.y - origin.height / 2
+            // Approach the real target, even diagonally; lift above the board
+            // so cards/lanes remain visibly in place underneath the leap.
+            cw = Math.round(base.width * 1.12)
+            ch = Math.round(base.height * 1.08)
+            x = origin.x + (origin.width - cw) / 2 + dx * pose.distance
+            y =
+              origin.y +
+              (origin.height - ch) / 2 +
+              dy * pose.distance -
+              base.height * pose.lift * (f.model === 'gear-cang' ? 0.38 : 1)
+            const direction = Math.atan2(-dy * 0.95, dx)
+            yaw = direction * Math.min(1, pose.distance * 4 + 0.36)
+            tilt = -pose.lean
+            scale = pose.scale * (broken ? react.scale : 1)
+          }
+        } else if (defending) {
+          const origin = boundsOf(clash!.source)
+          const dx = origin ? base.x - origin.x : 0
+          const dy = origin ? base.y - origin.y : 1
+          const len = Math.max(1, Math.hypot(dx, dy))
+          x += (dx / len) * react.recoil * base.width * 0.15
+          y += (dy / len) * react.recoil * base.height * 0.15
+          scale = react.scale
+          tilt = react.recoil * 0.12
+          if (f.model === 'gear-cang') yaw -= react.recoil * 0.35
+        } else if (broken) {
+          scale = react.scale
         }
-        const born = Math.min(1, (now - f.entered) / 1050)
+        if (cw < 12 || ch < 12 || scale < 0.04) continue
+        const left = Math.round(x - root.left),
+          bottom = Math.round(root.bottom - y - ch)
+        const clipX = Math.max(0, left),
+          clipY = Math.max(0, bottom)
+        const clipW = Math.min(w, left + cw) - clipX,
+          clipH = Math.min(h, bottom + ch) - clipY
+        if (clipW < 8 || clipH < 8) continue
+        for (const other of figures.values()) other.group.visible = other.shadow.visible = other === f
+        const born = motion.matches || attacking || defending ? 1 : Math.min(1, (now - f.entered) / 1050)
         const ease = 1 - (1 - born) ** 3
         const lift = Math.sin(Math.PI * born) ** 1.4
-        const t = now / 1000 + Number(uid) * 0.9
-        const hit = slot.classList.contains('impact')
-        const strike = slot.classList.contains('lunge')
-        const guard = slot.classList.contains('defense')
-        f.group.scale.setScalar(motion.matches ? 1 : 0.15 + 0.85 * ease + 0.035 * lift)
-        const hovering = motion.matches || economical ? 0 : Math.sin(t * 1.8) * 0.055
-        f.group.position.set(
-          motion.matches
-            ? 0
-            : strike
-              ? 0.17 + Math.sin(t * 18) * 0.14
-              : hit
-                ? Math.sin(t * 31) * 0.12
-                : 0,
-          0.03 + (motion.matches ? 0 : -0.63 * (1 - ease) + 0.12 * lift + hovering),
-          0,
-        )
-        f.group.rotation.set(
-          0,
-          (guard ? -0.2 : 0.05) +
-            (motion.matches ? 0 : -0.72 * (1 - ease) + (economical ? 0 : 0.055 * Math.sin(t * 0.8))),
-          motion.matches ? 0 : strike ? -0.055 : 0,
-        )
+        f.group.scale.setScalar(scale * (0.15 + 0.85 * ease + 0.035 * lift))
+        f.group.position.set(0, 0.03 - 0.63 * (1 - ease) + 0.12 * lift, 0)
+        f.group.rotation.set(0, yaw - 0.72 * (1 - ease), tilt)
+        f.shadow.scale.setScalar(Math.max(0.1, scale * (attacking ? 0.75 : 1)))
         camera.top = 1.24
         camera.bottom = -1.24
         const right = 1.24 * (cw / ch)
         camera.left = -right
         camera.right = right
-        // Very small mobile tiles can be wider than usual; leave breathing room around the ears.
         camera.zoom = Math.min(1, right / 1.74)
         camera.updateProjectionMatrix()
         renderer.setViewport(left, bottom, cw, ch)
-        renderer.setScissor(left, bottom, cw, ch)
+        renderer.setScissor(clipX, clipY, clipW, clipH)
+        renderer.clear(false, true, false)
         renderer.render(scene, camera)
-        slot.dataset.modelRendered = 'true'
         renders++
+        visible++
+        if (defending)
+          surface!.dataset.clashDefender =
+            broken && react.scale < 1 ? 'defeated' : react.recoil ? 'recoil' : 'ready'
+        if (attacking) {
+          surface!.dataset.clash = pose.contact ? 'contact' : 'charge'
+          surface!.dataset.clashX = String(Math.round(x + cw / 2))
+          surface!.dataset.clashY = String(Math.round(y + ch / 2))
+        }
       }
-      for (const [uid, f] of figures) {
-        if (live.has(uid)) continue
-        f.slot.removeAttribute('data-model-rendered')
-        scene.remove(f.group, f.shadow)
-        figures.delete(uid)
+      if (clash && age >= CONTACT_MS) surface!.dataset.contactFired = 'true'
+      if (!fighting) {
+        surface!.removeAttribute('data-clash')
+        surface!.removeAttribute('data-clash-x')
+        surface!.removeAttribute('data-clash-y')
+        surface!.removeAttribute('data-clash-defender')
+        if (clashRef.current === clash) clashRef.current = null
       }
-      surface!.dataset.state = failed.size && !renders ? 'fallback' : renders ? 'ready' : 'loading'
-      if (!economical && performance.now() - started > 48 && ++costlyFrames >= 3) {
+      surface!.dataset.state = visible
+        ? 'ready'
+        : failed.size && !renders
+          ? 'fallback'
+          : renders
+            ? 'ready'
+            : 'loading'
+      if (!economical && performance.now() - started > 40 && ++costlyFrames >= 3) {
         economical = true
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1))
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 0.85))
         lastWidth = lastHeight = 0
         assetChanged = true
       }
@@ -305,17 +484,18 @@ export function SummonStage({ active, paused }: { active: boolean; paused: boole
       cancelAnimationFrame(raf)
       clearSlots()
       surface.removeEventListener('webglcontextlost', lost)
-      for (const source of sources.values()) {
+      for (const source of sources.values())
         source.traverse((obj) => {
           if (!(obj instanceof Mesh)) return
           obj.geometry.dispose()
           for (const mat of Array.isArray(obj.material) ? obj.material : [obj.material]) mat.dispose()
         })
-      }
       shadowGeo.dispose()
       shadowMat.dispose()
       shadowTex.dispose()
+      gradient.dispose()
       renderer.dispose()
+      surface.removeAttribute('data-contact-fired')
       surface.dataset.state = 'idle'
     }
   }, [active])

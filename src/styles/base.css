@@ -694,3 +694,18 @@ button {
     padding: 0.35em;
   }
 }
+
+/* Two owner-approved original manga illustrations are sampled independently
+   of the legacy atlas. Every other card keeps its original art. */
+.art.manga-sample > i {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  transform: none;
+  background-position: center;
+  background-size: cover;
+}
+.art.manga-sample.poster > i {
+  background-position: center 35%;
+}

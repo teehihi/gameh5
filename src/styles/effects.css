@@ -502,3 +502,162 @@
     animation-timing-function: steps(1, end);
   }
 }
+
+/* Attack choreography: the actual 3D fox crosses the table first, then the
+   ink claws strike exactly over the target. Other cards retain a fast 2D cue. */
+.fx > .attack-cue {
+  display: contents;
+}
+.attack-cue > span {
+  position: absolute;
+  pointer-events: none;
+}
+.clash-impact {
+  width: clamp(36px, calc(var(--front) * 0.64), 108px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  color: #ffe9b2;
+  animation: clash-contact 0.34s 0.1s cubic-bezier(0.12, 0.65, 0.26, 1) both;
+  filter: drop-shadow(0 2px 1px #50231c);
+}
+.clash-impact svg {
+  width: 100%;
+  height: 100%;
+  rotate: calc(var(--angle, 0rad) + 50deg);
+}
+.claw-shadow {
+  fill: #662c23;
+}
+.claw-core {
+  fill: #ffdb83;
+}
+.claw-glint {
+  fill: #fff7dc;
+}
+.clash-impact.guarded {
+  color: #bdeccd;
+  filter: drop-shadow(0 2px 1px #113a35);
+}
+.clash-impact.guarded svg {
+  fill: #29594ce0;
+  stroke: #c4ecd5;
+  rotate: none;
+}
+.ward-outer {
+  stroke-dasharray: 4 5;
+  stroke-width: 3;
+  fill: none;
+}
+.ward-inner {
+  stroke-width: 4;
+}
+.attack-cue.ranged .clash-impact {
+  color: #e2cdff;
+}
+.attack-cue.ranged .claw-core {
+  fill: #c3abff;
+}
+.attack-cue.ranged .claw-shadow {
+  fill: #503967;
+}
+.attack-cue.ranged.gear .claw-core {
+  fill: #b5e5e5;
+}
+.attack-cue.ranged.gear .claw-shadow {
+  fill: #2d565c;
+}
+.spell-trail {
+  width: clamp(16px, 3.2dvh, 36px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform-origin: center;
+  border-radius: 45% 55% 48% 52%;
+  border: 2px solid #bca3f3;
+  box-shadow:
+    inset 0 0 0 4px #d9c9f0,
+    0 2px 0 #603f80;
+  background: #f1e9ff;
+  animation: glyph-flight 0.34s ease-in both;
+}
+.gear .spell-trail {
+  aspect-ratio: 2.4;
+  border-radius: 2px;
+  background: #d1e9d1;
+  border-color: #ecba77;
+  box-shadow: 0 2px 0 #734b26;
+}
+.ranged .strike-line {
+  opacity: 0.3;
+}
+.arena:has(.summon-canvas[data-state='ready']) .fx-model-clash .physical .strike-line {
+  visibility: hidden;
+}
+
+/* A visible rendered contact frame (not a wall-clock guess) starts the
+   presentation cues. If 3D cannot render, the ordinary 2D timing remains. */
+.arena:has(.summon-canvas[data-state='ready']:not([data-contact-fired])) .fx-model-clash .clash-impact,
+.arena:has(.summon-canvas[data-state='ready']:not([data-contact-fired])):has(.fx-model-clash)
+  .life
+  > .damage {
+  animation: none;
+  opacity: 0;
+}
+.arena:has(.summon-canvas[data-state='ready']:not([data-contact-fired])) .fx-model-clash .card-fragment,
+.arena:has(.summon-canvas[data-state='ready']:not([data-contact-fired])):has(.fx-model-clash)
+  .unit-slot.impact
+  .unit-face {
+  animation: none;
+}
+.arena:has(.summon-canvas[data-state='ready'][data-contact-fired]) .fx-model-clash .clash-impact,
+.arena:has(.summon-canvas[data-state='ready'][data-contact-fired]) .fx-model-clash .card-fragment,
+.arena:has(.summon-canvas[data-state='ready'][data-contact-fired]):has(.fx-model-clash) .life > .damage,
+.arena:has(.summon-canvas[data-state='ready'][data-contact-fired]):has(.fx-model-clash)
+  .unit-slot.impact
+  .unit-face {
+  animation-delay: 0s;
+}
+.unit-slot[data-model-rendered='true'].lunge .unit-face,
+.unit-slot[data-model-rendered='true'].impact .unit-face {
+  animation: none;
+}
+@keyframes clash-contact {
+  0% {
+    opacity: 0;
+    scale: 0.52;
+  }
+  22% {
+    opacity: 1;
+    scale: 1.08;
+  }
+  65% {
+    opacity: 0.96;
+    scale: 1.14;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.38;
+  }
+}
+@keyframes glyph-flight {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.56);
+  }
+  18% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+    transform: translateX(var(--travel));
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--travel)) scale(1.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clash-impact,
+  .spell-trail {
+    display: none;
+  }
+}

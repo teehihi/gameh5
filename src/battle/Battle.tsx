@@ -109,15 +109,22 @@ export default function Battle({ setup, leave, again, settings, update }: Battle
           <SummonStage
             active={
               settings.models3d &&
-              match.players.some((player) =>
-                player.field.some((unit) => unit && hasSummonModel(unit.id)),
+              match.log.some(
+                (event) =>
+                  event.type === 'summon' &&
+                  event.card &&
+                  hasSummonModel(event.card) &&
+                  (active === 0 || event.turn < match.turn || event.seat === 0),
               )
             }
             paused={!!modal || !!result}
+            aiTurn={active === 1}
+            events={recent}
+            revision={revision}
           />
         </div>
         <Commands {...me} seconds={seconds} settings={settings} update={update} end={end} />
-        <Effects key={revision} events={recent} />
+        <Effects key={revision} events={recent} models3d={settings.models3d} />
         {controls.drag && (
           <div className="dragging-card" style={{ left: controls.drag.x, top: controls.drag.y }}>
             <Tile card={controls.drag.card} hand />
