@@ -1,22 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 174" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="g" x1="0" x2=".7" y1=".1" y2="1"><stop stop-color="#c7904d"/><stop offset=".47" stop-color="#fff0ae"/><stop offset="1" stop-color="#b97832"/></linearGradient>
-    <radialGradient id="b"><stop stop-color="#196581"/><stop offset=".55" stop-color="#143857"/><stop offset="1" stop-color="#091934"/></radialGradient>
-    <pattern id="x" width="16" height="16" patternUnits="userSpaceOnUse"><path d="m0 0 16 16m0-16L0 16" fill="none" stroke="#51719a" opacity=".28" stroke-width=".8"/></pattern>
-    <g id="top" stroke="url(#g)" fill="none">
-      <path d="m6 34 4-22 23-4M12 59V31l6-2 1-10 11-2 1-4h10l19 16 19-16h10l1 4 11 2 1 10 6 2v28" stroke-width="1.5"/>
-      <path d="m114 34-4-22-23-4M20 45l14-12 13 4 13 13 13-13 13-4 14 12M10 74Q76 46 60 21Q44 46 110 74M45 9l15 12L75 9"/>
-      <path d="m60 9 5 5-5 4-5-4Zm-42 13 8 3 6-1-4 6-7 3zm84 0-8 3-6-1 4 6 7 3z" fill="url(#g)"/>
+    <!-- Two whales circle the last sun. Each half can be read from either seat. -->
+    <g id="voyage">
+      <path fill="#b68c53" d="M14 105V30L30 14h140l16 16v75l-3-14V32l-15-15H32L17 32v59z"/>
+      <path fill="none" stroke="#d9b576" stroke-width="1.5" d="M14 40h12V26h14V14m120 0v12h14v14h12"/>
+      <path fill="#559787" d="M25 73V46h7V32h15V21h28L47 42zm150 0V46h-7V32h-15V21h-28l28 21z"/>
+      <path fill="#102e32" d="m28 62 7-13 16-13-13 7-4-7-5 12zm144 0-7-13-16-13 13 7 4-7 5 12z"/>
+      <path fill="#dbb56e" d="M100 14c10 17 45 21 64 54C143 46 120 42 100 33 80 42 57 46 36 68c19-33 54-37 64-54Z"/>
+      <path fill="#102e32" d="m100 20 6 10-6-3-6 3z"/>
+      <path fill="#659d88" d="M25 102Q43 53 98 37 60 53 39 81zm150 0Q157 53 102 37q38 16 59 44z"/>
+      <path fill="none" stroke="#c8a970" stroke-width="1.6" d="M22 140a78 78 0 0 1 156 0"/>
+      <path fill="#e3ba6f" d="m100 39 9 16-9 12-9-12zm-17 9 3 8-13 3zm34 0-3 8 13 3z"/>
+      <path fill="#c25035" d="m100 46 4 9-4 5-4-5z"/>
+      <path fill="#459580" d="M24 142q4 27 29 29c-20 2-32-15-29-29zm5-13c9 32 22 30 31 27-4 13-28 10-31-27z"/>
+    </g>
+    <g id="whale">
+      <path fill="currentColor" d="M44 149c-16-24 4-61 36-69 22-6 45 1 61 16 12 0 18-6 22-12 0 10-5 20-16 21 7 9 5 19 1 25-3-12-7-23-17-28-17-9-45-1-52 14-4 9-5 21-19 28-5 3-12 5-16 5Z"/>
+      <path fill="currentColor" d="M77 84q14-11 36-15L98 85M71 120q9-13 29-14-15 6-20 15l-14 10z"/>
+      <path fill="#102e32" d="M42 138q7-14 24-21-7 15-21 23 19-5 28-32-22 6-31 30zM71 99q26-24 62-3-34-15-62 3Z"/>
+      <path fill="#102e32" d="M46 144q14-4 21-15-5 13-21 15zM58 103q3-5 9-7l-8 10z"/>
+      <circle cx="52" cy="111" r="3.8" fill="#102e32"/>
+      <circle cx="120" cy="110" r="3.3" fill="currentColor"/>
+      <circle cx="129" cy="116" r="1.8" fill="currentColor"/>
     </g>
   </defs>
-  <rect x="1.5" y="1.5" width="117" height="171" rx="7" fill="url(#b)" stroke="url(#g)" stroke-width="3"/>
-  <rect x="6" y="6" width="108" height="162" rx="6" fill="url(#x)" stroke="url(#g)"/>
-  <use href="#top"/><use href="#top" transform="rotate(180 60 87)"/>
-  <g stroke="url(#g)" fill="none">
-    <path d="M60 26 108 87 60 148 12 87Z"/>
-    <circle cx="60" cy="87" r="37"/><circle cx="60" cy="87" r="33" stroke-dasharray="1 3" stroke-width="3"/>
-    <path d="M60 39 70 76 101 87 70 98 60 135 50 98 19 87 50 76Z" fill="url(#g)"/>
-    <path d="M60 39 60 87 70 76ZM60 135V87L50 98ZM19 87H60L50 76ZM101 87H60L70 98Z" fill="#8c613b"/>
-    <path d="m60 71 14 16-14 16-14-16z" fill="#08325a" stroke-width="2"/><path d="m60 77 7 10-7 10-7-10z" fill="#5bdef4"/>
-  </g>
+  <rect width="200" height="280" rx="7" fill="#071c20"/>
+  <rect x="4" y="4" width="192" height="272" rx="5" fill="#102e32" stroke="#d2a960" stroke-width="4"/>
+  <rect x="9" y="9" width="182" height="262" rx="2" fill="none" stroke="#92784f"/>
+  <use href="#voyage"/>
+  <use href="#voyage" transform="rotate(180 100 140)"/>
+  <use href="#whale" color="#f6e5b5"/>
+  <use href="#whale" color="#73c0a6" transform="rotate(180 100 140)"/>
+  <circle cx="100" cy="140" r="23" fill="#ca5435" stroke="#edbd72" stroke-width="2"/>
+  <path fill="#f5e6bf" d="m100 118 5 17 14 5-14 5-5 17-5-17-14-5 14-5z"/>
+  <path fill="#eeac61" d="m14 127 6 13-6 13-4-13zm172 0 4 13-4 13-6-13z"/>
 </svg>
