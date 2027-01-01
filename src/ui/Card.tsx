@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, Sparkles, MapPin } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Sparkles, MapPin, ZoomIn, ArrowLeft } from 'lucide-react'
 import { catalog, schools, type Card } from '../engine/catalog'
 import { cardType, condition, effectText, rarityText } from '../engine/text'
 import { cardOrigin } from '../engine/realms'
@@ -96,6 +96,7 @@ type DetailProps = {
 }
 export function CardDetail({ ids, start = 0, close, footer, liveStats }: DetailProps) {
   const [index, setIndex] = useState(start)
+  const [painting, setPainting] = useState(false)
   const card = catalog[ids[index]]
   const origin = cardOrigin(card)
   const count = ids.length
@@ -107,12 +108,59 @@ export function CardDetail({ ids, start = 0, close, footer, liveStats }: DetailP
     document.addEventListener('keydown', handler)
     return () => document.removeEventListener('keydown', handler)
   }, [count])
+  const navigation = count > 1 && (
+    <div className="detail-nav">
+      <button
+        className="icon"
+        aria-label="Lá trước"
+        onClick={() => setIndex((index - 1 + count) % count)}
+      >
+        <ChevronLeft />
+      </button>
+      <span>
+        {index + 1} / {count}
+      </span>
+      <button className="icon" aria-label="Lá sau" onClick={() => setIndex((index + 1) % count)}>
+        <ChevronRight />
+      </button>
+    </div>
+  )
+  if (painting) {
+    const back = () => setPainting(false)
+    return (
+      <Modal title={card.name} className={'painting ' + card.faction} close={back}>
+        <button type="button" className="painting-print" aria-label="Thu nhỏ tranh" onClick={back}>
+          <Art card={card} />
+        </button>
+        <div className="painting-caption">
+          <span className="painting-location">
+            <MapPin />
+            {origin.location}
+          </span>
+          <p>{card.flavor}</p>
+          {navigation}
+          <button type="button" className="outline" onClick={back}>
+            <ArrowLeft />
+            Về lá bài
+          </button>
+        </div>
+      </Modal>
+    )
+  }
   return (
     <Modal title="Chi tiết lá bài" className={'card-detail ' + card.faction} close={close}>
       <div className="detail-grid" key={card.id}>
-        <div className="large-wrap">
+        <button
+          type="button"
+          className="large-wrap"
+          aria-label="Xem tranh"
+          onClick={() => setPainting(true)}
+        >
           <Tile card={card} />
-        </div>
+          <span className="open-painting">
+            <ZoomIn /> Xem tranh
+          </span>
+        </button>
         <div className="detail-copy">
           <div className="detail-meta">
             <Mark name={card.faction} />
@@ -150,23 +198,7 @@ export function CardDetail({ ids, start = 0, close, footer, liveStats }: DetailP
           {footer?.(card)}
         </div>
       </div>
-      {count > 1 && (
-        <div className="detail-nav">
-          <button
-            className="icon"
-            aria-label="Lá trước"
-            onClick={() => setIndex((index - 1 + count) % count)}
-          >
-            <ChevronLeft />
-          </button>
-          <span>
-            {index + 1} / {count}
-          </span>
-          <button className="icon" aria-label="Lá sau" onClick={() => setIndex((index + 1) % count)}>
-            <ChevronRight />
-          </button>
-        </div>
-      )}
+      {navigation}
     </Modal>
   )
 }

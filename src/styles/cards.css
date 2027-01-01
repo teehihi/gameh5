@@ -585,3 +585,112 @@
     height: min(70dvh, 48rem);
   }
 }
+
+/* The inspection print reuses the same atlas cell, with no pennants or mask. */
+.large-wrap,
+.painting-print {
+  position: relative;
+  cursor: zoom-in;
+}
+.open-painting,
+.painting-location {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.92rem;
+  color: var(--accent);
+}
+.open-painting {
+  margin-top: 0.65em;
+}
+.painting {
+  --print: min(57vw, 76dvh, 32rem);
+  width: min(94vw, calc(var(--print) + 21rem));
+}
+.painting .modal-body {
+  display: grid;
+  grid-template-columns: var(--print) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 0;
+}
+.painting .modal-head {
+  grid-column: 2;
+  margin: 1rem 1.25rem 0;
+  gap: 0.45rem;
+}
+.painting .modal-head h2 {
+  font: 600 clamp(1.15rem, 2.3vw, 1.65rem)/1.22 var(--display);
+  color: var(--warm);
+}
+.painting-print {
+  display: block;
+  grid-area: 1 / 1 / 3;
+  width: var(--print);
+  height: var(--print);
+  place-self: center;
+  cursor: zoom-out;
+  outline-offset: -3px;
+}
+.painting-caption {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem 1.25rem;
+  gap: 1rem;
+  justify-content: center;
+}
+.painting-location {
+  justify-content: start;
+  color: var(--accent);
+}
+.painting-caption p {
+  font: italic 500 1.15rem/1.55 var(--display);
+  color: var(--warm);
+}
+.painting-caption .detail-nav {
+  margin-block: auto 0;
+}
+.painting-caption .outline {
+  font-size: 1rem;
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .painting {
+    --print: min(88dvh, 52vw);
+  }
+  .painting .modal-head {
+    margin-top: 0;
+  }
+  .painting-caption {
+    gap: 0.65rem;
+    padding-block: 0.6rem;
+  }
+  .painting-caption p {
+    font-size: 1rem;
+  }
+}
+@media (orientation: portrait) {
+  .painting {
+    --print: min(93vw, 57dvh, 32rem);
+    width: calc(var(--print) + 2px);
+  }
+  .painting .modal-body {
+    display: block;
+  }
+  .painting .modal-head {
+    margin: 0 1rem;
+  }
+  .painting-caption {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+  }
+  .painting-caption p,
+  .painting-location {
+    grid-column: 1/-1;
+    font-size: 0.95rem;
+  }
+  .painting-caption .detail-nav {
+    margin: 0;
+    justify-content: start;
+  }
+}
