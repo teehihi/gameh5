@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, Clock3, Hand, Shield, Swords, Trophy } from 'lucide-react'
 import { Modal, Mark } from './kit'
-import { tide, laneName } from '../engine/model'
+import { tide, laneName, laneIndices, LANES, SLOTS } from '../engine/model'
 
 export function Guide({
   close,
@@ -56,11 +56,12 @@ export function Guide({
           </p>
           <p>
             <Mark name="unit" /> <b>Quái</b> · 1 lần gọi thường mỗi lượt. Gọi đặc biệt bao nhiêu lần cũng
-            được nếu thỏa điều kiện và còn chỗ. Chủ lực chỉ gọi đặc biệt.
+            được nếu thỏa điều kiện và còn chỗ. Chủ lực chỉ gọi đặc biệt. Mỗi bên có {LANES} ô quái.
           </p>
           <p>
             <Mark name="spell" /> <b>Phép</b> · Phép tức thì dùng ngay từ tay. Phép duy trì chiếm một ô
-            hàng sau, có thể bỏ khi chuẩn bị. Hai bản cùng tên không duy trì đồng thời.
+            hàng sau (tổng {SLOTS} ô chung phép và bẫy), có thể bỏ khi chuẩn bị. Hai bản cùng tên không
+            duy trì đồng thời.
           </p>
           <p>
             <Mark name="trap" /> <b>Bẫy</b> · Đặt úp. Từ lượt sau, bẫy phù hợp tự lật, mỗi sự kiện chỉ
@@ -76,7 +77,7 @@ export function Guide({
         <>
           <h3>Đón trước dòng triều</h3>
           <div className="tide-demo">
-            {[0, 1, 2].map((i) => (
+            {laneIndices.map((i) => (
               <div className={tide(current) === i ? 'lit' : ''} key={i}>
                 <Mark name={i === tide(current) ? 'tide' : 'unit'} />
                 <span>{i === tide(current) ? '+200' : laneName(i)}</span>

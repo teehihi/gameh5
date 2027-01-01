@@ -24,12 +24,12 @@ if (process.env.SUMMON_VIDEO) {
       await page.screenshot({ path: frames + '/' + filename, quality: 92, type: 'jpeg', timeout: 20000 })
     }
     await shot()
-    await zone(page, 'unit-0-1').click({ force: true })
+    await zone(page, 'unit-0-2').click({ force: true })
     for (let i = 0; i < 25; i++) {
       await page.clock.fastForward(100)
       await shot()
     }
-    await expect(zone(page, 'unit-0-1')).toHaveAttribute('data-model-rendered', 'true', {
+    await expect(zone(page, 'unit-0-2')).toHaveAttribute('data-model-rendered', 'true', {
       timeout: 20000,
     })
     await writeFile(frames + '/timings.json', JSON.stringify({ count, stepMs: 100 }))

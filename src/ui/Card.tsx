@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Sparkles, MapPin } from 'lucide-react'
 import { catalog, schools, type Card } from '../engine/catalog'
 import { cardType, condition, effectText, rarityText } from '../engine/text'
+import { cardOrigin } from '../engine/realms'
 import { Art, Mark, Modal } from './kit'
 
 export function Values({
@@ -96,6 +97,7 @@ type DetailProps = {
 export function CardDetail({ ids, start = 0, close, footer, liveStats }: DetailProps) {
   const [index, setIndex] = useState(start)
   const card = catalog[ids[index]]
+  const origin = cardOrigin(card)
   const count = ids.length
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
@@ -134,6 +136,12 @@ export function CardDetail({ ids, start = 0, close, footer, liveStats }: DetailP
             ))}
           <div className="rules">
             <CardRules card={card} />
+          </div>
+          <div className="card-lore">
+            <span>
+              <MapPin size={14} /> {origin.name} · {origin.location}
+            </span>
+            <p>{origin.lore}</p>
           </div>
           <div className="flavor">
             <Sparkles size={16} />

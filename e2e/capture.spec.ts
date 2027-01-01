@@ -19,6 +19,7 @@ if (process.env.CAPTURE) {
         type: 'jpeg',
         quality: 94,
         animations: 'disabled',
+        timeout: 20000,
       })
     }
     const click = (name: string) => press(button(page, name))
@@ -39,7 +40,7 @@ if (process.env.CAPTURE) {
     expect(s.turn).toBe(5)
     await shot('battle')
     await click('Chiến đấu')
-    if (!(await page.locator('.ranks.s0 .focused').count())) await press(zone(page, 'unit-0-0'))
+    if (!(await page.locator('.ranks.s0 .focused').count())) await press(zone(page, 'unit-0-4'))
     await expect(page.locator('.forecast').first()).toBeVisible()
     await shot('target')
     await click('Xem chi tiết')

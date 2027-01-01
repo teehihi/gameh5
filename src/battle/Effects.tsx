@@ -3,6 +3,7 @@ import type { Entry } from '../engine/model'
 import { other } from '../engine/model'
 import { catalog } from '../engine/catalog'
 import { Tile } from '../ui/Card'
+import { Mark } from '../ui/kit'
 import { playerZone, unitZone, supportZone } from './selection'
 
 function point(zone: string) {
@@ -85,7 +86,7 @@ export default function Effects({ events }: { events: Entry[] }) {
           )
         if (e.type === 'summon')
           return (
-            <span key={i} className="fx-seal" data-fx={i}>
+            <span key={i} className={'fx-seal ' + (e.card ? catalog[e.card].faction : '')} data-fx={i}>
               <svg viewBox="0 0 100 100" fill="none" stroke="currentColor">
                 <circle cx="50" cy="50" r="42" strokeWidth="1.2" strokeDasharray="2 6" />
                 <path d="M50 5 95 50 50 95 5 50Z M50 13 87 50 50 87 13 50Z" strokeWidth="1.2" />
@@ -94,6 +95,11 @@ export default function Effects({ events }: { events: Entry[] }) {
                   fill="currentColor"
                 />
               </svg>
+              {e.card && (
+                <span className="seal-crest">
+                  <Mark name={catalog[e.card].faction} />
+                </span>
+              )}
             </span>
           )
         if (e.type === 'boost')

@@ -13,6 +13,8 @@ import {
 import { catalog, DECK_SIZE, decks, schools, starters, type Faction } from '../engine/catalog'
 import { Mark, Tools, Modal, Portrait, Crest } from './kit'
 import { CardDetail, Tile } from './Card'
+import { chronicles, realms } from '../engine/realms'
+import Chronicle from './Chronicle'
 import type { Settings } from './preferences'
 
 export type Page = 'lobby' | 'collection' | 'builder'
@@ -133,7 +135,13 @@ function DeckInfo({
       <div className="deck-info-grid">
         <div className="deck-story">
           <h3>{d.style}</h3>
-          <p className="story">{d.story}</p>
+          <p className="story">
+            <b>
+              {chronicles[faction].title} · {realms[faction].name}
+            </b>
+            <br />
+            {realms[faction].story}
+          </p>
           {combo.length === d.combo.length && (
             <>
               <h4>Phối hợp</h4>
@@ -164,7 +172,7 @@ function DeckInfo({
 }
 
 export default function Lobby({ settings, update, go, start }: MenuProps & { start: () => void }) {
-  const [dialog, setDialog] = useState<'deck' | 'setup' | null>(null)
+  const [dialog, setDialog] = useState<'deck' | 'setup' | 'chronicle' | null>(null)
   const { selected, opponent } = settings
   const saved = settings.decks[selected]
   const deck = schools[selected]
@@ -212,7 +220,15 @@ export default function Lobby({ settings, update, go, start }: MenuProps & { sta
             <Crest faction={selected} />
           </h2>
           <p className="deck-identity">{deck.identity}</p>
-          <p className="deck-tale">{deck.story}</p>
+          <p className="deck-tale">{chronicles[selected].premise}</p>
+          <button type="button" className="chronicle-open" onClick={() => setDialog('chronicle')}>
+            <BookOpen />
+            <span>
+              <small>{realms[selected].name} · Sử ký bộ bài</small>
+              <b>{chronicles[selected].title}</b>
+            </span>
+            <ChevronRight />
+          </button>
         </div>
         <div className="lobby-controls">
           <button
@@ -255,6 +271,7 @@ export default function Lobby({ settings, update, go, start }: MenuProps & { sta
           edit={() => go('builder')}
         />
       )}
+      {dialog === 'chronicle' && <Chronicle faction={selected} close={() => setDialog(null)} />}
       {dialog === 'setup' && (
         <Lineup settings={settings} update={update} close={() => setDialog(null)} />
       )}

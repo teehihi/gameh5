@@ -26,26 +26,28 @@ Mở địa chỉ Vite in trong terminal, thường là `http://localhost:5173/`
 
 ## Chơi ván đầu
 
-1. Ở **Đấu trường**, chọn Nhật Vệ để thử phòng thủ hoặc Vân Lộc để thử gọi nhiều quân. Nút **Xem bộ bài** giải thích cách phối hợp. Thiết lập cho phép chọn máy, bên đi trước và tốc độ máy.
+1. Ở **Đấu trường**, chọn Nhật Vệ để thử phòng thủ hoặc Vân Lộc để thử gọi nhiều quân. Nút **Sử ký bộ bài** mở ba chương lore của phe; **Xem bộ bài** giải thích cách phối hợp. Thiết lập cho phép chọn máy, bên đi trước và tốc độ máy.
 2. Chọn **Vào trận**. Mỗi bên có 4.000 LP và năm lá. Bên mở trận không rút thêm, không tấn công ở lượt 1. Từ lượt sau, mỗi bên tự rút một lá đầu lượt của mình.
-3. Chạm lá có viền sáng, chọn **Công** hoặc **Thủ**, rồi chạm ô sáng. Có thể kéo thả bằng chuột hoặc cảm ứng. Chọn lá mờ để xem lý do. Một lượt có một lần gọi thường và có thể gọi đặc biệt nhiều lần khi thỏa điều kiện, còn chỗ.
-4. Đặt bẫy úp ở hàng sau. Từ lượt kế, bẫy phù hợp tự lật. Phép tức thì dùng trực tiếp từ tay. Phép duy trì dùng chung hai ô hàng sau với bẫy.
+3. Chạm lá có viền sáng, chọn **Công** hoặc **Thủ**, rồi chạm ô sáng. Có thể kéo thả bằng chuột hoặc cảm ứng. Chọn lá mờ để xem lý do. Một lượt có một lần gọi thường và có thể gọi đặc biệt nhiều lần khi thỏa điều kiện, còn chỗ trong năm ô quái mỗi bên.
+4. Đặt bẫy úp ở hàng sau. Từ lượt kế, bẫy phù hợp tự lật. Phép tức thì dùng trực tiếp từ tay. Phép duy trì dùng chung năm ô hàng sau với bẫy; kho bài và khu đã dùng ở hai bệ riêng.
 5. Chọn **Chiến đấu** để khóa bước chuẩn bị, chọn quân có kiếm vàng rồi chạm đích đỏ. Bẫy có thể thay đổi dự báo. Khi đối phương hết quái, đánh vào chân dung. Riêng lượt 2, sương chỉ cho quân ở cột sáng đánh trực tiếp. Đánh quái không bị giới hạn theo cột.
 6. Chọn **Kết lượt**. Mỗi lượt có 90 giây. Bạn thua khi hết giờ hai lượt liên tiếp của mình, không đủ lá khi phải rút, đầu hàng hoặc LP về 0. Mở hướng dẫn, lịch sử, chi tiết hoặc tạm dừng sẽ dừng cả máy lẫn đồng hồ trong chế độ offline.
 
 Chạm quái trên sân và mở **Xem chi tiết** để đọc nguồn từng thay đổi chỉ số. Nút đếm lá trên avatar của bạn mở cả tay. **Bộ sưu tập** tìm được tên không dấu. **Xây bộ bài** cho phép chỉnh, lưu hoặc phục hồi bộ gốc từng phe. Trình duyệt lưu bộ và tùy chọn bằng `localStorage` nếu được phép. Tải lại trang sẽ bỏ ván đang chơi.
 
+## Bến Giao Triều và sử ký bốn cõi
+
+Bàn đấu có năm ô quái + năm ô phép/bẫy mỗi bên, Cột Triều xoay qua năm cột. Đọc sử ký 12 chương, mỗi lá trong 44 mẫu có vai trò và xuất xứ riêng. [Tổng quan thế giới và sân đấu](docs/realms-and-five-lanes.md)
+
 ## Giao diện thực tế
 
-![Dự báo đòn trên màn hình ngang 844 × 390](docs/screenshots/target-mobile.jpg)
+![Cả hai tuyến quái đầy năm ô, mobile ngang](docs/screenshots/realms-five-landscape.jpg)
 
-| Màn hình | Ảnh từ bản production |
+| Màn hình | Ảnh từ bản production 5+5 |
 |---|---|
-| Sảnh | [Desktop](docs/screenshots/lobby.jpg) · [Mobile ngang](docs/screenshots/lobby-mobile.jpg) |
-| Chuẩn bị | [Desktop](docs/screenshots/battle.jpg) · [Mobile ngang](docs/screenshots/battle-mobile.jpg) |
-| Chọn đích | [Desktop](docs/screenshots/target.jpg) · [Mobile ngang](docs/screenshots/target-mobile.jpg) |
-| Nguồn ATK/DEF | [Desktop](docs/screenshots/stats.jpg) · [Mobile ngang](docs/screenshots/stats-mobile.jpg) |
-| Quản lý lá | [Sưu tập](docs/screenshots/collection.jpg) · [Chi tiết](docs/screenshots/detail.jpg) · [Xây bộ](docs/screenshots/builder.jpg) |
+| Sử ký | [Desktop](docs/screenshots/realms-chronicle-desktop.jpg) · [Mobile ngang](docs/screenshots/realms-chronicle-landscape.jpg) |
+| Trận đấu 10 quái | [Desktop](docs/screenshots/realms-five-desktop.jpg) · [Mobile ngang](docs/screenshots/realms-five-landscape.jpg) |
+| Lore của Hồ Ly | [Chi tiết lá](docs/screenshots/realms-fox-lore.jpg) |
 
 ## Tài liệu bàn giao
 
@@ -56,7 +58,7 @@ Chạm quái trên sân và mở **Xem chi tiết** để đọc nguồn từng 
 | Tám tên đề xuất, ba hướng mỹ thuật, cốt truyện, tài sản và rủi ro IP | [Nhận diện](docs/identity.md) · [Tranh](public/art) · [Khung và biểu tượng](public/ui) |
 | Bốn bộ, chuỗi phối hợp, cách đối phó, giới hạn và xác suất | [Phân tích](docs/decks.md) · [44 mẫu lá](docs/card-list.md) · [20.000 ván máy](docs/simulation.md) |
 | Dữ liệu có thể sửa và hợp đồng dữ liệu | [Thẻ](src/data/cards.json) · [Bộ](src/data/decks.json) · [Schema thẻ](docs/cards.schema.json) · [Schema bộ](docs/decks.schema.json) |
-| Kiểm chứng và giới hạn | [Kiểm thử Atelier](docs/arena-polish.md) · [Các phép thử bản gốc](docs/testing.md) · [Giấy phép thành phần](public/third-party-licenses.txt) |
+| Kiểm chứng và giới hạn | [Bến Giao Triều](docs/realms-and-five-lanes.md) · [Kiểm thử Atelier](docs/arena-polish.md) · [Các phép thử bản gốc](docs/testing.md) · [Giấy phép thành phần](public/third-party-licenses.txt) |
 
 ## Kiểm thử và thay đổi dữ liệu
 
@@ -71,7 +73,7 @@ npm run balance -- 1000
 - `npm run test:e2e` dựng cả bản PWA và HTML độc lập, tự mở máy chủ xem thử cổng 4187 rồi chạy Playwright desktop và cảm ứng ngang. Xem [hướng dẫn chạy thêm Firefox, WebKit và chụp lại ảnh](docs/testing.md).
 - Sau khi sửa thẻ, chạy `npm run validate -- --export` để tái tạo schema và danh mục. Chạy `npm run balance -- 1000 --save` để cập nhật báo cáo. Đổi thứ tự đi trước trên cùng tay mở đầu để giảm ảnh hưởng của hạt xáo bài.
 
-**Kết quả lần hoàn thiện Atelier.** 55 ca Vitest và 34 ca Playwright trên Chromium desktop/cảm ứng ngang đạt, hai ca kéo thả được bỏ qua theo loại đầu vào. Đã kiểm tra thêm bảy kích thước khung nhìn và chuyển động riêng của từng hành động. [Chi tiết đợt thử mới](docs/arena-polish.md). Đợt kiểm tra bản gốc trước đây đạt 51 ca trên Chromium, Firefox và WebKit; chưa chạy lại Firefox/WebKit ở Atelier. Cả bốn phe đã chơi từ sảnh đến chiến thắng và đấu lại. Trong 20.000 ván máy, trung vị là 12 lượt đơn. Tỉ lệ thắng khi đấu khác phe trải từ 48,3% đến 52,7%. Bên đi trước thắng 46,0% trên toàn mẫu. Các con số đo hành vi của máy, cần tiếp tục đối chiếu với người chơi.
+**Bản Bến Giao Triều.** 56 Vitest đạt; sáu ca browser mới chạy thật trên Chromium desktop và cảm ứng ngang, kiểm tra đúng năm ô của từng hàng, bảy kích thước, 10 quái trên sân và 12 chương lore. 20.000 ván máy có trung vị 10 lượt đơn; tỷ lệ thắng khi đấu khác phe 46,8%–54,8%, bên đi trước 45,8%. Xem [kết quả thử mới](docs/realms-and-five-lanes.md) và [mô phỏng](docs/simulation.md). Chưa đo FPS hoặc cân bằng với người thật trên điện thoại vật lý.
 
 ## Kiến trúc và phạm vi
 
@@ -82,6 +84,6 @@ Bản thử đấu máy tại chỗ, không có dịch vụ PvP, ghép trận, t
 ## Quyết định còn mở
 
 - Chọn tên quốc tế sau khi thử phát âm và tra cứu nhãn hiệu tại thị trường dự kiến. **Chưa chốt tên thương mại.**
-- Đo với người thật trước khi chốt 24 lá, giới hạn bản sao, mức +200, sương lượt 2, hai ô hàng sau và ưu tiên bẫy tự động.
+- Đo với người thật trước khi chốt 24 lá, giới hạn bản sao, mức +200, sương lượt 2, năm ô hàng sau, mật độ quái và ưu tiên bẫy tự động.
 - Kiểm tra lại chênh lệch đi trước, cặp Nhật Vệ gặp Hải Cơ, thời lượng 90 giây và quy tắc hai lần hết giờ.
 - Xác nhận chính sách hai bên cùng mất kết nối và cửa sổ 30 giây trước khi làm PvP. Chọn thiết bị mục tiêu, cách phân phối và quy trình duyệt quyền tài sản trước khi phát hành.

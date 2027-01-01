@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newMatch, play, submit, tick, forfeit } from '../src/engine/match'
-import { TURN_MS, tide } from '../src/engine/model'
+import { TURN_MS, tide, LANES, SLOTS } from '../src/engine/model'
 import { legal, stats } from '../src/engine/rules'
 import { GRACE_MS, presence, settle, viewFor, type Presence } from '../src/engine/session'
 import { fresh, give, unit, use } from './fixtures'
@@ -13,6 +13,10 @@ describe('turn lifecycle', () => {
       [4000, 19, 5],
     ])
     expect(s.phase).toBe('prepare')
+    for (const p of s.players) {
+      expect(p.field).toEqual(Array(LANES).fill(null))
+      expect(p.back).toEqual(Array(SLOTS).fill(null))
+    }
     expect(s.turn).toBe(1)
     s = play(s, { type: 'end' })
     expect(s.players.map((p) => p.hand.length)).toEqual([5, 6])
@@ -70,13 +74,13 @@ describe('turn lifecycle', () => {
   })
   it('rotates the light across both sides and recomputes rather than accumulating it', () => {
     const s = fresh()
-    for (const p of s.players) p.field[1] = unit('moon-an', 54)
-    expect([1, 2, 3, 4].map(tide)).toEqual([1, 2, 0, 1])
-    expect(stats(s, 0, 1)).toEqual({ atk: 1650, def: 1100 })
-    expect(stats(s, 1, 1)).toEqual(stats(s, 0, 1))
+    for (const p of s.players) p.field[tide(1)] = unit('moon-an', 54)
+    expect([1, 2, 3, 4, 5, 6].map(tide)).toEqual([2, 3, 4, 0, 1, 2])
+    expect(stats(s, 0, tide(1))).toEqual({ atk: 1650, def: 1100 })
+    expect(stats(s, 1, tide(1))).toEqual(stats(s, 0, tide(1)))
     const t = play(s, { type: 'end' })
-    expect(stats(t, 0, 1)).toEqual({ atk: 1450, def: 900 })
-    expect(stats(s, 0, 1)).toEqual({ atk: 1650, def: 1100 })
+    expect(stats(t, 0, tide(1))).toEqual({ atk: 1450, def: 900 })
+    expect(stats(s, 0, tide(1))).toEqual({ atk: 1650, def: 1100 })
   })
 })
 describe('deadlines, presence and perspective', () => {

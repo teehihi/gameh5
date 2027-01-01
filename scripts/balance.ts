@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs'
 import { choose } from '../src/engine/ai'
 import { catalog, factions, schools, starters, type Faction } from '../src/engine/catalog'
 import { newMatch, play } from '../src/engine/match'
-import { OPENING, type Match } from '../src/engine/model'
+import { OPENING, LANES, SLOTS, type Match } from '../src/engine/model'
 
 const n = Number(process.argv[2] ?? 250)
 if (!Number.isInteger(n) || n < 1) throw new Error('Số hạt xáo bài phải là số nguyên dương.')
@@ -91,6 +91,8 @@ function allPresent(size: number, groups: number[]) {
 }
 const output = [
   '# Kết quả mô phỏng',
+  '',
+  'Bàn thử này có ' + LANES + ' ô quái + ' + SLOTS + ' ô phép/bẫy mỗi bên. Các trị số lá và bộ 24 lá giữ nguyên.',
   '',
   'Chạy `npm run balance -- ' +
     n +

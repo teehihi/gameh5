@@ -83,7 +83,7 @@ test('keeps the table, complete enemy hand, and named cards on screen through ev
   }
   await page.setViewportSize({ width: 844, height: 390 })
   await press(button(page, 'Chiến đấu'))
-  if (!(await page.locator('.ranks.s0 .focused').count())) await press(zone(page, 'unit-0-0'))
+  if (!(await page.locator('.ranks.s0 .focused').count())) await press(zone(page, 'unit-0-4'))
   await expect(page.locator('.arena')).toHaveClass(/choosing-target/)
   await expect(page.locator('.forecast')).toHaveCount(2)
   for (const size of sizes) {

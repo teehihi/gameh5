@@ -11,11 +11,11 @@ async function summonFox(page: Page, entry = './') {
   const s = await start(page, 'wild', 'sun', 700, entry)
   const uid = s.players[0].hand.find((card) => card.id === 'wild-ly')!.uid
   const move = legal(s).find(
-    (m) => m.type === 'summon' && m.uid === uid && m.lane === 1 && m.stance === 'attack',
+    (m) => m.type === 'summon' && m.uid === uid && m.lane === 2 && m.stance === 'attack',
   )!
   await perform(page, s, move)
   await verify(page, play(s, move))
-  return zone(page, 'unit-0-1')
+  return zone(page, 'unit-0-2')
 }
 
 test('renders a real summoned fox on its live lane without intercepting input', async ({

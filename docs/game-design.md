@@ -13,15 +13,15 @@ Một người dẫn đường chọn một trong bốn đoàn thuyền và thá
 
 ## 2. Bàn đấu và tài nguyên
 
-![Ví dụ lượt 5 khi chơi Nhật Vệ gặp Vân Lộc](screenshots/battle.jpg)
+![Bến Giao Triều với cả hai tuyến quân đầy năm ô](screenshots/realms-five-desktop.jpg)
 
 | Khu vực | Luật công khai |
 |---|---|
 | LP | Mỗi bên 4.000 LP. Hồi tối đa 4.000. Mất đến 0 xử thua ngay, không để số âm. |
 | Bộ bài | 24 lá cùng phe. Mỗi mã tối đa ba bản, huyền thoại tối đa hai. Thứ tự rút bí mật. Xáo rồi rút năm lá mỗi bên, còn 19 lá trong kho. Không đổi tay đầu. |
 | Tay | Chỉ chủ sở hữu biết lá, cả hai biết số lượng. Không giới hạn tay. Có nút xem trọn tay nếu màn hình hẹp. |
-| Tuyến trước | Ba ô quái mỗi bên, một quái mỗi ô. Tất cả ngửa, ở thế công hoặc thủ. Không đổi cột hay tự hiến quân. |
-| Hàng sau | Hai ô chung cho phép duy trì và bẫy mỗi bên. Phép ngửa, bẫy úp. Không đặt đè. Phép tức thì dùng từ tay kể cả khi cả hai ô đã đầy. |
+| Tuyến trước | Năm ô quái mỗi bên, một quái mỗi ô. Tất cả ngửa, ở thế công hoặc thủ. Không đổi cột hay tự hiến quân. |
+| Hàng sau | Năm ô chung cho phép duy trì và bẫy mỗi bên. Phép ngửa, bẫy úp. Không đặt đè. Phép tức thì dùng từ tay kể cả khi cả năm ô đã đầy. |
 | Khu đã dùng | Quái bị phá, phép đã dùng hoặc rời sân, bẫy đã lật hoặc bị phá đều vào đây, công khai. Chưa có lá tái chế hoặc hồi sinh. |
 
 Quái có ATK và DEF. Phép và bẫy không có hai chỉ số này. Cấp độ không cần thiết trong v1 vì điều kiện gọi, vị trí và số lá trong tay đã giới hạn tài nguyên. Độ hiếm thể hiện bằng một, hai hoặc ba hình thoi. Chủ lực huyền thoại phải đáp ứng điều kiện gọi đặc biệt như ghi trên lá. [Dữ liệu và phân tích từng phe](decks.md)
@@ -59,10 +59,10 @@ Người đi trước do thiết lập trận quyết định, mặc định là
 
 ## 4. Cột Triều và sương mở trận
 
-- Từ góc nhìn cố định của bàn, ba cột có chỉ số 0, 1, 2 từ trái sang phải. Cột sáng là `lượt % 3`, tức **giữa → phải → trái → giữa**. Cột thay đổi sau mỗi lượt đơn. HUD chỉ rõ cột hiện tại và cột kế.
+- Từ góc nhìn cố định của bàn, năm cột có chỉ số 0, 1, 2, 3, 4 từ trái sang phải. Cột sáng là `(lượt + 1) % 5`, tức **giữa → phải trong → phải ngoài → trái ngoài → trái trong → giữa**. Cột thay đổi sau mỗi lượt đơn. HUD chỉ rõ cột hiện tại và cột kế.
 - Quái của cả hai bên tại cột sáng nhận +200 ATK và +200 DEF khi còn ở đó. Đây là hiệu ứng sân động. Điểm cộng mất ngay khi triều đi qua. Con số trên sân đã bao gồm mọi thay đổi. Có thể tấn công chéo cột.
 - **Sương mở trận** là quy tắc sân thử nghiệm chống dồn sát thương quá sớm. Riêng lượt 2, khi sân đối phương trống, chỉ quái ở cột sáng được đánh trực tiếp. Mọi quái thế công còn đòn đều được đánh quái đối phương. Nếu một đòn vừa dọn sạch tuyến trước, xét lại điều kiện trực tiếp trước đòn kế. Từ lượt 3 không còn sương.
-- Ví dụ ở lượt 2, nếu quân bên trái dọn quái cuối cùng thì quân còn đòn bên phải được đánh vào LP. Đổi thứ tự hai quân có thể làm mất cơ hội đánh trực tiếp. Đòn do bẫy chặn vẫn đã tiêu.
+- Ví dụ ở lượt 2, nếu quân bên trái dọn quái cuối cùng thì quân còn đòn ở cột phải trong được đánh vào LP. Đổi thứ tự hai quân có thể làm mất cơ hội đánh trực tiếp. Đòn do bẫy chặn vẫn đã tiêu.
 
 ## 5. Triệu hồi, phép và tư thế
 
@@ -71,7 +71,7 @@ Người đi trước do thiết lập trận quyết định, mặc định là
 3. **Đổi thế.** Trong chuẩn bị của mình, mỗi quái còn trên sân từ lượt trước được đổi một lần, khi chưa đổi hay đánh trong lượt này. Quái vừa gọi chưa được tự đổi. Phép hoặc bẫy có thể buộc đổi và ghi nhận lượt đổi. Bước chiến đấu không đổi thế. Một quái đổi sang công được đánh nếu đáp ứng các điều kiện khác.
 4. **Phép tức thì.** Chọn đích hợp lệ trước khi trả lá. Nếu không có đích, lệnh bị từ chối và lá vẫn trên tay. Phép được đưa vào khu đã dùng, sau đó hiệu ứng giải quyết một lần. Phép tăng cả đội dạng tức thì chỉ tác động các quái đang ở sân khi dùng.
 5. **Phép duy trì.** Đặt ngửa vào ô trống. Mỗi bên chỉ duy trì một bản của cùng mã. Hiệu ứng tính lại cả cho quân vào sân sau. Chủ phép có thể bỏ phép trong chuẩn bị để giải phóng ô. Cả hai dạng phép đều tính là đã dùng phép trong lượt. Bỏ phép không xóa lần dùng đó.
-6. **Bẫy.** Đặt úp trong chuẩn bị. Không được tự bỏ bẫy hoặc lật tùy ý. Bẫy chỉ đủ điều kiện khi lượt đặt nhỏ hơn lượt hiện tại. Hai bẫy cùng mã được phép chiếm hai ô. Phá bẫy úp sẽ lộ lá trong khu đã dùng và bỏ qua kích hoạt.
+6. **Bẫy.** Đặt úp trong chuẩn bị. Không được tự bỏ bẫy hoặc lật tùy ý. Bẫy chỉ đủ điều kiện khi lượt đặt nhỏ hơn lượt hiện tại. Các bản bẫy cùng mã được phép chiếm các ô khác nhau trong giới hạn bộ bài và năm ô. Phá bẫy úp sẽ lộ lá trong khu đã dùng và bỏ qua kích hoạt.
 
 ## 6. Chiến đấu
 

@@ -21,7 +21,7 @@ test('plays a physical spell pop, two-sided trap turn, and summon seal without d
   await expect(page.locator('.fx-spell')).toHaveCSS('animation-name', 'spell-stamp')
   // The effect is a presentation only; summon immediately while it is active.
   await click('Miên Dệt Nguyệt')
-  await press(zone(page, 'unit-0-2'))
+  await press(zone(page, 'unit-0-3'))
   await expect(page.locator('.fx-seal')).toHaveCSS('animation-name', 'seal-imprint')
   await expect(page.locator('.fx-trap .fx-flip-card')).toHaveCSS('animation-name', 'paper-flip')
   await expect(page.locator('.fx-flip-back')).toHaveCSS('backface-visibility', 'hidden')
@@ -40,9 +40,9 @@ test('plays a physical spell pop, two-sided trap turn, and summon seal without d
       animations: 'allow',
     })
   }
-  await expect(zone(page, 'unit-0-2')).toHaveClass(/occupied/)
+  await expect(zone(page, 'unit-0-3')).toHaveClass(/occupied/)
   await click('Chiến đấu')
-  await press(zone(page, 'unit-1-2'))
+  await press(zone(page, 'unit-1-3'))
   await expect(page.locator('.life.s0 .lp b')).toHaveText('4000')
   await expect(page.locator('.ranks.s0 .spent-label')).toBeVisible()
 })
@@ -52,9 +52,9 @@ test('shows separate attack, torn card, and LP cues at the true lane', async ({ 
   const s = await start(page, 'sun', 'wild', 700)
   await through(page, s, 5)
   await press(button(page, 'Chiến đấu'))
-  if (!(await page.locator('.ranks.s0 .focused').count())) await press(zone(page, 'unit-0-0'))
-  await expect(zone(page, 'unit-1-1').locator('.forecast')).toHaveText('−50 LP')
-  await press(zone(page, 'unit-1-1'))
+  if (!(await page.locator('.ranks.s0 .focused').count())) await press(zone(page, 'unit-0-4'))
+  await expect(zone(page, 'unit-1-0').locator('.forecast')).toHaveText('−50 LP')
+  await press(zone(page, 'unit-1-0'))
   await expect(page.locator('.strike-line')).toHaveCSS('animation-name', 'ink-strike')
   await expect(page.locator('.fx-shatter .card-fragment')).toHaveCount(3)
   await expect(page.locator('.life.s1 .damage')).toHaveText('−50')
@@ -65,7 +65,7 @@ test('shows separate attack, torn card, and LP cues at the true lane', async ({ 
         (rows) => rows.length > 0 && rows.every((row) => getComputedStyle(row).position !== 'absolute'),
       ),
   ).toBe(true)
-  await expect(zone(page, 'unit-1-1')).toHaveClass(/vacant/)
+  await expect(zone(page, 'unit-1-0')).toHaveClass(/vacant/)
   await expect(page.locator('.life.s1 .lp b')).toHaveText('3200')
   const shatterAt = await page.locator('.fx-shatter').evaluate((el) => {
     return {
@@ -73,7 +73,7 @@ test('shows separate attack, torn card, and LP cues at the true lane', async ({ 
       y: parseFloat((el as HTMLElement).style.top),
     }
   })
-  const lane = await zone(page, 'unit-1-1').boundingBox()
+  const lane = await zone(page, 'unit-1-0').boundingBox()
   expect(lane).not.toBeNull()
   expect(Math.abs(shatterAt.x - (lane!.x + lane!.width / 2))).toBeLessThan(2)
   expect(Math.abs(shatterAt.y - (lane!.y + lane!.height / 2))).toBeLessThan(2)

@@ -5,6 +5,8 @@ import {
   other,
   tide,
   TIDE_BONUS,
+  LANES,
+  SLOTS,
   type HandMove,
   type Match,
   type Play,
@@ -175,7 +177,7 @@ export function unavailable(s: Match, c: Card) {
   if (s.phase === 'battle') return 'Chỉ dùng bài trên tay khi chuẩn bị.'
   const p = s.players[s.active]
   if (c.kind === 'unit') {
-    if (p.field.every(Boolean)) return 'Đã đầy 3 ô quái.'
+    if (p.field.every(Boolean)) return 'Đã đầy ' + LANES + ' ô quái.'
     if (c.summon.normal && s.normalUsed && c.summon.special === 'never')
       return 'Đã dùng lượt triệu hồi thường.'
     return (
@@ -186,7 +188,7 @@ export function unavailable(s: Match, c: Card) {
   }
   if (c.kind === 'trap' || c.ability.when === 'present') {
     if (c.kind === 'spell' && p.back.some((x) => x?.id === c.id)) return 'Phép này đã có trên sân.'
-    return 'Cả hai ô phép và bẫy đều đầy.'
+    return 'Đã đầy ' + SLOTS + ' ô phép và bẫy.'
   }
   const e = c.ability.effect
   if (e.op === 'break') return 'Đối thủ chưa có phép hoặc bẫy trên sân.'

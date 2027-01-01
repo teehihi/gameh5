@@ -66,6 +66,9 @@ export function Ranks({
               <span className="slot-face">
                 {target ? <Plus /> : <Mark name="unit" />}
                 <small>{target ? 'Triệu hồi' : 'Quái'}</small>
+                <i className="lane-index" aria-hidden="true">
+                  {String(lane + 1).padStart(2, '0')}
+                </i>
               </span>
             </button>
           )
@@ -160,6 +163,9 @@ export function Backline({
         onClick={() => overlay({ kind: 'grave', seat })}
       >
         <span className="stack">{top ? <Art card={catalog[top.id]} /> : <Mark name="buried" />}</span>
+        <span className="pile-tag" aria-hidden="true">
+          Đã dùng
+        </span>
         <b>{p.grave.length}</b>
       </button>
       {p.back.map((b, slot) => {
@@ -222,6 +228,9 @@ export function Backline({
         title="Số lá trong kho"
       >
         <span className="stack">{p.deck.length > 0 && <span className="card-back" />}</span>
+        <span className="pile-tag" aria-hidden="true">
+          Kho bài
+        </span>
         <b>{p.deck.length}</b>
       </span>
     </div>

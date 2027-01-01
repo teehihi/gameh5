@@ -97,7 +97,7 @@ export function newMatch({ seats, first = 0, seed, now }: Rules): Match {
     'start',
     'Mỗi bên nhận 5 lá và 4.000 LP. Bên đi trước không rút thêm và không tấn công lượt 1.',
   )
-  emit(s, first, 'prepare', 'Chuẩn bị • Cột Triều ở giữa.')
+  emit(s, first, 'prepare', 'Chuẩn bị • Cột Triều ở ' + laneName(tide(s.turn)) + '.')
   return s
 }
 

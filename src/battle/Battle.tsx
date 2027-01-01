@@ -95,6 +95,10 @@ export default function Battle({ setup, leave, again, settings, update }: Battle
         <Life {...me} />
         <div className="center">
           <div className="duel-table" aria-hidden="true" />
+          <div className="arena-site" aria-hidden="true">
+            <small>Đấu trường</small>
+            <b>Bến Giao Triều</b>
+          </div>
           <OpponentHand count={match.players[1].hand.length} />
           <Backline {...bot} />
           <Ranks {...bot} />

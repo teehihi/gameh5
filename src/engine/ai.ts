@@ -1,5 +1,5 @@
 import { catalog, type Card } from './catalog'
-import { filled, indices, other, tide, type Match, type Play } from './model'
+import { filled, indices, other, tide, LANES, type Match, type Play } from './model'
 import { legal, stats } from './rules'
 
 // Small deterministic policy. Only own hand and board information are evaluated.
@@ -98,7 +98,7 @@ export function choose(s: Match): Play {
           if (!theirs.length || required.some((n) => u.atk > n)) return 150 + u.atk / 100
           return -1
         }
-        if (!mine.some((x) => x.stance === 'defense') && needsGuard && filled(me.field).length < 3)
+        if (!mine.some((x) => x.stance === 'defense') && needsGuard && filled(me.field).length < LANES)
           return 200 + u.def / 100
         return maxAtk > u.atk && !required.some((n) => u.atk >= n) ? 100 : -1
       }

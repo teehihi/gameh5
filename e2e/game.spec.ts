@@ -118,17 +118,17 @@ test('going second draws once, exposes two traps separately and explains live AT
   await expect(zone(page, 'deck-0').locator('b')).toHaveText('18')
   await expect(page.locator('.s1 .facedown')).toHaveCount(2)
   await expect(
-    page.getByRole('button', { name: /Cột Triều phải cộng 200, tiếp theo trái/ }),
+    page.getByRole('button', { name: /Cột Triều phải trong cộng 200, tiếp theo phải ngoài/ }),
   ).toBeVisible()
   await click('Miên Dệt Nguyệt')
   await expect(page.locator('.action-text')).toContainText('Đã dùng phép')
   await click('Sổ Tơ')
   await click('Dùng phép')
   await click('Miên Dệt Nguyệt')
-  await press(zone(page, 'unit-0-2'))
+  await press(zone(page, 'unit-0-3'))
   await expect(page.locator('.s1 .facedown')).toHaveCount(1)
   await expect(page.locator('.normal-state')).toContainText('Còn 1 lần gọi thường')
-  await press(zone(page, 'unit-0-2'))
+  await press(zone(page, 'unit-0-3'))
   await click('Xem chi tiết')
   const table = page.getByRole('table', { name: 'Chỉ số trên sân' })
   await expect(table).toContainText('Cột Triều')
@@ -137,7 +137,7 @@ test('going second draws once, exposes two traps separately and explains live AT
   await expect(table.locator('tfoot td')).toHaveText(['1550', '1050'])
   await click('Đóng')
   await click('Chiến đấu')
-  await press(zone(page, 'unit-1-2'))
+  await press(zone(page, 'unit-1-3'))
   await expect(page.locator('.s1 .facedown')).toHaveCount(0)
   await expect(page.locator('.life.s0 .lp b')).toHaveText('4000')
   await expect(page.locator('.ranks.s0 .spent-label')).toBeVisible()
@@ -152,8 +152,8 @@ test('handles a real pointer drag and rejects a wrong row', async ({ page }, inf
   const source = page.locator('.hand-card.playable:has(.unit)').first()
   await source.dragTo(zone(page, 'support-0-0'), { steps: 12 })
   await expect(page.locator('.hand-card')).toHaveCount(5)
-  await source.dragTo(zone(page, 'unit-0-2'), { steps: 14 })
-  await expect(zone(page, 'unit-0-2')).toHaveClass(/occupied/)
+  await source.dragTo(zone(page, 'unit-0-4'), { steps: 14 })
+  await expect(zone(page, 'unit-0-4')).toHaveClass(/occupied/)
   await expect(page.locator('.hand-card')).toHaveCount(4)
 })
 
@@ -165,7 +165,7 @@ test('drags via touch input', async ({ page, browserName }, info) => {
   await start(page, 'moon', 'wild', 858993459)
   const client = await page.context().newCDPSession(page)
   const from = await page.locator('.hand-card.playable:has(.unit)').first().boundingBox()
-  const to = await zone(page, 'unit-0-0').boundingBox()
+  const to = await zone(page, 'unit-0-4').boundingBox()
   if (!from || !to) throw new Error('missing drag endpoint')
   const x = from.x + from.width / 2,
     y = from.y + from.height / 2
@@ -178,7 +178,7 @@ test('drags via touch input', async ({ page, browserName }, info) => {
       ],
     })
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-  await expect(zone(page, 'unit-0-0')).toHaveClass(/occupied/)
+  await expect(zone(page, 'unit-0-4')).toHaveClass(/occupied/)
 })
 
 test('pauses the clock in the guide and times out at 90 seconds', async ({ page }) => {
@@ -348,8 +348,8 @@ test('keeps summon options and turn controls reachable across rotation with moti
   await inFrame()
   await click('Thường')
   await click('Thủ')
-  await press(zone(page, 'unit-0-1'))
-  await expect(zone(page, 'unit-0-1')).toHaveClass(/defense/)
+  await press(zone(page, 'unit-0-2'))
+  await expect(zone(page, 'unit-0-2')).toHaveClass(/defense/)
   await expect(page.locator('.fx-seal')).toHaveCSS('animation-name', 'seal-imprint')
   await expect(page.locator('.normal-state')).toContainText('Đã gọi thường')
   await inFrame()
@@ -358,7 +358,7 @@ test('keeps summon options and turn controls reachable across rotation with moti
   await click('Tạm dừng')
   await click('Tiếp tục')
   await page.setViewportSize({ width: 568, height: 320 })
-  await press(zone(page, 'unit-0-1'))
+  await press(zone(page, 'unit-0-2'))
   await click('Xem chi tiết')
   await expect(page.locator('.live-stats tfoot td')).toHaveText(['1150', '1050'])
   await click('Đóng')

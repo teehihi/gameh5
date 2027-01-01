@@ -3,8 +3,8 @@ import type { Alter, Faction } from './catalog'
 export const LIFE = 4000
 export const TURN_MS = 90_000
 export const TIDE_BONUS = 200
-export const LANES = 3
-export const SLOTS = 2
+export const LANES = 5
+export const SLOTS = 5
 export const OPENING = 5
 export type Seat = 0 | 1
 export type Stance = 'attack' | 'defense'
@@ -90,8 +90,11 @@ export type Setup = { faction: Faction; list?: string[] }
 export type Rules = { seats: [Setup, Setup]; first?: Seat; seed: number; now: number }
 
 export const other = (seat: Seat): Seat => (seat === 0 ? 1 : 0)
-export const tide = (turn: number) => turn % LANES
-export const laneName = (lane: number) => ['trái', 'giữa', 'phải'][lane]
+export const laneIndices = Array.from({ length: LANES }, (_, lane) => lane)
+// Start at the central gate, then flow right, wrapping to the far left.
+export const tide = (turn: number) => (Math.floor(LANES / 2) + turn - 1) % LANES
+export const laneName = (lane: number) =>
+  ['trái ngoài', 'trái trong', 'giữa', 'phải trong', 'phải ngoài'][lane]
 export const title = (stance: Stance) => (stance === 'attack' ? 'Tấn công' : 'Phòng thủ')
 export const filled = <T>(slots: (T | null)[]) => slots.filter((x): x is T => x !== null)
 export const indices = <T>(slots: (T | null)[], free = false) =>

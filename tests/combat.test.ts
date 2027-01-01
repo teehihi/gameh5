@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { play } from '../src/engine/match'
 import { legal, stats } from '../src/engine/rules'
+import { tide, SLOTS } from '../src/engine/model'
 import { attack, duel, fresh, give, unit, use } from './fixtures'
 
 describe('combat matrix', () => {
@@ -56,9 +57,9 @@ describe('combat matrix', () => {
     const s = duel(null)
     s.turn = 2
     expect(legal(s)).toEqual([{ type: 'end' }])
-    s.players[0].field[2] = unit('wild-long', 700)
+    s.players[0].field[tide(s.turn)] = unit('wild-long', 700)
     expect(legal(s).filter((m) => m.type === 'attack')).toEqual([
-      { type: 'attack', lane: 2, target: null },
+      { type: 'attack', lane: tide(s.turn), target: null },
     ])
     s.players[1].field[2] = unit('moon-tho', 701)
     expect(legal(s).filter((m) => m.type === 'attack')).toHaveLength(2)
@@ -97,13 +98,13 @@ describe('position and reactions', () => {
     const s = use(give(fresh(), 'moon-thuc'), 100)
     expect(s.log.at(-1)).toMatchObject({ type: 'set' })
     const t = play(s, { type: 'end' })
-    t.players[1].field[2] = unit('moon-an', 1000)
-    const strike = { type: 'attack', lane: 2, target: null } as const
+    t.players[1].field[tide(t.turn)] = unit('moon-an', 1000)
+    const strike = { type: 'attack', lane: tide(t.turn), target: null } as const
     const u = play(play(t, { type: 'battle' }), strike)
     expect(u.players[0].lp).toBe(4000)
     expect(u.players[0].back[0]).toBeNull()
     expect(u.players[0].grave.at(-1)?.id).toBe('moon-thuc')
-    expect(u.players[1].field[2]?.attacked).toBe(2)
+    expect(u.players[1].field[tide(t.turn)]?.attacked).toBe(2)
     expect(() => play(u, strike)).toThrow()
     const f = duel(null)
     f.players[1].back[0] = { placed: f.turn, id: 'moon-thuc', uid: 77 }
@@ -114,6 +115,7 @@ describe('position and reactions', () => {
     s.players[1].back = [
       { id: 'moon-thuc', placed: 2, uid: 81 },
       { id: 'sun-vom', placed: 1, uid: 82 },
+      ...Array(SLOTS - 2).fill(null),
     ]
     s.players[1].lp = 3800
     const t = attack(s, null)

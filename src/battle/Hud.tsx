@@ -18,7 +18,7 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { catalog, schools } from '../engine/catalog'
-import { laneName, tide, title, TURN_MS, type Entry, type Match } from '../engine/model'
+import { laneIndices, laneName, tide, title, TURN_MS, type Entry, type Match } from '../engine/model'
 import { canStrike, handMoves, nextStance, stats } from '../engine/rules'
 import { cardType, effectText } from '../engine/text'
 import { Art, Mark, Portrait, Tools } from '../ui/kit'
@@ -235,7 +235,7 @@ export function TideTrack({ match: s, open }: { match: Match; open: () => void }
       onClick={open}
       aria-label={'Cột Triều ' + laneName(index) + ' cộng 200, tiếp theo ' + laneName(tide(s.turn + 1))}
     >
-      {[0, 1, 2].map((lane) => (
+      {laneIndices.map((lane) => (
         <span
           key={lane}
           className={lane === index ? 'current' : lane === tide(s.turn + 1) ? 'next' : ''}

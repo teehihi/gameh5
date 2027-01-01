@@ -11,15 +11,18 @@ describe('timing and source interactions', () => {
   it('re-evaluates the opening mist after the last defender is destroyed in either order', () => {
     const s = duel('moon-tho', 'attack')
     s.turn = 2
-    s.players[0].field[tide(s.turn)] = unit('wild-long', 300)
+    const lane = tide(s.turn)
+    s.players[1].field[lane] = s.players[1].field[2]
+    s.players[1].field[2] = null
+    s.players[0].field[lane] = unit('wild-long', 300)
     // Both opposing units in the right lane receive the same +200.
-    expect(stats(s, 1, 2).atk).toBe(750 + 200)
-    expect(stats(s, 0, 2).atk).toBe(1500 + 200)
-    const a = attack(s)
-    expect(legal(a)).toContainEqual({ type: 'attack', lane: 2, target: null })
+    expect(stats(s, 1, lane).atk).toBe(750 + 200)
+    expect(stats(s, 0, lane).atk).toBe(1500 + 200)
+    const a = attack(s, lane)
+    expect(legal(a)).toContainEqual({ type: 'attack', lane, target: null })
     expect(a.players[1].lp).toBe(4000 - (1500 - 950))
-    expect(play(a, { type: 'attack', lane: 2, target: null }).players[1].lp).toBe(1750)
-    const b = play(s, { type: 'attack', lane: 2, target: 2 })
+    expect(play(a, { type: 'attack', lane, target: null }).players[1].lp).toBe(1750)
+    const b = play(s, { type: 'attack', lane, target: lane })
     expect(b.players[1].lp).toBe(4000 - (1700 - 950))
     expect(legal(b)).toEqual([{ type: 'end' }])
     expect(() => attack(b, null)).toThrow()
@@ -50,11 +53,11 @@ describe('timing and source interactions', () => {
   })
   it('counts tide and a tide-scaled aura once each and removes both when the tide leaves', () => {
     const s = fresh()
-    s.players[0].field[1] = unit('sun-cung', 90)
-    const detail = explainStats(s, 0, 1)
+    s.players[0].field[tide(1)] = unit('sun-cung', 90)
+    const detail = explainStats(s, 0, tide(1))
     expect(detail.parts.map((m) => m.source ?? m.kind)).toEqual(['tide', 'sun-cung'])
-    expect(stats(s, 0, 1)).toEqual({ atk: 1650, def: 1600 })
-    expect(explainStats(play(s, { type: 'end' }), 0, 1).parts).toEqual([])
+    expect(stats(s, 0, tide(1))).toEqual({ atk: 1650, def: 1600 })
+    expect(explainStats(play(s, { type: 'end' }), 0, tide(1)).parts).toEqual([])
   })
   it('keeps an earlier match outcome at a simultaneous disconnect and turn deadline', () => {
     const s = fresh()

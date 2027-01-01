@@ -1,15 +1,17 @@
 # Kết quả mô phỏng
 
+Bàn thử này có 5 ô quái + 5 ô phép/bẫy mỗi bên. Các trị số lá và bộ 24 lá giữ nguyên.
+
 Chạy `npm run balance -- 1000 --save` để tái tạo tệp này. Mỗi cặp dùng 1000 hạt xáo bài, mỗi hạt đánh hai ván đổi bên đi trước với hai tay mở đầu giữ nguyên. Có cả bốn cặp cùng phe. Máy hai bên dùng cùng chính sách trong [ai.ts](../src/engine/ai.ts), đi ngay và không xem bài úp hay tay đối phương.
 
 ## Tỉ lệ thắng theo hàng
 
 | Phe | Dệt Trăng | Vân Lộc | Nhật Vệ | Hải Cơ | Khác phe |
 |:--|--:|--:|--:|--:|--:|
-| Dệt Trăng | 50.0% | 46.8% | 51.5% | 46.8% | **48.3%** |
-| Vân Lộc | 53.3% | 50.0% | 54.4% | 50.4% | **52.7%** |
-| Nhật Vệ | 48.5% | 45.6% | 50.0% | 56.1% | **50.1%** |
-| Hải Cơ | 53.3% | 49.6% | 43.9% | 50.0% | **48.9%** |
+| Dệt Trăng | 50.0% | 44.0% | 51.1% | 49.1% | **48.1%** |
+| Vân Lộc | 56.0% | 50.0% | 55.5% | 52.9% | **54.8%** |
+| Nhật Vệ | 48.9% | 44.5% | 50.0% | 57.6% | **50.4%** |
+| Hải Cơ | 50.9% | 47.1% | 42.4% | 50.0% | **46.8%** |
 
 Đường chéo tính cả hai ghế nên luôn bằng 50%. Mỗi ô khác phe có 2000 ván. Cột cuối gộp ba đối thủ khác nhau, mỗi đối thủ có cùng trọng số.
 
@@ -19,17 +21,17 @@ Chỉ tính đấu khác phe. Mỗi phe có 3000 ván cho mỗi thứ tự đi. 
 
 | Phe | Thắng khi đi trước | Thắng khi đi sau | Thua do hết bài |
 |:--|--:|--:|--:|
-| Dệt Trăng | 43.6% | 53.0% | 4.4% |
-| Vân Lộc | 48.4% | 56.9% | 0.0% |
-| Nhật Vệ | 44.7% | 55.5% | 0.0% |
-| Hải Cơ | 45.2% | 52.7% | 1.9% |
+| Dệt Trăng | 42.2% | 53.9% | 1.6% |
+| Vân Lộc | 50.3% | 59.3% | 0.0% |
+| Nhật Vệ | 45.2% | 55.5% | 0.0% |
+| Hải Cơ | 42.7% | 50.8% | 0.5% |
 
 ## Nhịp trận
 
-- 20000 trận. Bên đi trước thắng 46.0%. Hết bài chiếm 3.0%.
-- 13.32 lượt đơn mỗi trận. P10 / P50 / P90 lần lượt là 6 / 12 / 23. Khoảng quan sát 3–40 lượt.
-- 0 ván kết thúc trước lượt 3. 2.2% kết thúc trong bốn lượt đầu. 1.8% tay mở đầu không có quái gọi thường.
-- Trung bình mỗi trận có 12.43 đòn, 3.38 lượt triệu hồi đặc biệt và 2.42 lần lật bẫy.
+- 20000 trận. Bên đi trước thắng 45.8%. Hết bài chiếm 1.0%.
+- 11.68 lượt đơn mỗi trận. P10 / P50 / P90 lần lượt là 6 / 10 / 20. Khoảng quan sát 2–40 lượt.
+- 1 ván kết thúc trước lượt 3. 3.2% kết thúc trong bốn lượt đầu. 1.8% tay mở đầu không có quái gọi thường.
+- Trung bình mỗi trận có 11.75 đòn, 3.36 lượt triệu hồi đặc biệt và 2.43 lần lật bẫy.
 
 ## Cơ cấu bộ khởi đầu
 

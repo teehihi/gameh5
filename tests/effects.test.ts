@@ -1,21 +1,31 @@
 import { describe, it, expect } from 'vitest'
 import { play } from '../src/engine/match'
 import { handMoves, stats } from '../src/engine/rules'
-import { filled } from '../src/engine/model'
+import { filled, LANES, SLOTS } from '../src/engine/model'
 import { fresh, give, unit, use } from './fixtures'
 
 describe('summons', () => {
-  it('enforces one normal, no arbitrary cap on specials, three occupied lanes at most', () => {
-    const s = give(fresh(), 'wild-ho', 'wild-long', 'wild-loc', 'wild-ly', 'wild-ly')
+  it('enforces one normal, no arbitrary cap on specials, all five lanes then no sixth', () => {
+    const s = give(
+      fresh(),
+      'wild-ho',
+      'wild-long',
+      'wild-loc',
+      'wild-ly',
+      'wild-ly',
+      'wild-ly',
+      'wild-loc',
+    )
     expect(handMoves(s, 102)).toEqual([])
     const t = use(s, 100)
     expect(handMoves(t, 101)).toEqual([])
-    const u = use(use(t, 102), 103)
-    expect(filled(u.players[0].field)).toHaveLength(3)
-    expect(handMoves(u, 104)).toEqual([])
+    const u = use(use(use(use(t, 102), 103), 104), 105)
+    expect(filled(u.players[0].field)).toHaveLength(LANES)
+    expect(handMoves(u, 106)).toEqual([])
+    expect(u.players[0].field[4]?.id).toBe('wild-ly')
     expect(stats(u, 0, 0).atk).toBeGreaterThan(stats(t, 0, 0).atk)
     expect(() =>
-      play(u, { type: 'summon', mode: 'special', lane: 0, uid: 104, stance: 'defense' }),
+      play(u, { type: 'summon', mode: 'special', lane: 4, uid: 106, stance: 'defense' }),
     ).toThrow()
   })
   it('keeps normal available after a special and refuses to fake a leader normal', () => {
@@ -25,9 +35,13 @@ describe('summons', () => {
     ).toThrow()
     const t = use(use(s, 100), 101)
     expect(t.normalUsed).toBe(false)
-    expect(handMoves(t, 102).filter((a) => a.type === 'summon' && a.mode === 'normal')).toHaveLength(4)
+    expect(handMoves(t, 102).filter((a) => a.type === 'summon' && a.mode === 'normal')).toHaveLength(
+      (LANES - 1) * 2,
+    )
     expect(use(t, 103).normalUsed).toBe(true)
-    expect(handMoves(t, 102).filter((a) => a.type === 'summon' && a.mode === 'special')).toHaveLength(4)
+    expect(handMoves(t, 102).filter((a) => a.type === 'summon' && a.mode === 'special')).toHaveLength(
+      (LANES - 1) * 2,
+    )
   })
   it('requires a guard, then removes its conditional aura when the guard rotates', () => {
     const s = give(fresh(), 'sun-kha')
@@ -43,10 +57,10 @@ describe('summons', () => {
     const s = give(fresh(), 'gear-khoi', 'gear-duoi', 'sun-ung', 'gear-neo')
     expect(handMoves(s, 100)).toHaveLength(0)
     const t = use(s, 103)
-    expect(handMoves(t, 100)).toHaveLength(6)
+    expect(handMoves(t, 100)).toHaveLength(LANES * 2)
     t.players[0].grave.push({ id: 'gear-loi', uid: 99 }, { id: 'gear-loi', uid: 98 })
     t.players[1].field[1] = unit('wild-ho', 81)
-    for (const uid of [101, 102]) expect(handMoves(t, uid)).toHaveLength(12)
+    for (const uid of [101, 102]) expect(handMoves(t, uid)).toHaveLength(LANES * 4)
   })
   it('applies special-summon traps after entering the field, never to a normal summon', () => {
     const s = give(fresh(), 'wild-ho', 'wild-loc')
@@ -92,16 +106,27 @@ describe('spells', () => {
     expect(t.players[1].field[0]?.stance).toBe('defense')
     expect(stats(play(t, { type: 'end' }), 1, 0).atk).toBe(750)
   })
-  it('shares two slots, prevents duplicate lasting spells, permits dismissal and destroys facedown cards', () => {
-    const s = give(fresh(), 'moon-guong', 'moon-guong', 'moon-thuc', 'moon-luoi')
+  it('shares five slots, prevents duplicate lasting spells, permits dismissal and destroys facedown cards', () => {
+    const s = give(
+      fresh(),
+      'moon-guong',
+      'moon-guong',
+      'moon-thuc',
+      'moon-luoi',
+      'moon-thuc',
+      'moon-luoi',
+      'moon-thuc',
+    )
     s.players[0].field[2] = unit('moon-an', 77)
-    const t = use(use(s, 100), 102)
+    const t = use(use(use(use(use(s, 100), 102), 103), 104), 105)
+    expect(filled(t.players[0].back)).toHaveLength(SLOTS)
+    expect(t.players[0].back[4]?.id).toBe('moon-luoi')
     expect(stats(t, 0, 2).atk - stats(s, 0, 2).atk).toBe(150)
-    expect(handMoves(t, 103)).toEqual([])
+    expect(handMoves(t, 106)).toEqual([])
     expect(() => play(t, { type: 'dismiss', slot: 1 })).toThrow()
     const u = play(t, { type: 'dismiss', slot: 0 })
     expect(stats(u, 0, 2)).toEqual(stats(s, 0, 2))
-    expect(handMoves(u, 103)).toHaveLength(1)
+    expect(handMoves(u, 106)).toHaveLength(1)
     const v = use(give(play(u, { type: 'end' }), 'sun-co'), 100)
     expect(v.players[0].grave.map((x) => x.id)).toEqual(['moon-guong', 'moon-thuc'])
     expect(v.log.some((x) => x.type === 'trap')).toBe(false)

@@ -1,6 +1,6 @@
 # Kiểm thử bản chơi v1
 
-> Đây là hồ sơ kiểm thử bản gốc. Xem [đợt hoàn thiện Atelier ngày 01/01/2027](arena-polish.md) để biết kết quả giao diện mới và các giới hạn của đợt kiểm tra hiện tại.
+> Đây là hồ sơ kiểm thử bản gốc. Xem [Bến Giao Triều 5+5](realms-and-five-lanes.md) cho bản hiện tại hoặc [đợt Atelier](arena-polish.md) cho lần trước.
 
 Đợt kiểm tra cuối chạy ngày 31/12/2026 UTC, tức rạng sáng 01/01/2027 tại Việt Nam. [Mã ứng dụng đã kiểm tra](https://github.com/teehihi/gameh5/tree/b8f844fbe1bd38eaaabd81e7358290eb29039bd3) dùng Node.js 24.22.3, npm 11.19.1, TypeScript 5.9.3, Vite 8.4.6, Vitest 4.1.12 và Playwright 1.60.0 trên Linux. Bộ cài lấy từ `package-lock.json` trong một bản sao mới của kho.
 
@@ -14,7 +14,7 @@
 | `npm run build` | Kiểm tra kiểu và dựng production thành công. Gói JavaScript 416,41 kB trước nén, 127,37 kB sau gzip. |
 | `npm run portable` | Dựng được một tệp HTML 4.717.973 byte. Kết quả từ bản sao mới trùng từng byte với bản đóng gói ban đầu. |
 | `npm audit --audit-level=moderate` | npm báo 0 lỗ hổng trong lần tra cứu này. Đây chỉ là kết quả cho các gói đã cài. |
-| `npm run balance -- 1000 --save` | Chạy lại 20.000 ván cho cùng [báo cáo](simulation.md). 0 ván kết thúc trước lượt 3, trung vị 12 lượt đơn, bên đi trước thắng 46,0%. |
+| `npm run balance -- 1000 --save` | Chạy lại 20.000 ván cho cùng [báo cáo 3+2 lưu trữ](simulation-atelier.md). 0 ván kết thúc trước lượt 3, trung vị 12 lượt đơn, bên đi trước thắng 46,0%. |
 
 ### Trình duyệt
 

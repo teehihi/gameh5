@@ -8,9 +8,9 @@ import type { Match } from '../src/engine/model'
 // illegal when a card, printed condition, deck recipe or engine rule changes.
 const lines = [
   { faction: 'moon', seed: 12, place: [0, 0, 2], main: 0, normal: false, expected: [1800, 1300] },
-  { faction: 'wild', seed: 16, place: [0, 1, 2], main: 2, normal: true, expected: [1850, 1450] },
-  { faction: 'sun', seed: 54, place: [0, 1, 1], main: 1, normal: true, expected: [2500, 1700] },
-  { faction: 'gear', seed: 25, place: [0, 1, 1], main: 1, normal: false, expected: [2100, 1950] },
+  { faction: 'wild', seed: 16, place: [0, 1, 4], main: 4, normal: true, expected: [1850, 1450] },
+  { faction: 'sun', seed: 54, place: [0, 2, 2], main: 2, normal: true, expected: [2500, 1700] },
+  { faction: 'gear', seed: 25, place: [0, 2, 2], main: 2, normal: false, expected: [2100, 1950] },
 ] as const
 
 describe('starter sequences', () => {

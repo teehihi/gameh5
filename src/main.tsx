@@ -19,6 +19,8 @@ import './styles/battle.css'
 import './styles/effects.css'
 import './styles/arena-table.css'
 import './styles/summon-stage.css'
+import './styles/realm-arena.css'
+import './styles/chronicle.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(

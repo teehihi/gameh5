@@ -22,7 +22,7 @@ export function use(s: Match, uid: number) {
 }
 export function duel(enemy: string | null, stance: Stance = 'attack') {
   const s = fresh()
-  s.turn = 4 // tide in the center, fixtures on the outside
+  s.turn = 5 // tide at inner-left (index 1); test fixtures avoid it
   s.phase = 'battle'
   s.players[0].field[0] = unit('wild-long', 200)
   if (enemy) s.players[1].field[2] = unit(enemy, 201, stance)

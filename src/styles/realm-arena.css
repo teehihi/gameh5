@@ -1,0 +1,484 @@
+/* Bến Giao Triều: five ritual causeways between four coves.  The two
+   outer piers hold deck/discard independently of the five support slots. */
+.arena {
+  --center: min(65vw, 112dvh);
+  --front: calc(var(--center) * 0.153);
+  --front-gap: calc(var(--center) * 0.014);
+  --back: var(--front);
+  --pile: calc(var(--center) * 0.062);
+  --hand-w: min(calc(var(--center) * 0.143), 14.8dvh);
+  background: linear-gradient(0deg, #071b1cc9, #0d251e10 25% 70%, #081d1b30);
+}
+.arena .center {
+  grid-template-rows: 7.5% 11% 1.4% 18.9% 5.7% 18.9% 1.4% 11% 2% minmax(0, 1fr);
+}
+.arena .duel-table {
+  background: url('/ui/realm-table.svg') center / 100% 100% no-repeat;
+  margin-block: -1.1dvh -4dvh;
+  filter: drop-shadow(0 4px 2px #031d16) drop-shadow(0 18px 10px #031713b0);
+}
+.arena-site {
+  position: absolute;
+  z-index: 1;
+  top: 0.8%;
+  left: 2%;
+  width: 25%;
+  min-width: 0;
+  display: grid;
+  gap: 0.15em;
+  color: #ddcba4;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #0a1915;
+}
+.arena-site small {
+  font-size: clamp(7px, 0.76dvh, 9px);
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.arena-site b {
+  font: 700 clamp(10px, 1.56dvh, 16px)/1.13 var(--display);
+  color: #fff0c8;
+}
+.arena .ranks,
+.arena .tide-line {
+  gap: var(--front-gap);
+}
+.arena .backline {
+  display: grid;
+  grid-template-columns: var(--pile) repeat(5, var(--back)) var(--pile);
+  gap: var(--front-gap);
+  justify-content: center;
+}
+.arena .backline > * {
+  margin-block: 0.25dvh;
+}
+.arena .unit-slot,
+.arena .support-slot {
+  min-width: 0;
+}
+.arena .pile {
+  align-self: stretch;
+  min-width: 0;
+  color: #b9b5a1;
+  background: #182d25ab;
+  box-shadow: inset 0 0 0 1px #86836b67;
+  border-radius: 2px;
+}
+.arena .pile .stack {
+  inset: 16% 8% 5%;
+  border-radius: 2px;
+}
+.arena .pile-tag {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  right: 0;
+  color: #d9cba5;
+  font-size: clamp(7px, 0.8dvh, 10px);
+  text-transform: uppercase;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 1px 1px #172c20;
+  white-space: nowrap;
+}
+.arena .pile b {
+  font-size: clamp(9px, 1.56dvh, 15px);
+  min-width: 1.6em;
+}
+.arena .slot-face {
+  border: 1px solid #b7ba887f;
+  background: radial-gradient(ellipse at 50% 50%, #102e27a0, #0b2624bb 70%, #16352e82);
+  box-shadow:
+    inset 0 3px 7px #0d221cab,
+    inset 0 0 0 2px #4e665443;
+  color: #c1d6b2a3;
+  gap: 0.26em;
+  font-size: clamp(9px, 1.18dvh, 13px);
+  letter-spacing: 0;
+}
+.arena .unit-slot .slot-face {
+  border-radius: 3px 3px 2px 2px;
+  border-top-width: 2px;
+}
+.arena .support-slot .slot-face {
+  background: linear-gradient(180deg, #142c26b8, #213f35b0);
+  border: 1px solid #a9a88468;
+  border-radius: 2px;
+}
+.arena .slot-face > svg {
+  width: min(30cqw, 3.5dvh);
+  height: min(30cqw, 3.5dvh);
+  color: #bdcda7a1;
+}
+.arena .slot-face small {
+  font-weight: 600;
+  font-size: inherit;
+  letter-spacing: 0;
+}
+.arena .slot-face .dual {
+  gap: 0.26em;
+  font-size: clamp(11px, 15cqw, 19px);
+}
+.lane-index {
+  position: absolute;
+  left: 7%;
+  bottom: 5%;
+  font:
+    500 clamp(7px, 8cqw, 11px)/1 'Be Vietnam Pro',
+    sans-serif;
+  color: #c1b0826a;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+.arena .unit-slot.target .slot-face,
+.arena .support-slot.target .slot-face {
+  color: #e9f4cb;
+  border-color: #c9e0a0;
+  background: radial-gradient(ellipse, #426d39a9, #164831a8 85%);
+  box-shadow:
+    inset 0 0 0 1px #bad39eff,
+    0 2px 5px #0c1b11;
+}
+.arena .unit-slot.lit:not(.occupied) .slot-face {
+  color: #d7f3d9;
+  border-color: #aad195;
+  background: radial-gradient(ellipse, #3e664aba, #173a32d1);
+}
+.arena .unit-slot.lit::before {
+  border-color: #a6cc9bea;
+  background: #9ac48715;
+  inset: -2px;
+}
+.arena .unit-slot:not([data-model-rendered='true']) .unit-face {
+  background: #ede0b6;
+  border-color: var(--slot-rim);
+  box-shadow:
+    0 0 0 1px #0d1e16,
+    0 3px 0 #5c4f33,
+    0 6px 6px #061b13a8;
+}
+.arena .unit-slot:not([data-model-rendered='true']) .unit-face > .art {
+  inset: 2.5% 3% 33%;
+  border: 1px solid #463f27;
+}
+.arena .unit-slot:not([data-model-rendered='true']) .unit-face > .unit-shade {
+  background: linear-gradient(180deg, transparent 54%, #0c221650 62%, transparent 66%);
+  box-shadow: inset 0 0 0 1px #fff0c33a;
+}
+.arena .unit-slot:not([data-model-rendered='true']) .unit-name {
+  inset: auto 2% 17.5% 2%;
+  min-height: 14.5%;
+  align-content: center;
+  text-wrap: balance;
+  padding: 1.5% 1%;
+  font: 700 clamp(9px, 8.3cqw, 14px)/1.1 var(--display);
+  background: linear-gradient(0deg, #d3b988, #f9e9c4 50%, #e8cfa1);
+  color: #23382b;
+  border: 0;
+  border-top: 1px solid #b99d61;
+}
+.arena .unit-slot:not([data-model-rendered='true']) .unit-face .stats {
+  inset: auto 2% 1% 2%;
+  height: 16%;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  font:
+    700 clamp(9px, 10cqw, 16px)/1 'Be Vietnam Pro',
+    sans-serif;
+  gap: 1px;
+  border-top: 1px solid #8e7850;
+}
+.arena .unit-face .stats .mark {
+  width: 0.78em;
+  height: 0.78em;
+}
+.arena .unit-face .stance-icon {
+  left: 4%;
+  top: 2%;
+  width: 20%;
+  max-height: 30%;
+  padding-bottom: 1%;
+}
+.arena .unit-seal {
+  right: 2%;
+  top: 3%;
+  font-size: clamp(8px, 9.8cqw, 15px);
+  padding: 0.15em 0.2em;
+}
+.arena .ready-dot {
+  right: 4%;
+  top: auto;
+  bottom: 35%;
+  width: 17%;
+}
+.arena .unit-slot .spent-label {
+  bottom: 35%;
+  font-size: clamp(8px, 8cqw, 11px);
+}
+.arena .support-card > .art {
+  inset: 3% 3% 19%;
+}
+.arena .support-name {
+  font-size: clamp(8px, 8.6cqw, 13px);
+  padding: 0.12em 0.15em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.arena .facedown .support-card > .card-back {
+  width: min(64%, 5.6dvh);
+  height: 94%;
+  transform: none;
+}
+.arena .facedown .support-card {
+  background: #102a27;
+}
+.arena .tide-line::before,
+.arena .tide-line::after {
+  left: 9%;
+  right: 9%;
+  background: #b2ae6c55;
+}
+.arena .tide-line > span {
+  font-size: clamp(9px, 1.4dvh, 12px);
+  gap: 0.26em;
+}
+.arena .tide-line > .current {
+  font-size: clamp(10px, 1.55dvh, 13px);
+  border-radius: 4px;
+  background: linear-gradient(0deg, #3a674a, #54785b);
+  border-color: #b0d1aa;
+}
+.arena .tide-line > .next {
+  background: #33463b;
+  border-color: #ccba80aa;
+}
+.arena .tide-line > span:not(.current):not(.next) i {
+  width: 0.65em;
+  height: 0.65em;
+  opacity: 0.6;
+}
+.arena .console .tools {
+  gap: clamp(2px, 0.35vw, 5px);
+}
+.arena .console .tools .icon {
+  flex: none;
+}
+.arena .unit-slot[data-model-rendered='true'] .unit-name {
+  font-size: clamp(9px, 7.7cqw, 14px);
+}
+.arena .unit-slot[data-model-rendered='true'] .unit-face .stats {
+  font-size: clamp(9px, 9.3cqw, 15px);
+}
+.arena .unit-slot[data-model-rendered='true'] .summon-stage {
+  inset: -12% -3% 28%;
+}
+.arena .unit-slot[data-model-rendered='true'].target .summon-stage,
+.arena .unit-slot[data-model-rendered='true'].focused .summon-stage {
+  inset: 12% 0 28%;
+}
+.fx-seal {
+  color: var(--accent, #e9d097);
+}
+.fx-seal .seal-crest {
+  position: absolute;
+  inset: 34%;
+  display: grid;
+  place-items: center;
+  color: var(--accent, #e9d097);
+}
+.fx-seal .seal-crest .mark {
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+@media (orientation: landscape) and (max-height: 630px) {
+  .arena {
+    --center: min(66.5vw, 147dvh);
+    --hand-w: min(calc(var(--center) * 0.134), 19dvh);
+  }
+  .arena .center {
+    grid-template-rows: 7.8% 10.8% 1.5% 18.4% 5.8% 18.4% 1.5% 10.8% 2.1% minmax(0, 1fr);
+  }
+  .arena-site {
+    left: 2.5%;
+    top: 1%;
+  }
+  .arena-site small {
+    display: none;
+  }
+  .arena-site b {
+    font-size: clamp(9px, 1.45dvh, 12px);
+  }
+  .arena .unit-slot:not([data-model-rendered='true']) .unit-face > .art {
+    inset: 2% 3% 34%;
+  }
+  .arena .unit-slot:not([data-model-rendered='true']) .unit-name {
+    font:
+      700 clamp(8.5px, 9cqw, 11px)/1.1 'Be Vietnam Pro',
+      sans-serif;
+    inset: auto 2% 18% 2%;
+    padding: 0.5% 2%;
+    display: block;
+    min-height: 13%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .arena .unit-slot:not([data-model-rendered='true']) .unit-face .stats {
+    height: 17%;
+    font-size: clamp(8.5px, 10.8cqw, 13px);
+  }
+  .arena .unit-face .stance-icon {
+    width: 18%;
+    top: 2%;
+    left: 3%;
+  }
+  .arena .unit-seal {
+    font-size: clamp(7.5px, 9.6cqw, 11px);
+  }
+  .arena .ready-dot {
+    width: 16%;
+    bottom: 35%;
+  }
+  .arena .support-slot .slot-face {
+    font-size: clamp(8px, 2.3dvh, 10px);
+  }
+  .arena .slot-face {
+    font-size: clamp(10px, 2.6dvh, 12px);
+  }
+  .arena .console .tools .icon {
+    width: min(7dvh, calc((var(--wing) - 8px) / 5));
+    height: min(7dvh, calc((var(--wing) - 8px) / 5));
+  }
+  .arena .unit-slot[data-model-rendered='true'] .unit-name {
+    font-size: clamp(8.5px, 8cqw, 11px);
+  }
+  .arena .unit-slot[data-model-rendered='true'] .unit-face .stats {
+    font-size: clamp(8.5px, 10.5cqw, 13px);
+  }
+  .arena .pile-tag {
+    font-size: 7.5px;
+  }
+}
+@media (orientation: landscape) and (max-width: 700px) {
+  .arena {
+    --center: 64.5vw;
+  }
+  .arena .pile-tag {
+    display: none;
+  }
+  .arena .pile .stack {
+    inset: 6% 6% 3%;
+  }
+  .arena .support-slot .slot-face small {
+    font-size: 7.5px;
+  }
+  .arena .support-slot .slot-face .dual {
+    font-size: 10px;
+  }
+  .arena .tide-line .tide-caption {
+    display: none;
+  }
+  .arena .tide-line > .next {
+    font-size: 8px;
+  }
+  .arena .console .tools .icon {
+    width: min(6.8dvh, calc((var(--wing) - 8px) / 5));
+    height: min(6.8dvh, calc((var(--wing) - 8px) / 5));
+  }
+}
+@media (orientation: portrait) {
+  .arena {
+    --center: calc(100vw - 2 * var(--margin));
+    --hand-w: min(17vw, 8.85dvh);
+  }
+  .arena .center {
+    grid-template-rows: 7% 11.7% 1.3% 18.2% 5.8% 18.2% 1.3% 11.7% 1.6% minmax(0, 1fr);
+  }
+  .arena-site {
+    top: 0;
+  }
+  .arena-site small {
+    display: none;
+  }
+  .arena-site b {
+    font-size: clamp(7px, 2.4vw, 10px);
+  }
+  .arena .pile-tag {
+    display: none;
+  }
+  .arena .pile .stack {
+    inset: 6% 5% 3%;
+  }
+  .arena .unit-slot:not([data-model-rendered='true']) .unit-name {
+    font:
+      700 clamp(7.5px, 12.5cqw, 10px)/1.1 'Be Vietnam Pro',
+      sans-serif;
+    padding: 1%;
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .arena .unit-slot:not([data-model-rendered='true']) .unit-face .stats {
+    font-size: clamp(8px, 12.5cqw, 11px);
+    gap: 0;
+  }
+  .arena .unit-face .stats .mark {
+    width: 0.7em;
+    height: 0.7em;
+  }
+  .arena .unit-slot[data-model-rendered='true'] .unit-name {
+    font-size: clamp(8px, 11cqw, 10px);
+  }
+  .arena .unit-slot[data-model-rendered='true'] .unit-face .stats {
+    font-size: clamp(8px, 11cqw, 11px);
+  }
+  .arena .tide-line .tide-caption {
+    display: none;
+  }
+  .arena .support-slot .slot-face small {
+    font-size: 8px;
+  }
+  .arena .slot-face {
+    font-size: 9px;
+  }
+  .arena .unit-seal {
+    font-size: clamp(7px, 10cqw, 10px);
+  }
+  .arena .tide-line > .next {
+    font-size: 7.8px;
+  }
+}
+
+.arena .lp {
+  white-space: nowrap;
+}
+@media (max-width: 1650px) {
+  .arena .life-panel .lp i {
+    display: none;
+  }
+  .arena .life-panel .player-name {
+    font-size: clamp(11px, min(1.15vw, 2.3dvh), 22px);
+  }
+}
+@media (orientation: landscape) and (max-height: 630px) {
+  .arena .duel-table {
+    margin-block: -1.35dvh -3.2dvh;
+  }
+  .arena .life-panel .player-name {
+    font-size: clamp(9px, 2.8dvh, 14px);
+    gap: 0.22em;
+  }
+}
+@media (orientation: portrait) {
+  .arena .duel-table {
+    margin-block: -1.1dvh -1.9dvh;
+  }
+  .arena .life-panel .player-name {
+    font-size: clamp(11px, 3.1vw, 16px);
+  }
+}
