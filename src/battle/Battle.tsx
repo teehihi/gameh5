@@ -81,11 +81,12 @@ export default function Battle({ setup, leave, again, settings, update }: Battle
         }
         inert={!!result}
       >
-        <div className="sea-chart" />
         <Life {...bot} />
         <Info {...me} />
         <Life {...me} />
         <div className="center">
+          <div className="sea-chart" aria-hidden="true" />
+          <div className="sea-chart near" aria-hidden="true" />
           <OpponentHand count={match.players[1].hand.length} />
           <Backline {...bot} />
           <Ranks {...bot} />

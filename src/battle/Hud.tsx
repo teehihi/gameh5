@@ -221,7 +221,7 @@ export function TideTrack({ match: s, open }: { match: Match; open: () => void }
           {lane === index ? (
             <>
               <Mark name="tide" />
-              +200
+              <b className="tide-caption">Triều</b> +200
             </>
           ) : lane === tide(s.turn + 1) ? (
             <>

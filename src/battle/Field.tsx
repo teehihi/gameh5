@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ChevronLeft, ChevronRight, Plus, Shield, Swords, Sparkles } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Plus, Shield, Swords } from 'lucide-react'
 import { catalog } from '../engine/catalog'
 import { laneName, tide, title, type Entry, type Match, type Play, type Seat } from '../engine/model'
 import { canStrike, stats, handMoves } from '../engine/rules'
@@ -49,7 +49,7 @@ export function Ranks({
           chosen ? 'focused' : '',
           ready ? 'can-strike' : '',
           u ? 'occupied' : 'vacant',
-          target?.type === 'attack' ? 'hostile' : '',
+          target && seat === 1 ? 'hostile' : '',
           controls.drag?.zone === zone && target ? 'aiming' : '',
         ].join(' ')
         if (!u)
@@ -62,7 +62,10 @@ export function Ranks({
               aria-label={base + ' trống'}
               onClick={() => target && act(target)}
             >
-              <span className="slot-face">{target ? <Plus /> : <Mark name="unit" />}</span>
+              <span className="slot-face">
+                {target ? <Plus /> : <Mark name="unit" />}
+                <small>{target ? 'Triệu hồi' : 'Quái'}</small>
+              </span>
             </button>
           )
         const c = catalog[u.id]
@@ -163,6 +166,7 @@ export function Backline({
               'support-slot',
               target ? 'target' : '',
               chosen ? 'focused' : '',
+              target && seat === 1 ? 'hostile' : '',
               c ? c.kind : 'vacant',
               hidden ? 'facedown' : '',
               fresh ? 'summoned' : '',
@@ -171,7 +175,17 @@ export function Backline({
             onClick={() => (target ? act(target) : pick(chosen ? null : item))}
           >
             {!c ? (
-              <span className="slot-face">{target ? <Plus /> : <Sparkles />}</span>
+              <span className="slot-face">
+                {target ? (
+                  <Plus />
+                ) : (
+                  <span className="dual">
+                    <Mark name="spell" />
+                    <Mark name="trap" />
+                  </span>
+                )}
+                <small>{target ? 'Đặt vào ô' : 'Phép · Bẫy'}</small>
+              </span>
             ) : (
               <span className="support-card">
                 {hidden ? <span className="card-back" /> : <Art card={c} />}
