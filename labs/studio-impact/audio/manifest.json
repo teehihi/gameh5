@@ -1,213 +1,226 @@
 {
-  "source_license": "CC0-1.0 https://creativecommons.org/publicdomain/zero/1.0/",
-  "source_files": [
+  "source": "User-provided Drive combat folder, exact verified source checksums",
+  "license": "CC0-1.0; only specified 5 IDs used. Parent independently verified their official Freesound license pages. Original raw previews unchanged. No music, no Sonniss, no commercial game audio, no Kenney.",
+  "sources": [
     {
-      "file": "raw/cloth1.ogg",
-      "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/rpg-audio",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/rpg-audio/cloth1.ogg",
-      "local_prior_archive_sha256_match": true
+      "author": "KVV_Audio",
+      "id": 729225,
+      "url": "https://freesound.org/people/KVV_Audio/sounds/729225/",
+      "link": "https://cdn.freesound.org/previews/729/729225_12846320-hq.mp3",
+      "title": "DSGNWhsh_Cinematic Sci-fi Whoosh 01_KVV AUDIO_FREE",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "format": "Public HQ MP3 preview from Freesound, unmodified",
+      "file": "729225.mp3",
+      "drive_file": "729225__KVV_Audio__cinematic-sci-fi-whoosh-01-hq.mp3",
+      "sha256": "702bc82377886b7e51a8ea39cb9a09a38dcb92faf816d223bde8b0cfd156ad74",
+      "bytes": 249696,
+      "channels": 2,
+      "rate_hz": 48000,
+      "decoded_seconds": 14.252688,
+      "notes_vi": "Gió dồn vào năm cú lướt khác nhau. Cú thứ nhất có lực đẩy đục, cú thứ tư sắc và ngắn, cú cuối nặng và kéo dài hơn. Tách từng đoạn trước khi phát. Mốc đỉnh theo RMS 20 ms.",
+      "suggested_ms": [
+        {
+          "start": 0,
+          "peak_rms_20ms": 420,
+          "end": 1450
+        },
+        {
+          "start": 3120,
+          "peak_rms_20ms": 3720,
+          "end": 4650
+        },
+        {
+          "start": 6100,
+          "peak_rms_20ms": 6480,
+          "end": 7750
+        },
+        {
+          "start": 8980,
+          "peak_rms_20ms": 9340,
+          "end": 10600
+        },
+        {
+          "start": 11900,
+          "peak_rms_20ms": 12460,
+          "end": 13850
+        }
+      ]
     },
     {
-      "file": "raw/cloth2.ogg",
-      "sha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/rpg-audio",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/rpg-audio/cloth2.ogg",
-      "local_prior_archive_sha256_match": true
+      "author": "doudar41",
+      "id": 728515,
+      "url": "https://freesound.org/people/doudar41/sounds/728515/",
+      "link": "https://cdn.freesound.org/previews/728/728515_2393492-hq.mp3",
+      "title": "Impact Hit at soft but big material",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "format": "Public HQ MP3 preview from Freesound, unmodified",
+      "file": "728515.mp3",
+      "drive_file": "728515__doudar41__impact-hit-soft-big-material-hq.mp3",
+      "sha256": "37fb2e64859dee353614d2e7e2e462508db4ab90a8fe9f45d3df7f7cdf11729c",
+      "bytes": 32304,
+      "channels": 1,
+      "rate_hz": 48000,
+      "decoded_seconds": 1.34475,
+      "notes_vi": "Lực nện trầm rất ngắn. Giữ gain thấp, thử lọc dưới 34 Hz và ghép với tiếng có dải trung để nghe rõ trên loa nhỏ.",
+      "suggested_ms": [
+        {
+          "start": 0,
+          "peak_rms_20ms": 20,
+          "end": 550
+        }
+      ]
     },
     {
-      "file": "raw/dropLeather.ogg",
-      "sha256": "097e1d3b74949b0145fda0519d40b7e0773ab82ec4858727f95be830927e1a45",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/rpg-audio",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/rpg-audio/dropLeather.ogg",
-      "local_prior_archive_sha256_match": true
+      "author": "doudar41",
+      "id": 728521,
+      "url": "https://freesound.org/people/doudar41/sounds/728521/",
+      "link": "https://cdn.freesound.org/previews/728/728521_2393492-hq.mp3",
+      "title": "Hard Whoosh and Impact Sci fi",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "format": "Public HQ MP3 preview from Freesound, unmodified",
+      "file": "728521.mp3",
+      "drive_file": "728521__doudar41__hard-whoosh-impact-hq.mp3",
+      "sha256": "4989e28c71c7655b77eab19f528ecdb306b74f3e5c84ac0e2bde4ac4e97c6f89",
+      "bytes": 40320,
+      "channels": 1,
+      "rate_hz": 48000,
+      "decoded_seconds": 2.308167,
+      "notes_vi": "Tiếng gió rít rất nhanh chuyển thành cú đập đục. Đặt trước điểm chạm khoảng 220 ms khi diễn biến đã chắc chắn. Tránh phát trùng lớp va chạm lớn.",
+      "suggested_ms": [
+        {
+          "start": 0,
+          "peak_rms_20ms": 220,
+          "end": 900
+        }
+      ]
     },
     {
-      "file": "raw/impactGeneric_light_003.ogg",
-      "sha256": "0e8896706130f6bc88cdf1f0157aaacdbe88dce86cf0330f9136e44eb1209e81",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/impact-sounds",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactGeneric_light_003.ogg",
-      "local_prior_archive_sha256_match": true
+      "author": "CogFireStudios",
+      "id": 547035,
+      "url": "https://freesound.org/people/CogFireStudios/sounds/547035/",
+      "link": "https://cdn.freesound.org/previews/547/547035_7614679-hq.mp3",
+      "title": "Hit Impact Sword",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "format": "Public HQ MP3 preview from Freesound, unmodified",
+      "file": "547035.mp3",
+      "drive_file": "547035__CogFireStudios__hit-impact-sword-hq.mp3",
+      "sha256": "67754d662c5563156a4383eb46299d00dcbaa78ee195c8c6e2f2365e15a97090",
+      "bytes": 32980,
+      "channels": 2,
+      "rate_hz": 44100,
+      "decoded_seconds": 1.3,
+      "notes_vi": "Lưỡi cắt sắc rồi đến tiếng vỡ ướt, hữu ích cho cú chém trúng. Không dùng cho cú hụt.",
+      "suggested_ms": [
+        {
+          "start": 0,
+          "peak_rms_20ms": 20,
+          "end": 850
+        }
+      ]
     },
     {
-      "file": "raw/impactMetal_heavy_004.ogg",
-      "sha256": "6d65b463c0555dd5be16b8db6d2cbe23a94e07a4637779b8ad17d0db3e500a87",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/impact-sounds",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactMetal_heavy_004.ogg",
-      "local_prior_archive_sha256_match": true
-    },
-    {
-      "file": "raw/impactMetal_medium_000.ogg",
-      "sha256": "a96f879fec0864a8938e0c745b6996a6c5679c16a234ce31a01cc995e8401003",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/impact-sounds",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactMetal_medium_000.ogg",
-      "local_prior_archive_sha256_match": true
-    },
-    {
-      "file": "raw/impactPlate_heavy_001.ogg",
-      "sha256": "142fd6c77f13d25f318265901163f70f8dfe12f87829169a570025be43de7011",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/impact-sounds",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactPlate_heavy_001.ogg",
-      "local_prior_archive_sha256_match": true
-    },
-    {
-      "file": "raw/impactSoft_heavy_001.ogg",
-      "sha256": "4d0096364ba9e46119d2ff6df493fdc101bd2e1efae061da5e5f77a53b3fdcb6",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/impact-sounds",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactSoft_heavy_001.ogg",
-      "local_prior_archive_sha256_match": true
-    },
-    {
-      "file": "raw/impactWood_heavy_001.ogg",
-      "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/impact-sounds",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactWood_heavy_001.ogg",
-      "local_prior_archive_sha256_match": true
-    },
-    {
-      "file": "raw/knifeSlice2.ogg",
-      "sha256": "6c2064d0ef988d1ec3d56868e823ea8823a5cac00f2742560052633529407def",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/rpg-audio",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/rpg-audio/knifeSlice2.ogg",
-      "local_prior_archive_sha256_match": true
-    },
-    {
-      "file": "raw/metalClick.ogg",
-      "sha256": "9851a69d0c613e13bceef08060ecc4148f098ef487927cbebe270d642398a3b3",
-      "author": "Kenney",
-      "license_page": "https://kenney.nl/assets/rpg-audio",
-      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/rpg-audio/metalClick.ogg",
-      "local_prior_archive_sha256_match": true
+      "author": "Department64",
+      "id": 95270,
+      "url": "https://freesound.org/people/Department64/sounds/95270/",
+      "link": "https://cdn.freesound.org/previews/95/95270_861714-hq.mp3",
+      "title": "metal_clang_02.wav",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "format": "Public HQ MP3 preview from Freesound, unmodified",
+      "file": "95270.mp3",
+      "drive_file": "95270__Department64__metal-clang-02-hq.mp3",
+      "sha256": "ce5d3031547fd4f194bd637ffbdc7d4c51007689e6272c649c7c29f773ee1d89",
+      "bytes": 33815,
+      "channels": 2,
+      "rate_hz": 44100,
+      "decoded_seconds": 1.436735,
+      "notes_vi": "Kim loại rung khô, nhanh rồi ngân nhẹ. Thử hạ tốc độ xuống 0,72 để ghép với chiêng trầm, giảm dải chói khi có thoại.",
+      "suggested_ms": [
+        {
+          "start": 0,
+          "peak_rms_20ms": 20,
+          "end": 1150
+        }
+      ]
     }
   ],
-  "contact_s": 0.333,
-  "event_offsets_s": {
-    "anticipation": 0.036,
-    "strike": ".161\u2013.198 depending on variant",
-    "impact": 0.333,
-    "metal": 0.34,
-    "tail": 0.402
+  "sample_rate": 48000,
+  "duration_s": 0.86,
+  "timeline_s": {
+    "windup_A": 0.057,
+    "windup_B": 0.039,
+    "strike_A": 0.133,
+    "strike_B": 0.074,
+    "contact_both": 0.333,
+    "tail_A": 0.381,
+    "tail_B": 0.372
   },
-  "render": "48 kHz stereo 16-bit PCM WAV / Ogg Vorbis q6; 820 ms per stem, all timeline aligned; no music or commercial game audio; all audio based on samples",
+  "processing": {
+    "A": {
+      "windup": "728521 35–112ms, band 180–2600",
+      "strike": "729225 9100–9470ms accelerated 1.85x, 728521 92–211ms; pre-impact only",
+      "impact": "547035 9–212ms at 1.13x plus short 35–110ms rasp; 728515 10–260ms at 1.03x, weighted 100–480/310–2800Hz, gentle parallel saturation",
+      "tail": "729225 9490–9750ms 1.22x, band 2750–9200 short exp; 95270 7–119ms 0.92x band 850–4300 short exp"
+    },
+    "B": {
+      "windup": "728521 25–120ms, band 125–2250Hz",
+      "strike": "729225 3320–3750ms accelerated 1.66x, 728521 102–219ms at .87x",
+      "impact": "728521 218–405ms at 1.05x, band 100–3700, short exp; 547035 9–250ms at .92x plus short 45–130ms rasp; 728515 14–280ms at .91x, weighted body",
+      "tail": "729225 3700–4200ms at 1.58x short exp plus 95270 7–119ms .92x short exp"
+    }
+  },
   "report": [
     {
       "variant": "A",
-      "label": "Raptor \u2014 fast, muscular crack",
-      "peak_dbfs": -1.72,
-      "mono_peak_dbfs": -1.76,
-      "peak_time": 0.342,
-      "wind_rms": -33.76,
-      "impact_rms": -14.47,
-      "phone_wind_rms": -36.39,
-      "phone_impact_rms": -22.32,
-      "tail_rms": -105.22,
-      "gain": 1.029552270366762,
-      "params": {
-        "id": "A",
-        "name": "Raptor \u2014 fast, muscular crack",
-        "cloth": "cloth2",
-        "clothstart": 0.078,
-        "wind": "cloth1",
-        "windstart": 0.105,
-        "windrev": true,
-        "airdur": 0.155,
-        "windgain": 0.26,
-        "body": "impactSoft_heavy_001",
-        "rate": 0.79,
-        "bodydur": 0.18,
-        "bodygain": 0.7,
-        "dec": 0.064,
-        "crack": "impactWood_heavy_001",
-        "crackrate": 1.12,
-        "crackgain": 0.57,
-        "metal": "impactMetal_heavy_004",
-        "metalrate": 0.87,
-        "metalgain": 0.24,
-        "tail": 0.08
-      }
+      "peak_dBFS": -1.62,
+      "mono_peak_dBFS": -1.67,
+      "strongest_peak_s": 0.3509,
+      "precontact_rms_dBFS": -27.37,
+      "first_100ms_impact_rms_dBFS": -14.69,
+      "phone_precontact_rms_dBFS": -28.03,
+      "phone_impact_rms_dBFS": -20.39,
+      "phone_delta_dB": 7.63,
+      "tail_rms_after_650ms_dBFS": -240.0
     },
     {
       "variant": "B",
-      "label": "Rend \u2014 lean, dry claw snap",
-      "peak_dbfs": -1.72,
-      "mono_peak_dbfs": -1.81,
-      "peak_time": 0.3422,
-      "wind_rms": -24.85,
-      "impact_rms": -15.72,
-      "phone_wind_rms": -27.69,
-      "phone_impact_rms": -18.72,
-      "tail_rms": -108.95,
-      "gain": 1.2469466657952275,
-      "params": {
-        "id": "B",
-        "name": "Rend \u2014 lean, dry claw snap",
-        "cloth": "cloth1",
-        "clothstart": 0.15,
-        "wind": "knifeSlice2",
-        "windstart": 0.16,
-        "windrev": false,
-        "airdur": 0.135,
-        "windgain": 0.32,
-        "body": "impactSoft_heavy_001",
-        "rate": 1.08,
-        "bodydur": 0.14,
-        "bodygain": 0.55,
-        "dec": 0.038,
-        "crack": "impactGeneric_light_003",
-        "crackrate": 0.93,
-        "crackgain": 0.72,
-        "metal": "impactMetal_medium_000",
-        "metalrate": 1.17,
-        "metalgain": 0.17,
-        "tail": 0.043
-      }
-    },
-    {
-      "variant": "C",
-      "label": "Breach \u2014 armored body knock",
-      "peak_dbfs": -1.72,
-      "mono_peak_dbfs": -1.81,
-      "peak_time": 0.3442,
-      "wind_rms": -31.69,
-      "impact_rms": -15.02,
-      "phone_wind_rms": -32.94,
-      "phone_impact_rms": -24.43,
-      "tail_rms": -95.33,
-      "gain": 0.9520804781410606,
-      "params": {
-        "id": "C",
-        "name": "Breach \u2014 armored body knock",
-        "cloth": "dropLeather",
-        "clothstart": 0.072,
-        "wind": "cloth2",
-        "windstart": 0.084,
-        "windrev": true,
-        "airdur": 0.172,
-        "windgain": 0.23,
-        "body": "impactSoft_heavy_001",
-        "rate": 0.65,
-        "bodydur": 0.24,
-        "bodygain": 0.78,
-        "dec": 0.09,
-        "crack": "impactWood_heavy_001",
-        "crackrate": 0.86,
-        "crackgain": 0.45,
-        "metal": "impactPlate_heavy_001",
-        "metalrate": 0.82,
-        "metalgain": 0.34,
-        "tail": 0.15
-      }
+      "peak_dBFS": -1.62,
+      "mono_peak_dBFS": -1.68,
+      "strongest_peak_s": 0.3487,
+      "precontact_rms_dBFS": -24.19,
+      "first_100ms_impact_rms_dBFS": -14.58,
+      "phone_precontact_rms_dBFS": -24.92,
+      "phone_impact_rms_dBFS": -18.46,
+      "phone_delta_dB": 6.45,
+      "tail_rms_after_650ms_dBFS": -110.37
     }
   ],
-  "verification_note": "All raw bytes downloaded anew from pinned mirror; byte-for-byte comparison to prior local archive copies. Original Kenney CC0 pack page verification was documented by earlier Gold FX Lab (same exact pack and pinned mirror). This task did not reuse any processed Gold Lab assets. A Sound Effect and Riot tutorials were used as general design references, not sampled."
+  "output_sha256": {
+    "A/impact.ogg": "de010a8c8c982c7c4ed593c5caae85837772ddb6daa958bbe851292dbdb6fe49",
+    "A/impact.wav": "99b99dfebf3945718fcfa02b765f9e2931ce663100fcd167c1a57950dbeb5358",
+    "A/mix.ogg": "5ddda3de0c2b2c9e141a3c5986ae5060fed198a6246b83e16e3ab4f54db72909",
+    "A/mix.wav": "5b14bb20ef2846b4e5eb4c5e095d0317d20378c9dca8a2d3f36780807936603b",
+    "A/strike.ogg": "a8970635de1277788aab1b05ec4d838b4071ef0e638c18ccb778f9304eff4ec4",
+    "A/strike.wav": "58fe2532d958111312a0b81a2f3cf5c604ce6994929d727aabcef2fb5687b5a4",
+    "A/tail.ogg": "e93f15857b94fc69bed1d763b22f6df911f770db1b690b1720c2b9059d699a50",
+    "A/tail.wav": "c02bd24a528ca7d9a59f3074246bc3becb1e0989076b543efffa9d1f708ae19c",
+    "A/windup.ogg": "bb9e62d6dedc5c6264a83d90af1e04051e7a48ccf9b02b52c7bcc946ae556ab0",
+    "A/windup.wav": "acd2db89f98e6327c33e1ae3849a146020fd1ca265270095f9b880decfbf4811",
+    "AB_listen.ogg": "1dd69b8197fa3c25ea559e726d0c336dbb8a567ba972e93fa2c68504b04fe843",
+    "AB_listen.wav": "3cd348520fd2ec0a8be880c206c8eac48fd5bbe0cf41f62f8ef53a99dd2ea8b9",
+    "B/impact.ogg": "dbbcf5a117a75782fe8a5e0121c1ba7c5dd978a65a412d6af8fc47dd82a24068",
+    "B/impact.wav": "5dd2ffff15a4cf6bd6ff3c5076d55d54a02b8eadc23a94ec1879836ed81a3416",
+    "B/mix.ogg": "9c70baedca69d59b7ae77b08d5cafe2c80fc07c4211f2ea80a750b96199af375",
+    "B/mix.wav": "a1d5579b7cbe56a2aee47e4193233c9b77f234084cccc21a071bd26002f99afd",
+    "B/strike.ogg": "8146911b3ee5712cd74ad167d7d99a45627b7b8e2f407e6b0bd5dbb55e7e381d",
+    "B/strike.wav": "f8eba4d36d27b68ba1e1ffa8d88908573a775e7871d41c47523e28340b8e9e74",
+    "B/tail.ogg": "6f1abb5774f80c5f18d6c58c261db8dff95310063490b0c98812150d87d67bce",
+    "B/tail.wav": "fb82506ea3e90ccc81e6ee1a685f06566eee01760474a1bc7268eb5e5e9c5322",
+    "B/windup.ogg": "2a7dd769efd46934552571840246493071b84f0f93ce3b61af6eb532f2b2f0f9",
+    "B/windup.wav": "ed61e14b7d96590f034caf1568f3996af1605a6c02c08c7181914d449ec2688b"
+  }
 }

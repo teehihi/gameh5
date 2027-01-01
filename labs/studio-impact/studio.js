@@ -5,10 +5,9 @@ import foxAsset from './assets/wild-ly-studio.glb'
 import crabAsset from './assets/gear-cang-studio.glb'
 import mixA from './audio/A.wav'
 import mixB from './audio/B.wav'
-import mixC from './audio/C.wav'
 import {CONTACT,HITSTOP,DURATION,bodyTime,rootProgress,recoil,clamp,ease} from './timeline.js'
 import {loadBoard,layout,createBackdrop,drawBoard,drawHUD,shadow,isInside} from './board.js'
-import {drawTravel,drawHit} from './strike.js'
+import {drawTravel,drawContactLight,drawClaw,glowStrength} from './strike.js'
 
 const $=id=>document.getElementById(id)
 const vec=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
@@ -18,10 +17,11 @@ const controls={play:$('play'),reset:$('reset'),seek:$('seek'),speed:$('speed'),
 let current=0,playing=false,freeze=false,selected=false,recording=false,ready=false
 let startAt=0,startTime=0,selectedSpeed=1,useAudioClock=false
 let loop=0,L,backdrop,images,fox,crab,sourceGround,targetGround,direction,finish,angle,foxScale,crabScale,hitPoint,impactAngle,lastIdle=0
-let frameStats=[],lastFrame=0,rafTimes=[],errors=[]
+let frameStats=[],lastFrame=0,rafTimes=[],errors=[],tipSamples=[],rakeGeometry=[]
+const clawOffsets=[[.0512,.3267,-.0200],[-.0001,.3267,-.0003],[-.0515,.3267,.0193]]
 
 class StudioAudio{
- constructor(){this.ctx=null;this.urls={A:mixA,B:mixB,C:mixC};this.samples={};this.source=null}
+ constructor(){this.ctx=null;this.urls={A:mixA,B:mixB};this.samples={};this.source=null}
  async init(){
   if(!this.ctx){
    const ac=this.ctx=new (window.AudioContext||window.webkitAudioContext)();this.bus=ac.createGain();this.bus.gain.value=1;this.dest=ac.createMediaStreamDestination();this.bus.connect(ac.destination);this.bus.connect(this.dest)
@@ -52,6 +52,7 @@ try{
 scene.add(new T.AmbientLight(0xd6e4df,.42))
 const key=new T.DirectionalLight(0xffe1bf,1.75);key.position.set(-420,780,970);scene.add(key)
 const fill=new T.DirectionalLight(0x9ccfcc,.32);fill.position.set(800,280,-380);scene.add(fill)
+const clawLight=new T.PointLight(0xa1d9ff,0,145,2);scene.add(clawLight)
 const texture=new T.DataTexture(new Uint8Array([42,105,176,248]),4,1,T.RedFormat);texture.minFilter=texture.magFilter=T.NearestFilter;texture.generateMipmaps=false;texture.needsUpdate=true
 const loader=new GLTFLoader()
 async function makeFigure(url,kind){
@@ -97,7 +98,7 @@ function size(){
  // Exact fox contact frame reach from original author; crab front reach is
  // authored model's claw envelope. Preserve muzzle clearance, bridge the
  // forepaw via a short, narrow physical strike at the shared contact point.
- const foxPaw=vec(1.76,.925,.48).multiplyScalar(foxScale).applyAxisAngle(vec(0,1,0),angle)
+ const foxPaw=vec(1.7431,.7225,.2698).multiplyScalar(foxScale).applyAxisAngle(vec(0,1,0),angle)
  // The near claw is symmetric to the measured +Z pincer (reach +2.253);
  // use its near-side x/z envelope instead of aiming at the crab centre.
  const claw=vec(2.18,.65,-1.15).multiplyScalar(crabScale).applyAxisAngle(vec(0,1,0),angle+Math.PI).add(targetGround)
@@ -106,9 +107,49 @@ function size(){
  hitPoint=project(touch);const pp=project(touch.clone().addScaledVector(direction,80));impactAngle=Math.atan2(pp.y-hitPoint.y,pp.x-hitPoint.x)
  if(fox){fox.root.scale.setScalar(foxScale);fox.root.rotation.y=angle}
  if(crab){crab.root.scale.setScalar(crabScale);crab.root.rotation.y=angle+Math.PI}
+ if(tipSamples.length)rakeGeometry=Array.from({length:3},(_,i)=>makeRakeGeometry(i))
 }
 function foxPos(t){const q=rootProgress(t);return sourceGround.clone().lerp(finish,q)}
 function actorTrail(t){const p=foxPos(t).add(vec(0,.83*foxScale,0)).addScaledVector(direction,-.60*foxScale);return project(p)}
+// Pre-sample the actual skinned FL_paw claw tip positions once, with the
+// model parent neutral. Runtime evaluates only interpolated trajectory; no
+// per-spark skeleton updates. The point light uses the real central claw.
+function sampleClaws(){
+ const bone=fox.model.getObjectByName('FL_paw')
+ if(!bone)throw Error('FL_paw not found in authored rig')
+ fox.root.position.set(0,0,0);fox.root.rotation.set(0,0,0);fox.root.scale.setScalar(1)
+ for(let i=0;i<=120;i++){
+  pose(fox,'Attack',i/120);fox.root.updateMatrixWorld(true)
+  tipSamples.push(clawOffsets.map(v=>bone.localToWorld(vec(...v))))
+ }
+ pose(fox,'Idle',0);fox.root.updateMatrixWorld(true)
+}
+function tipWorld(t,i=1){
+ const f=clamp(bodyTime(t)*120,0,120),n=Math.floor(f),m=Math.min(120,n+1)
+ const p=tipSamples[n][i].clone().lerp(tipSamples[m][i],f-n)
+ return p.multiplyScalar(foxScale).applyAxisAngle(vec(0,1,0),angle).add(foxPos(t))
+}
+function makeRakeGeometry(i){
+ // Axis measured from actual authored paw sweep in contact-root space.
+ // Its curved light wake is artistically extended across three individual
+ // claw lanes; the mid stroke crosses the real contact centre.
+ const anchored=(tt,k)=>tipWorld(tt,k).sub(foxPos(tt)).add(foxPos(CONTACT))
+ const center=project(anchored(CONTACT,i)),v0=project(anchored(.265,i)),v1=project(anchored(.433,i))
+ const ax=Math.atan2(v1.y-v0.y,v1.x-v0.x)
+ // Favor a descending rake rather than a horizontal projectile, retaining
+ // the authored axis as 42% of the final direction at this camera angle.
+ const angle=impactAngle+.95,xx=Math.cos(ax)*.42+Math.cos(angle)*.58,yy=Math.sin(ax)*.42+Math.sin(angle)*.58
+ const length=Math.hypot(xx,yy)||1,dx=xx/length,dy=yy/length,nx=-dy,ny=dx
+ return{center,dx,dy,nx,ny}
+}
+function tipPath(t,i){
+ const{center,dx,dy,nx,ny}=rakeGeometry[i]
+ const u=clamp((bodyTime(t)-.263)/.137,0,1),u0=(CONTACT-.263)/.137
+ const size=L.scale,along=(u-u0)*(120-(i-1)**2*11)*size
+ const bow=(Math.sin(Math.PI*u)-Math.sin(Math.PI*u0))*21*size
+ const lane=(i-1)*13*size
+ return{x:center.x+dx*along+nx*(lane+bow),y:center.y+dy*along+ny*(lane+bow)}
+}
 function drawModels(t,idleClock=0){
  if(!renderer||!controls.models.checked||!fox||!crab)return
  const b=bodyTime(t),attack=t>0||playing
@@ -119,6 +160,9 @@ function drawModels(t,idleClock=0){
  const reaction=t>=CONTACT+HITSTOP,rt=Math.max(0,t-CONTACT-HITSTOP)
  crab.root.position.copy(targetGround).addScaledVector(direction,recoil(t)*10*L.scale);crab.root.rotation.y=angle+Math.PI;crab.root.scale.setScalar(crabScale)
  pose(crab,reaction?'Hit':'Idle',reaction?rt:idleClock%(crab.clips.Idle?.duration??2.4))
+ clawLight.position.copy(tipWorld(clamp(t,.255,.505)));clawLight.position.y+=14*L.scale
+ clawLight.intensity=controls.fx.checked?glowStrength(t)*5400*L.scale*L.scale:0
+ clawLight.visible=clawLight.intensity>.01
  renderer.render(scene,camera)
  // The model framebuffer is scaled once, with no extra readback/mask passes.
  ctx.imageSmoothingEnabled=true;ctx.drawImage(glCanvas,0,0,L.w,L.h)
@@ -128,9 +172,9 @@ function render(t,idleClock=0){
  const start=performance.now();current=clamp(t,0,DURATION)
  drawBoard(ctx,L,images,backdrop,current,selected,playing)
  if(controls.models.checked&&renderer){shadow(ctx,project(foxPos(current)),L.scale);shadow(ctx,project(targetGround),L.scale,.60)}
- if(controls.fx.checked)drawTravel(ctx,current,actorTrail,L.scale)
+ if(controls.fx.checked&&tipSamples.length){drawTravel(ctx,current,actorTrail,L.scale);drawContactLight(ctx,current,project(tipWorld(clamp(current,.255,.505))),L.scale)}
  drawModels(current,idleClock)
- if(controls.fx.checked)drawHit(ctx,current,hitPoint,impactAngle,L.scale)
+ if(controls.fx.checked&&tipSamples.length)drawClaw(ctx,current,tipPath,L.scale,hitPoint,impactAngle)
  drawHUD(ctx,L,images,current,selected,playing)
  controls.seek.value=String(current);$('time').textContent=current.toFixed(3)+'s / '+DURATION.toFixed(3)+'s'
  if(playing){frameStats.push(performance.now()-start);if(lastFrame)rafTimes.push(start-lastFrame);lastFrame=start}
@@ -178,10 +222,12 @@ function percentile(a,p){if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);r
 function stats(){return{renderedFrames:frameStats.length,elapsedRafMs:rafTimes.reduce((a,b)=>a+b,0),averageRafMs:rafTimes.length?rafTimes.reduce((a,b)=>a+b,0)/rafTimes.length:0,p90RafMs:percentile(rafTimes,.9),medianRenderMs:percentile(frameStats,.5),p90RenderMs:percentile(frameStats,.9),renderer:renderer?.getContext().getParameter(renderer.getContext().VERSION),triangles:renderer?.info.render.triangles,fox:fox?.details,crab:crab?.details,errors}}
 async function bootstrap(){
  images=await loadBoard()
- if(renderer){[fox,crab]=await Promise.all([makeFigure(foxAsset,'fox'),makeFigure(crabAsset,'crab')])}
- size();ready=true;render(0);controls.play.disabled=controls.record.disabled=false
+ if(renderer){[fox,crab]=await Promise.all([makeFigure(foxAsset,'fox'),makeFigure(crabAsset,'crab')]);sampleClaws()}
+ size();
+ if(renderer){clawLight.visible=true;renderer.compile(scene,camera);clawLight.visible=false;renderer.compile(scene,camera)}
+ ready=true;render(0);controls.play.disabled=controls.record.disabled=false
  $('status').innerHTML=(renderer?'Mô hình skinned · toon':'2D fallback')+'<br>Chỉ kiểm duyệt trình diễn'
- window.studio={ready:true,setTime,play,reset,getStats:stats,setFlags:(models=true,fx=true,sound=true)=>{pause();controls.models.checked=models;controls.fx.checked=fx;controls.sound.checked=sound;render(current)},recordAudioOnly:mix=>audio.capture(mix),getLayout:()=>L,contact:CONTACT,hitstop:HITSTOP,duration:DURATION}
+ window.studio={ready:true,setTime,play,reset,getStats:stats,setFlags:(models=true,fx=true,sound=true)=>{pause();controls.models.checked=models;controls.fx.checked=fx;controls.sound.checked=sound;render(current)},recordAudioOnly:mix=>audio.capture(mix),getLayout:()=>L,contact:CONTACT,hitstop:HITSTOP,duration:DURATION,setCaptureScale:q=>{renderer?.setPixelRatio(q);renderer?.setSize(L.w,L.h,false);render(current)}}
  new ResizeObserver(()=>{size();render(current)}).observe(document.body)
  loop=requestAnimationFrame(update)
 }
