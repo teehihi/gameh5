@@ -1,18 +1,17 @@
 import { useState } from 'react'
 import {
   BookOpen,
-  Bot,
+  ChevronRight,
   Check,
   ChevronDown,
-  Eye,
   Layers3,
   PencilRuler,
   Shuffle,
   Swords,
   Wrench,
 } from 'lucide-react'
-import { catalog, decks, schools, starters, type Faction } from '../engine/catalog'
-import { Mark, Tools, Modal, Portrait, Flourish, Crest } from './kit'
+import { catalog, DECK_SIZE, decks, schools, starters, type Faction } from '../engine/catalog'
+import { Mark, Tools, Modal, Portrait, Crest } from './kit'
 import { CardDetail, Tile } from './Card'
 import type { Settings } from './preferences'
 
@@ -32,9 +31,9 @@ export function Header({
 }: MenuProps & { page: Page; help: () => void }) {
   return (
     <header className="main-header">
-      <nav>
+      <nav aria-label="Điều hướng">
         <span aria-hidden="true" className="compass" />
-        <i className="nav-sep" />
+
         {(
           [
             ['lobby', 'Đấu trường', <Swords />],
@@ -168,14 +167,10 @@ export default function Lobby({ settings, update, go, start }: MenuProps & { sta
   const [dialog, setDialog] = useState<'deck' | 'setup' | null>(null)
   const { selected, opponent } = settings
   const saved = settings.decks[selected]
+  const deck = schools[selected]
   return (
     <main className="lobby">
-      <div className="lobby-heading">
-        <Flourish />
-        <h1>Chọn bộ bài</h1>
-        <Flourish className="rev" />
-      </div>
-      <div className="banners">
+      <div className="banners" role="group" aria-label="Chọn bộ bài">
         {decks.map((d, i) => (
           <button
             type="button"
@@ -184,28 +179,19 @@ export default function Lobby({ settings, update, go, start }: MenuProps & { sta
             className={'banner ' + d.faction}
             aria-pressed={selected === d.faction}
             aria-label={'Chọn ' + d.name}
-            style={{ animationDelay: i * 65 + 'ms' }}
+            style={{ animationDelay: i * 55 + 'ms' }}
           >
-            <span className="banner-outline" />
-            <span className="banner-inner">
+            <svg className="cord" viewBox="0 0 180 56" fill="none" aria-hidden="true">
+              <path d="M22 55 90 5l68 50" stroke="#382925" strokeWidth="3" />
+              <path d="M22 54 90 4l68 50" stroke="#e6c280" strokeWidth="1" />
+              <circle cx="90" cy="5" r="5.5" fill="#422a1c" stroke="#e8c77e" strokeWidth="1.5" />
+            </svg>
+            <span className="scroll-print">
               <Portrait faction={d.faction} poster />
-              <span className="banner-shade" />
-              <span className="banner-rule" />
               <span className="banner-copy">
-                <span className="crest-line">
-                  <i />
-                  <Crest faction={d.faction} />
-                  <i />
-                </span>
+                <Mark name={d.faction} />
                 <span className="banner-title">{d.name}</span>
-                <span className="banner-desc">{d.identity}</span>
-                <span className="banner-end">
-                  <i />
-                  <i />
-                  <i />
-                </span>
               </span>
-              <span className="sheen" />
             </span>
             {settings.decks[d.faction] && (
               <span className="custom-stamp" title="Bộ tùy chỉnh">
@@ -213,46 +199,54 @@ export default function Lobby({ settings, update, go, start }: MenuProps & { sta
               </span>
             )}
             <span className="chosen">
-              <Check strokeWidth={3} />
+              <Check />
             </span>
           </button>
         ))}
       </div>
-      <div className="lobby-controls">
-        <button
-          aria-label="Xem bộ bài"
-          className="lobby-option list-open"
-          onClick={() => setDialog('deck')}
-        >
-          <span className="option-symbol">
-            <Eye />
-          </span>
-          <span>
-            <small>{saved ? 'Bộ tùy chỉnh' : '24 lá bài'}</small>
-            <b>Xem bộ bài</b>
-          </span>
-        </button>
-        <button className="gold start" onClick={start}>
+      <section className={'departure ' + selected}>
+        <h1>Chọn bộ bài</h1>
+        <div className="deck-caption" key={selected} aria-live="polite">
+          <h2>
+            {deck.name}
+            <Crest faction={selected} />
+          </h2>
+          <p className="deck-identity">{deck.identity}</p>
+          <p className="deck-tale">{deck.story}</p>
+        </div>
+        <div className="lobby-controls">
+          <button
+            aria-label="Xem bộ bài"
+            className="lobby-option list-open"
+            onClick={() => setDialog('deck')}
+          >
+            <Layers3 />
+            <span>
+              <small>{saved ? 'Bộ tùy chỉnh' : DECK_SIZE + ' lá'}</small>
+              <b>Xem bộ bài</b>
+            </span>
+            <ChevronRight />
+          </button>
+          <button
+            className="lobby-option setup-open"
+            onClick={() => setDialog('setup')}
+            aria-label="Thiết lập trận đấu"
+          >
+            <span className="option-symbol">
+              {opponent === 'random' ? <Shuffle /> : <Portrait faction={opponent} />}
+            </span>
+            <span>
+              <small>Đối thủ máy</small>
+              <b>{opponent === 'random' ? 'Ngẫu nhiên' : schools[opponent].name}</b>
+            </span>
+            <ChevronDown />
+          </button>
+        </div>
+        <button className="start" onClick={start}>
           <Swords />
           Vào trận
         </button>
-        <button
-          className="lobby-option setup-open"
-          onClick={() => setDialog('setup')}
-          aria-label="Thiết lập trận đấu"
-        >
-          <span className="option-symbol">
-            {opponent === 'random' ? <Bot /> : <Portrait faction={opponent} />}
-          </span>
-          <span>
-            <small>Đối thủ máy</small>
-            <b>
-              {opponent === 'random' ? 'Ngẫu nhiên' : schools[opponent].name}
-              <ChevronDown size={16} />
-            </b>
-          </span>
-        </button>
-      </div>
+      </section>
       {dialog === 'deck' && (
         <DeckInfo
           faction={selected}
