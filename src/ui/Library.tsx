@@ -6,6 +6,7 @@ import {
   copyLimit,
   DECK_SIZE,
   decks,
+  schools,
   starters,
   validateDeck,
   type Card,
@@ -15,6 +16,7 @@ import { kindText } from '../engine/text'
 import { Mark, Modal, Art } from './kit'
 import { Tile, CardDetail } from './Card'
 import type { MenuProps } from './Lobby'
+import '../styles/library.css'
 
 type Kind = 'all' | Card['kind']
 function Factions({
@@ -27,7 +29,7 @@ function Factions({
   all?: boolean
 }) {
   return (
-    <div className="faction-tabs">
+    <div className="faction-tabs" role="group" aria-label="Phe">
       {all && (
         <button onClick={() => onChange('all')} aria-pressed={value === 'all'}>
           Tất cả
@@ -49,7 +51,7 @@ function Factions({
 }
 function TypeFilter({ kind, set }: { kind: Kind; set: (k: Kind) => void }) {
   return (
-    <div className="kind-filter">
+    <div className="kind-filter" role="group" aria-label="Loại lá bài">
       {(['all', 'unit', 'spell', 'trap'] as const).map((k) => (
         <button key={k} onClick={() => set(k)} aria-pressed={kind === k}>
           {k === 'all' ? (
@@ -88,7 +90,7 @@ export function Collection() {
       <header className="library-head">
         <h1>
           Bộ sưu tập{' '}
-          <small>
+          <small aria-live="polite">
             {list.length} / {cards.length}
           </small>
         </h1>
@@ -177,6 +179,10 @@ export function Builder({
     mark(false)
   }
   const error = validateDeck(list, faction)
+  const composition = (['unit', 'spell', 'trap'] as const).map((kind) => ({
+    kind,
+    total: list.filter((id) => catalog[id].kind === kind).length,
+  }))
   const save = () => {
     if (error) return
     const copies = { ...settings.decks }
@@ -247,21 +253,29 @@ export function Builder({
           </div>
         </section>
         <aside className={'list-panel ' + faction}>
-          <h2>
-            <Mark name={faction} /> {decks.find((d) => d.faction === faction)?.name}
-            <strong data-ready={!error}>
-              {list.length} / {DECK_SIZE}
-            </strong>
-          </h2>
-          <div className="deck-summary">
-            {(['unit', 'spell', 'trap'] as const).map((k) => (
-              <span key={k}>
-                <Mark name={k} />
-                {list.filter((id) => catalog[id].kind === k).length} {kindText[k]}
-              </span>
-            ))}
+          <div className="deck-cover">
+            <h2>
+              <Mark name={faction} /> {schools[faction].name}
+              <strong data-ready={!error}>
+                {list.length} <small>/ {DECK_SIZE}</small>
+              </strong>
+            </h2>
+            <div className="deck-meter" aria-hidden="true">
+              {composition.map(({ kind, total }) => (
+                <i key={kind} className={kind} style={{ flexGrow: total }} />
+              ))}
+              <i style={{ flexGrow: DECK_SIZE - list.length }} />
+            </div>
+            <div className="deck-summary">
+              {composition.map(({ kind, total }) => (
+                <span key={kind} className={kind}>
+                  <Mark name={kind} />
+                  {total} {kindText[kind]}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="deck-rows">
+          <div className="deck-rows" key={faction}>
             {pool.map(
               (c, i) =>
                 count(c.id) > 0 && (
@@ -278,7 +292,7 @@ export function Builder({
             )}
           </div>
           <div className="edit-actions">
-            <small role="status">
+            <small role="status" data-invalid={!!error}>
               {error ??
                 (saved
                   ? 'Đã lưu bộ bài.'
@@ -319,7 +333,9 @@ export function Builder({
           footer={(c) => (
             <div className="detail-edit">
               {stepper(c)}
-              <span>{list.length}/24 lá</span>
+              <span>
+                {list.length}/{DECK_SIZE} lá
+              </span>
             </div>
           )}
         />
