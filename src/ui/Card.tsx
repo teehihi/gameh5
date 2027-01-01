@@ -34,25 +34,22 @@ export function Tile({ card, hand = false, count }: { card: Card; hand?: boolean
       <span className="tile-paint">
         <Art card={card} />
       </span>
-      <span className="tile-shadow" />
       <span className="tile-frame" />
       <span className="type-badge" aria-label={cardType(card)}>
         <Mark name={kind} />
       </span>
-      {!hand && (
+      {!hand && count === undefined && (
         <span className="tile-school">
           <Mark name={faction} />
         </span>
       )}
       {count !== undefined && <span className="tile-count">×{count}</span>}
+      <span className={'rarity ' + rarity} aria-label={rarityText[rarity]}>
+        {Array.from({ length: rarity === 'legend' ? 3 : rarity === 'rare' ? 2 : 1 }, (_, i) => (
+          <Mark key={i} name="rare" />
+        ))}
+      </span>
       <span className="tile-label">
-        {!hand && (
-          <span className={'rarity ' + rarity} aria-label={rarityText[rarity]}>
-            {Array.from({ length: rarity === 'legend' ? 3 : rarity === 'rare' ? 2 : 1 }, (_, i) => (
-              <Mark key={i} name="rare" />
-            ))}
-          </span>
-        )}
         <span className="tile-name">{card.name}</span>
         {kind === 'unit' ? (
           <Values atk={card.atk} def={card.def} />

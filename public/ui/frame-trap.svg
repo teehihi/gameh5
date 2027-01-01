@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" preserveAspectRatio="none">
-<defs><linearGradient id="edge" x2=".3" y2="1"><stop stop-color="#ffc6eb"/><stop offset=".26" stop-color="#a23d86"/><stop offset=".57" stop-color="#ffc6eb"/><stop offset="1" stop-color="#a23d86"/></linearGradient></defs>
-<g fill="none" stroke="url(#edge)"><path d="M0 15 15 0H185L200 15V265L185 280H15L0 265Z" stroke-width="10"/><path d="M0 15 15 0H185L200 15V265L185 280H15L0 265Z" transform="translate(8 8) scale(.92 .943)" stroke-width="1.6"/>
-<path d="M8 38l10-22 13-6-7 16ZM192 38l-10-22-13-6 7 16Z" fill="url(#edge)"/><path d="M26 5H74l26 12 26-12h48M18 270h56l26-11 26 11h56" stroke-width="2"/>
-<path d="M100 1l9 7-9 7-9-7ZM100 262l9 8-9 8-9-8Z" fill="#ffc6eb"/></g></svg>
+  <rect x="2" y="2" width="196" height="276" rx="6" fill="none" stroke="#331d1d" stroke-width="5"/>
+  <rect x="4.5" y="4.5" width="191" height="271" rx="3.5" fill="none" stroke="#e69161" stroke-width="2.5"/>
+  <path fill="#842d25" d="M5 6h25L5 31zm190 0h-25l25 25zM5 183v-36l24 25-2-13 23 21 15 3zm190 0v-36l-24 25 2-13-23 21-15 3z"/>
+  <path fill="#eb9768" d="m5 156 26 24 2-9 15 11H5zm190 0-26 24-2-9-15 11h43zM5 241h24l-20 8-4 12zm190 0h-24l20 8 4 12z"/>
+  <path fill="none" stroke="#b66346" stroke-width="1.5" d="M10 210v-9l11-13h35m134 22v-9l-11-13h-35M10 214v9l11 13h35m134-22v9l-11 13h-35"/>
+  <path fill="#ffc18e" d="M23 258l13-7 22 7-22 7zm154 0-13-7-22 7 22 7z"/>
+</svg>

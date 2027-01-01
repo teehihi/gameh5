@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" preserveAspectRatio="none">
-<defs><linearGradient id="edge" x2=".3" y2="1"><stop stop-color="#8cfff0"/><stop offset=".26" stop-color="#127579"/><stop offset=".57" stop-color="#8cfff0"/><stop offset="1" stop-color="#127579"/></linearGradient></defs>
-<g fill="none" stroke="url(#edge)"><path d="M0 22Q19 20 22 0H178Q181 20 200 22V258Q181 260 178 280H22Q19 260 0 258Z" stroke-width="10"/><path d="M0 22Q19 20 22 0H178Q181 20 200 22V258Q181 260 178 280H22Q19 260 0 258Z" transform="translate(8 8) scale(.92 .943)" stroke-width="1.6"/>
-<path d="M9 47Q10 22 44 11Q24 26 9 47M191 47Q190 22 156 11Q176 26 191 47" fill="url(#edge)"/><path d="M26 5H74l26 12 26-12h48M18 270h56l26-11 26 11h56" stroke-width="2"/>
-<path d="M100 1l9 7-9 7-9-7ZM100 262l9 8-9 8-9-8Z" fill="#8cfff0"/></g></svg>
+  <rect x="2" y="2" width="196" height="276" rx="6" fill="none" stroke="#062e31" stroke-width="5"/>
+  <rect x="4.5" y="4.5" width="191" height="271" rx="3.5" fill="none" stroke="#6fd2b4" stroke-width="2.5"/>
+  <path fill="#0d5550" d="M5 6h29Q7 8 5 38zm190 0h-29q27 2 29 32zM5 183v-36q3 21 19 20c8 0 10-8 5-11-3-2-7 1-4 5-11 0-7-14 3-13 21 1 5 35 38 35zm190 0v-36q-3 21-19 20c-8 0-10-8-5-11 3-2 7 1 4 5 11 0 7-14-3-13-21 1-5 35-38 35z"/>
+  <path fill="#8adeba" d="M5 161q5 12 18 10 14-2 13-12 7 18 24 23H5zm190 0q-5 12-18 10-14-2-13-12-7 18-24 23h55zM5 241h44q-37 0-44 20zm190 0h-44q37 0 44 20z"/>
+  <path fill="none" stroke="#4c9180" stroke-width="1.5" d="M10 209q0-21 21-21h25m134 21q0-21-21-21h-25M10 215q0 21 21 21h25m134-21q0 21-21 21h-25"/>
+  <path fill="#aedfc3" d="M12 257q16-11 27-2-9-3-22 5zm176 0q-16-11-27-2 9-3 22 5Z"/>
+</svg>
