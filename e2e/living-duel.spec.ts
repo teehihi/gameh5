@@ -6,20 +6,24 @@ import type { TimedCue } from '../src/ui/soundSynth'
 const summon = { type: 'summon', uid: 0, lane: 0, stance: 'attack', mode: 'special' } as const
 const attack = { type: 'attack', lane: 0, target: 3 } as const
 const output = process.env.CAPTURE_DIR ?? 'docs/screenshots'
-type Trace = Window & { __sfxTrace: TimedCue[] }
+declare global {
+  interface Window {
+    __sfxTrace: TimedCue[]
+  }
+}
 async function observe(page: Page) {
   await page.addInitScript(() => {
-    const w = window as Trace
+    const w = window
     w.__sfxTrace = []
     window.addEventListener('gameh5:sfx', (event) =>
       w.__sfxTrace.push((event as CustomEvent<TimedCue>).detail),
     )
   })
 }
-const readTrace = (page: Page) => page.evaluate(() => (window as Trace).__sfxTrace)
+const readTrace = (page: Page) => page.evaluate(() => window.__sfxTrace)
 const resetTrace = (page: Page) =>
   page.evaluate(() => {
-    ;(window as Trace).__sfxTrace = []
+    window.__sfxTrace = []
   })
 async function opening(page: Page) {
   let s = await start(page, 'wild', 'gear', 33)
