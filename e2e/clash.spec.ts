@@ -154,7 +154,7 @@ test('same exact attack uses normal 2D card and settles outcome without WebGL', 
   await perform(page, s, summon)
   s = play(s, summon)
   const src = zone(page, 'unit-0-0')
-  await expect(src.locator('.manga-sample')).toBeVisible()
+  await expect(src.locator('[data-art="wild-ly"]')).toBeVisible()
   await expect(page.locator('.summon-canvas')).toHaveAttribute('data-state', 'fallback')
   await expect(src).not.toHaveAttribute('data-model-rendered', 'true')
   await perform(page, s, { type: 'battle' })

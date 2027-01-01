@@ -233,11 +233,13 @@ button {
 .art > i {
   display: block;
   position: absolute;
-  left: 50%;
-  top: 50%;
-  height: max(100cqw, 100cqh);
-  width: max(100cqw, 100cqh);
-  transform: translate(-50%, -50%) scale(1.016);
+  --side: max(100cqw, 100cqh);
+  width: var(--side);
+  height: var(--side);
+  left: clamp(calc(100cqw - var(--side)), calc(50cqw - var(--ink-x) * var(--side)), 0px);
+  top: clamp(calc(100cqh - var(--side)), calc(50cqh - var(--ink-y) * var(--side)), 0px);
+  /* Slight overscan prevents filtering the next atlas cell at fractional zoom. */
+  transform: scale(1.015);
   background-repeat: no-repeat;
 }
 .art.companions > i {
@@ -251,14 +253,6 @@ button {
 }
 .art.captains > i {
   background-image: url('/art/captains.webp');
-  width: max(100cqw, 37.5cqh);
-  height: max(266.6667cqw, 100cqh);
-  transform: translate(-50%, -28%) scale(1.02);
-  transform-origin: 50% 28%;
-}
-.art.captains.poster > i {
-  top: 0;
-  transform: translate(-50%, 0) scale(1.014);
 }
 .crest {
   flex: none;
@@ -693,19 +687,4 @@ button {
     width: 7rem;
     padding: 0.35em;
   }
-}
-
-/* Two owner-approved original manga illustrations are sampled independently
-   of the legacy atlas. Every other card keeps its original art. */
-.art.manga-sample > i {
-  width: 100%;
-  height: 100%;
-  left: 0;
-  top: 0;
-  transform: none;
-  background-position: center;
-  background-size: cover;
-}
-.art.manga-sample.poster > i {
-  background-position: center 35%;
 }

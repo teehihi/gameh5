@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { X, Maximize, Minimize, Volume2, VolumeX, CircleHelp } from 'lucide-react'
 import { type Card, type Faction, cards } from '../engine/catalog'
-import foxManga from '../assets/wild-ly-manga.webp?inline'
-import mienManga from '../assets/moon-mien-manga.webp?inline'
-
-const mangaArt: Record<string, string> = { 'wild-ly': foxManga, 'moon-mien': mienManga }
 
 type Sigil = Faction | Card['kind'] | 'atk' | 'def' | 'rare' | 'tide' | 'buried'
 const marks = document.documentElement.hasAttribute('data-portable') ? '#' : './ui/marks.svg#'
@@ -16,22 +12,46 @@ export function Mark({ name, className = '' }: { name: Sigil; className?: string
   )
 }
 
+// Focus points in the square original. In a wide hand slot, keep eyes
+// above the name strip. Tall banners use the same art without stretching.
+const focus: Record<string, [number, number]> = {
+  'moon-mien': [0.61, 0.31],
+  'moon-dan': [0.52, 0.32],
+  'moon-buom': [0.51, 0.39],
+  'moon-an': [0.59, 0.32],
+  'moon-luoi': [0.5, 0.62],
+  'moon-thuc': [0.47, 0.37],
+  'wild-loc': [0.55, 0.35],
+  'wild-ly': [0.63, 0.57],
+  'wild-gau': [0.6, 0.29],
+  'wild-long': [0.68, 0.33],
+  'wild-cong': [0.69, 0.3],
+  'sun-kha': [0.61, 0.37],
+  'sun-khien': [0.56, 0.38],
+  'sun-thuong': [0.55, 0.4],
+  'sun-cung': [0.48, 0.41],
+  'sun-bua': [0.48, 0.3],
+  'sun-co': [0.5, 0.42],
+  'gear-khoi': [0.53, 0.32],
+  'gear-rua': [0.68, 0.4],
+  'gear-duoi': [0.57, 0.33],
+  'gear-tho': [0.55, 0.31],
+  'gear-cang': [0.49, 0.4],
+  'gear-den': [0.55, 0.39],
+}
+
 export function Art({ card, poster = false }: { card: Card; poster?: boolean }) {
-  const sample = mangaArt[card.id]
-  if (sample)
-    return (
-      <span aria-hidden="true" className={'art manga-sample' + (poster ? ' poster' : '')}>
-        <i style={{ backgroundImage: 'url(' + sample + ')' }} />
-      </span>
-    )
   const { sheet, column, row } = card.art
   const rows = { captains: 1, companions: 3, allies: 3, rites: 4 }[sheet]
-  const style: CSSProperties = {
+  const [x, y] = focus[card.id] ?? [0.5, 0.5]
+  const style = {
+    '--ink-x': x,
+    '--ink-y': y,
     backgroundSize: '400% ' + rows * 100 + '%',
     backgroundPosition: (column / 3) * 100 + '% ' + (rows === 1 ? 0 : (100 * row) / (rows - 1)) + '%',
-  }
+  } as CSSProperties
   return (
-    <span aria-hidden="true" className={'art ' + sheet + (poster ? ' poster' : '')}>
+    <span aria-hidden="true" data-art={card.id} className={'art ' + sheet + (poster ? ' poster' : '')}>
       <i style={style} />
     </span>
   )

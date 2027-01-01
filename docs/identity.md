@@ -36,13 +36,18 @@ Tra cứu sơ bộ theo cụm tên nguyên văn và từ khóa trò chơi trên 
 
 | Hướng | Ưu điểm | Vấn đề cần xử lý |
 |---|---|---|
-| **Tranh khắc hàng hải và sàn sơn mài**, đã chọn | Tranh in màu với bảng màu riêng cho từng phe, giấy ấm và gỗ mun. Vòng la bàn khắc hai bên cùng một bàn đấu; nền vịnh xanh lùi lại để nhấn bài. | Giữ mặt, vật thể và màu phe trong vùng cắt giữa để dùng được cả ở avatar và lá nhỏ. |
+| **Manga màu và sàn sơn mài** | Nét mực dày mảnh, khối bóng rõ, phối cảnh rút ngắn và ánh sáng ở đường viền. Giấy ấm tách tên, chỉ số khỏi tranh. | Điểm lấy nét của từng tranh bám theo mặt, vật phẩm và động tác khi chuyển giữa banner dọc, thẻ và ô ngang. |
 | Tranh khắc gỗ hai màu | Dáng quân dễ phân biệt, dung lượng nhỏ, phù hợp bối cảnh đảo trôi. | Màu báo được đánh, bẫy và phe dễ tranh nhau khi bảng màu quá hẹp. |
 | Sa bàn giấy xếp lớp | Có cảm giác chiều sâu khi quân tiến lên, dễ làm hoạt cảnh. | Cần vẽ nhiều lớp riêng cho mỗi quân. Đổ bóng dễ che ATK, DEF và đích sát nhau trên điện thoại. |
 
 ## Tài sản đã xuất
 
+![Bốn hàng minh họa, mỗi phe 11 lá](screenshots/manga-44.webp)
+
+- Hai tranh gốc do chủ dự án cung cấp là **Hồ Ly Chuông Ngọc** và **Miên Dệt Nguyệt**. Dùng chúng làm mẫu nét và ánh sáng cho 42 tranh mới tạo theo từng cặp bằng ImageGen. Từng cặp được tách ở giữa, bỏ mép ghép và rà lại cạnh, khuôn mặt, dáng, đạo cụ theo [Sử ký](../src/engine/realms.ts). Không đưa tài sản từ trò tham khảo vào bộ tranh.
+- Dệt Trăng dùng lụa tím, hải đồ gấp và đèn thuyền. Vân Lộc có ngọc bích, rễ cây, lông chim và đảo mây. Nhật Vệ dùng gạch nung, khiên son và mặt trời nửa vầng. Hải Cơ có men lam, vỏ đồng, thấu kính xanh và sóng bạc. Vật dụng lặp lại có chủ đích, từ chiếc chuông Công mài cho Hồ Ly đến cần trục nhỏ trên lưng Quy Máy.
 - 44 ô tranh riêng cho 44 mẫu. Tranh được tạo mới theo nhóm bằng công cụ tạo ảnh, đóng gói thành bốn bảng WebP. Tọa độ `art.sheet`, `art.column`, `art.row` tính từ 0 ở góc trên trái. Cột lần lượt là Dệt Trăng, Vân Lộc, Nhật Vệ, Hải Cơ. [Chủ lực 4 × 1](../public/art/captains.webp), [đồng hành 4 × 3](../public/art/companions.webp), [đồng minh 4 × 3](../public/art/allies.webp), [nghi thức 4 × 4](../public/art/rites.webp).
+- Tranh nguồn là PNG vuông 869 × 869, tên theo mã lá. Lệnh `npx tsx scripts/pack-art.ts ./original` với ImageMagick 7 đóng gói lại bốn tệp WebP từ thư mục tranh nguồn nếu cần sửa art. Chạy, dựng game và xuất HTML dùng ngay WebP trong repo. Không cần ImageMagick hoặc tải tranh khi chơi. Mỗi ô chủ lực 512 px, đồng hành và đồng minh 448 px, nghi thức 416 px. Cả bốn bảng nặng 3.219.396 byte. Không gói lại hai tranh mẫu thành bản riêng. Điểm lấy nét nằm trong [Art](../src/ui/kit.tsx).
 - [Cảng đêm](../public/art/harbor.webp) làm phông sảnh; [Vịnh](../public/art/cove.webp) làm nền trận. [Bàn sơn mài SVG](../public/ui/table.svg) nối hai phe trên một mặt bàn gỗ, dùng họa tiết vải và đường khắc đồng. Các ô, kho, chồng đã dùng, thanh LP và điều khiển được ghép trực tiếp từ [thành phần bàn đấu](../src/battle), tự co giãn theo màn hình. [Ảnh sân hoàn chỉnh](screenshots/battle.jpg).
 - Khung tỉ lệ 5∶7 có đường nét riêng. [Quái](../public/ui/frame-unit.svg) viền vàng vai nhọn, [phép](../public/ui/frame-spell.svg) góc cong xanh ngọc, [bẫy](../public/ui/frame-trap.svg) cắt góc sắc tím hồng. [Mặt lưng](../public/ui/card-back.svg) có hoa gió đồng tâm. Khi lật hiện tranh, khung và tên lá.
 - [Biểu tượng SVG](../public/ui/marks.svg) chứa dấu phe, loại, độ hiếm, công, thủ, triều và khu đã dùng. [La bàn](../public/ui/compass.svg) dùng ở sảnh. Biểu tượng PWA ở cỡ [192](../public/ui/icon-192.png) và [512](../public/ui/icon-512.png). Các điều khiển thông dụng dùng Lucide. Tựa dùng Lora, chữ đọc nhanh dùng Be Vietnam Pro. [Giấy phép kèm theo](../public/third-party-licenses.txt).

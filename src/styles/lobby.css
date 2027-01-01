@@ -721,9 +721,6 @@
   .banner-copy:after {
     display: none;
   }
-  .banner .art.captains.poster > i {
-    transform: translate(-50%, -8%) scale(1.014);
-  }
   .banner .chosen,
   .custom-stamp {
     width: 16%;

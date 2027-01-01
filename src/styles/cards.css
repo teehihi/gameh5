@@ -39,9 +39,6 @@
 .tile-paint {
   inset: 1.5% 2% 34.9%;
 }
-.tile-paint .captains i {
-  top: 54%;
-}
 .tile-frame {
   background-size: 100% 100%;
   z-index: 2;
