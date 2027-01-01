@@ -4,14 +4,14 @@ Bản chơi thử tiếng Việt cho máy tính và điện thoại ngang. Chọ
 
 ![Nhật Vệ gặp Vân Lộc ở lượt 5](docs/screenshots/battle.jpg)
 
-[Tải mã nguồn ZIP](https://github.com/teehihi/gameh5/archive/refs/heads/main.zip) · [Luật và sơ đồ lượt](docs/game-design.md) · [Danh mục 44 mẫu](docs/card-list.md) · [Kết quả kiểm thử](docs/testing.md)
+[Tải mã nguồn nhánh thử Atelier (ZIP)](https://github.com/teehihi/gameh5/archive/refs/heads/feat/tidebound-atelier.zip) · [Luật và sơ đồ lượt](docs/game-design.md) · [Danh mục 44 mẫu](docs/card-list.md) · [Kết quả kiểm thử](docs/testing.md)
 
 ## Chạy trên máy
 
 Dùng Node.js 24 hoặc Node.js 22 từ 22.16, kèm npm. Thực hiện từ thư mục chứa `package.json`. Nếu đã tải ZIP, giải nén và bỏ qua hai lệnh đầu.
 
 ```sh
-git clone https://github.com/teehihi/gameh5.git
+git clone --branch feat/tidebound-atelier https://github.com/teehihi/gameh5.git
 cd gameh5
 npm ci
 npm run dev
@@ -56,7 +56,7 @@ Chạm quái trên sân và mở **Xem chi tiết** để đọc nguồn từng 
 | Tám tên đề xuất, ba hướng mỹ thuật, cốt truyện, tài sản và rủi ro IP | [Nhận diện](docs/identity.md) · [Tranh](public/art) · [Khung và biểu tượng](public/ui) |
 | Bốn bộ, chuỗi phối hợp, cách đối phó, giới hạn và xác suất | [Phân tích](docs/decks.md) · [44 mẫu lá](docs/card-list.md) · [20.000 ván máy](docs/simulation.md) |
 | Dữ liệu có thể sửa và hợp đồng dữ liệu | [Thẻ](src/data/cards.json) · [Bộ](src/data/decks.json) · [Schema thẻ](docs/cards.schema.json) · [Schema bộ](docs/decks.schema.json) |
-| Kiểm chứng và giới hạn | [Các phép thử](docs/testing.md) · [Giấy phép thành phần](public/third-party-licenses.txt) |
+| Kiểm chứng và giới hạn | [Kiểm thử Atelier](docs/arena-polish.md) · [Các phép thử bản gốc](docs/testing.md) · [Giấy phép thành phần](public/third-party-licenses.txt) |
 
 ## Kiểm thử và thay đổi dữ liệu
 
@@ -71,7 +71,7 @@ npm run balance -- 1000
 - `npm run test:e2e` dựng cả bản PWA và HTML độc lập, tự mở máy chủ xem thử cổng 4187 rồi chạy Playwright desktop và cảm ứng ngang. Xem [hướng dẫn chạy thêm Firefox, WebKit và chụp lại ảnh](docs/testing.md).
 - Sau khi sửa thẻ, chạy `npm run validate -- --export` để tái tạo schema và danh mục. Chạy `npm run balance -- 1000 --save` để cập nhật báo cáo. Đổi thứ tự đi trước trên cùng tay mở đầu để giảm ảnh hưởng của hạt xáo bài.
 
-**Kết quả chính.** Cả 55 ca Vitest và 51 ca Playwright áp dụng cho Chromium, Firefox và WebKit đều đạt. Năm ca kéo thả được bỏ qua ở những cấu hình không dùng loại đầu vào tương ứng. Cả bốn phe đã chơi từ sảnh đến chiến thắng và đấu lại. Trong 20.000 ván máy, trung vị là 12 lượt đơn. Tỉ lệ thắng khi đấu khác phe trải từ 48,3% đến 52,7%. Bên đi trước thắng 46,0% trên toàn mẫu. Các con số đo hành vi của máy, cần tiếp tục đối chiếu với người chơi.
+**Kết quả lần hoàn thiện Atelier.** 55 ca Vitest và 34 ca Playwright trên Chromium desktop/cảm ứng ngang đạt, hai ca kéo thả được bỏ qua theo loại đầu vào. Đã kiểm tra thêm bảy kích thước khung nhìn và chuyển động riêng của từng hành động. [Chi tiết đợt thử mới](docs/arena-polish.md). Đợt kiểm tra bản gốc trước đây đạt 51 ca trên Chromium, Firefox và WebKit; chưa chạy lại Firefox/WebKit ở Atelier. Cả bốn phe đã chơi từ sảnh đến chiến thắng và đấu lại. Trong 20.000 ván máy, trung vị là 12 lượt đơn. Tỉ lệ thắng khi đấu khác phe trải từ 48,3% đến 52,7%. Bên đi trước thắng 46,0% trên toàn mẫu. Các con số đo hành vi của máy, cần tiếp tục đối chiếu với người chơi.
 
 ## Kiến trúc và phạm vi
 

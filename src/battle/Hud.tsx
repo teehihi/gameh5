@@ -85,12 +85,6 @@ export function Life({ match: s, seat, targets, act, recent, overlay, controls }
           {p.hand.length}
         </button>
       )}
-      {seat === 1 && !target && (
-        <span className="hand-total" aria-label={p.hand.length + ' lá'}>
-          <Layers3 />
-          {p.hand.length}
-        </span>
-      )}
     </div>
   )
 }
@@ -249,12 +243,12 @@ export function TideTrack({ match: s, open }: { match: Match; open: () => void }
           {lane === index ? (
             <>
               <Mark name="tide" />
-              <b className="tide-caption">Triều</b> +200
+              <b className="tide-caption">Triều</b> <strong>+200</strong>
             </>
           ) : lane === tide(s.turn + 1) ? (
             <>
               <ArrowRight />
-              Kế tiếp
+              <span>Kế tiếp</span>
             </>
           ) : (
             <i />

@@ -285,7 +285,7 @@ test('plays a full match directly from the standalone file with no network', asy
   if (browserName === 'webkit') await context.setOffline(true)
   const artwork = await page.evaluate(async () => {
     const urls = new Set(
-      [...document.querySelectorAll('.art > i, .tile-frame, .harbor, .sea-chart, .card-back')]
+      [...document.querySelectorAll('.art > i, .tile-frame, .harbor, .duel-table, .card-back')]
         .map((el) => getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)/)?.[1])
         .filter((url): url is string => !!url),
     )
@@ -350,7 +350,7 @@ test('keeps summon options and turn controls reachable across rotation with moti
   await click('Thủ')
   await press(zone(page, 'unit-0-1'))
   await expect(zone(page, 'unit-0-1')).toHaveClass(/defense/)
-  await expect(page.locator('.fx-flash')).toHaveCSS('animation-name', 'flash')
+  await expect(page.locator('.fx-seal')).toHaveCSS('animation-name', 'seal-imprint')
   await expect(page.locator('.normal-state')).toContainText('Đã gọi thường')
   await inFrame()
   await page.setViewportSize({ width: 390, height: 844 })

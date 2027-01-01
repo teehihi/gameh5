@@ -34,20 +34,6 @@
   background: linear-gradient(0deg, #081b1cbf, transparent 21% 90%, #091e2038);
   animation: reveal 0.35s ease-out;
 }
-.sea-chart {
-  grid-column: 1;
-  grid-row: 2/5;
-  margin: -2.7dvh auto -2.3dvh;
-  width: calc(3.82 * var(--front) + 2 * var(--front-gap));
-  pointer-events: none;
-  background: url('/ui/board.svg') center/100% 100% no-repeat;
-  filter: drop-shadow(0 6px 5px #020f13a6);
-}
-.sea-chart.near {
-  grid-row: 6/9;
-  transform: scaleY(-1);
-  filter: drop-shadow(0 -6px 5px #020f13a6);
-}
 .arena .center {
   grid-column: 2;
   grid-row: 1/-1;
@@ -1903,10 +1889,6 @@ button.hand-total::after {
   }
   .in-battle .harbor {
     background-size: cover;
-  }
-  .sea-chart {
-    margin: -1.5dvh auto -1.2dvh;
-    width: 94vw;
   }
   .arena .center {
     grid-row: 2;

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none">
+  <title>Bàn chiến trận · gỗ mun, vải sơn xanh và la bàn khắc đồng</title>
+  <defs>
+    <clipPath id="surface"><path d="M42 18H958L982 42V658L958 682H42L18 658V42Z"/></clipPath>
+    <linearGradient id="rim" x1="0" y1="0" x2=".15" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#7c5040"/><stop offset=".23" stop-color="#4d352c"/>
+      <stop offset=".48" stop-color="#2b241f"/><stop offset=".83" stop-color="#4d332b"/><stop offset="1" stop-color="#6c4735"/>
+    </linearGradient>
+    <linearGradient id="fabric" x1=".15" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#315b52"/><stop offset=".36" stop-color="#214741"/>
+      <stop offset=".65" stop-color="#193b38"/><stop offset="1" stop-color="#264c43"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d9b783"/><stop offset=".45" stop-color="#8d6b49"/><stop offset="1" stop-color="#bd9765"/>
+    </linearGradient>
+    <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H7M.5 0V7" stroke="#f6edc1" stroke-width=".55" opacity=".045"/>
+      <path d="M0 4H7M4 0V7" stroke="#061e1e" stroke-width="1" opacity=".11"/>
+    </pattern>
+    <pattern id="wood" width="116" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 3Q29 7 58 3T116 3M0 9Q29 13 58 9T116 9M0 16Q29 12 58 16T116 16M0 22H116" fill="none" stroke="#211513" opacity=".42" stroke-width="1"/>
+    </pattern>
+    <g id="wave" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M-14 5Q-5-8 5 1Q12 8 15 1M-14 10Q-5-3 5 6Q12 13 15 6M-14 15Q-5 2 5 11Q12 18 15 11"/>
+    </g>
+    <g id="compass" stroke="currentColor" fill="none">
+      <circle r="35" stroke-width="1.1"/>
+      <circle r="30" stroke-dasharray="1.8 5.2" stroke-width="2"/>
+      <path d="M0-42L7-7 42 0 7 7 0 42-7 7-42 0-7-7Z" stroke-width="1.3"/>
+      <path d="M0-42L0 0 7-7ZM42 0L0 0 7 7ZM0 42L0 0-7 7ZM-42 0L0 0-7-7Z" fill="currentColor" opacity=".45"/>
+      <path d="M-18-18L0-10 18-18 10 0 18 18 0 10-18 18-10 0Z" opacity=".55" stroke-width="1.2"/>
+    </g>
+    <g id="corner" fill="none" stroke="url(#metal)">
+      <path d="M25 78V44L44 25H87M33 72V48L48 33H74" stroke-width="1.6"/>
+      <circle cx="46" cy="45" r="4.5" fill="#b8996b" stroke="#433027" stroke-width="1.8"/>
+      <path d="M42 45H50" stroke="#524131" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <!-- Dark end-grain edge and its lip: one contiguous table, not separate player plaques. -->
+  <path d="M35 14H965L994 43V668L965 695H35L6 668V43Z" fill="#0b1819" stroke="#051313" stroke-width="5"/>
+  <path d="M34 3H966L995 32V661L966 688H34L5 661V32Z" fill="url(#rim)" stroke="#211c18" stroke-width="3"/>
+  <path d="M34 3H966L995 32V661L966 688H34L5 661V32Z" fill="url(#wood)"/>
+  <path d="M42 18H958L982 42V647L958 672H42L18 647V42Z" fill="#182b28" stroke="#140f0f" stroke-width="6"/>
+  <g clip-path="url(#surface)">
+    <rect x="17" y="17" width="966" height="658" fill="url(#fabric)"/>
+    <rect x="17" y="17" width="966" height="658" fill="url(#weave)"/>
+    <path d="M25 347H975" stroke="#132b28" stroke-width="64" opacity=".75"/>
+    <path d="M25 319H975M25 376H975" stroke="#9a9373" stroke-width="1" opacity=".6"/>
+    <path d="M120 36V305M880 36V305M120 392V654M880 392V654" stroke="#a09970" stroke-width="1.25" stroke-dasharray="3 6" opacity=".3"/>
+    <g color="#c5bd94" opacity=".46">
+      <use href="#compass" transform="translate(71 347) scale(.75)"/>
+      <use href="#compass" transform="translate(929 347) scale(.75)"/>
+      <use href="#wave" transform="translate(71 176) scale(1.05)"/>
+      <use href="#wave" transform="translate(929 176) scale(1.05)"/>
+      <use href="#wave" transform="translate(71 515) scale(1.05)"/>
+      <use href="#wave" transform="translate(929 515) scale(1.05)"/>
+    </g>
+    <g fill="none" stroke="#dacf9e" opacity=".14" stroke-width="1">
+      <path d="M48 73Q75 95 110 74M48 78Q75 101 110 79M48 84Q75 106 110 84M890 84Q925 106 952 84M890 79Q925 101 952 78M890 74Q925 95 952 73"/>
+      <path d="M48 618Q75 596 110 617M48 613Q75 590 110 612M48 607Q75 585 110 607M890 607Q925 585 952 607M890 612Q925 590 952 613M890 617Q925 596 952 618"/>
+    </g>
+  </g>
+  <path d="M42 18H958L982 42V647L958 672H42L18 647V42Z" fill="none" stroke="url(#metal)" stroke-width="1.7"/>
+  <path d="M51 31H949L969 51V638L949 659H51L31 638V51Z" fill="none" stroke="#c5a976" opacity=".36" stroke-dasharray="1 4"/>
+  <use href="#corner"/><use href="#corner" transform="translate(1000 0) scale(-1 1)"/>
+  <use href="#corner" transform="translate(0 691) scale(1 -1)"/><use href="#corner" transform="translate(1000 691) scale(-1)"/>
+</svg>

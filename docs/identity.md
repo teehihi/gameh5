@@ -36,21 +36,21 @@ Tra cứu sơ bộ theo cụm tên nguyên văn và từ khóa trò chơi trên 
 
 | Hướng | Ưu điểm | Vấn đề cần xử lý |
 |---|---|---|
-| **Hải đồ đêm và tranh kỳ ảo**, đã chọn | Chân dung gần, viền kim loại dưới ánh xiên, nền xanh đêm làm nổi chỉ số. Vòng la bàn kể câu chuyện định hướng trên cùng bàn đấu. | Giữ mặt, vật thể và màu phe trong vùng cắt giữa để dùng được cả ở avatar và lá nhỏ. |
+| **Tranh khắc hàng hải và sàn sơn mài**, đã chọn | Tranh in màu với bảng màu riêng cho từng phe, giấy ấm và gỗ mun. Vòng la bàn khắc hai bên cùng một bàn đấu; nền vịnh xanh lùi lại để nhấn bài. | Giữ mặt, vật thể và màu phe trong vùng cắt giữa để dùng được cả ở avatar và lá nhỏ. |
 | Tranh khắc gỗ hai màu | Dáng quân dễ phân biệt, dung lượng nhỏ, phù hợp bối cảnh đảo trôi. | Màu báo được đánh, bẫy và phe dễ tranh nhau khi bảng màu quá hẹp. |
 | Sa bàn giấy xếp lớp | Có cảm giác chiều sâu khi quân tiến lên, dễ làm hoạt cảnh. | Cần vẽ nhiều lớp riêng cho mỗi quân. Đổ bóng dễ che ATK, DEF và đích sát nhau trên điện thoại. |
 
 ## Tài sản đã xuất
 
 - 44 ô tranh riêng cho 44 mẫu. Tranh được tạo mới theo nhóm bằng công cụ tạo ảnh, đóng gói thành bốn bảng WebP. Tọa độ `art.sheet`, `art.column`, `art.row` tính từ 0 ở góc trên trái. Cột lần lượt là Dệt Trăng, Vân Lộc, Nhật Vệ, Hải Cơ. [Chủ lực 4 × 1](../public/art/captains.webp), [đồng hành 4 × 3](../public/art/companions.webp), [đồng minh 4 × 3](../public/art/allies.webp), [nghi thức 4 × 4](../public/art/rites.webp).
-- [Cảng đêm](../public/art/harbor.webp) làm phông. [Hải đồ SVG](../public/ui/board.svg) đặt giữa trận. Các ô, kho, chồng đã dùng, thanh LP và điều khiển được ghép trực tiếp từ [thành phần bàn đấu](../src/battle), tự co giãn theo màn hình. [Ảnh sân hoàn chỉnh](screenshots/battle.jpg).
+- [Cảng đêm](../public/art/harbor.webp) làm phông sảnh; [Vịnh](../public/art/cove.webp) làm nền trận. [Bàn sơn mài SVG](../public/ui/table.svg) nối hai phe trên một mặt bàn gỗ, dùng họa tiết vải và đường khắc đồng. Các ô, kho, chồng đã dùng, thanh LP và điều khiển được ghép trực tiếp từ [thành phần bàn đấu](../src/battle), tự co giãn theo màn hình. [Ảnh sân hoàn chỉnh](screenshots/battle.jpg).
 - Khung tỉ lệ 5∶7 có đường nét riêng. [Quái](../public/ui/frame-unit.svg) viền vàng vai nhọn, [phép](../public/ui/frame-spell.svg) góc cong xanh ngọc, [bẫy](../public/ui/frame-trap.svg) cắt góc sắc tím hồng. [Mặt lưng](../public/ui/card-back.svg) có hoa gió đồng tâm. Khi lật hiện tranh, khung và tên lá.
 - [Biểu tượng SVG](../public/ui/marks.svg) chứa dấu phe, loại, độ hiếm, công, thủ, triều và khu đã dùng. [La bàn](../public/ui/compass.svg) dùng ở sảnh. Biểu tượng PWA ở cỡ [192](../public/ui/icon-192.png) và [512](../public/ui/icon-512.png). Các điều khiển thông dụng dùng Lucide. Tựa dùng Lora, chữ đọc nhanh dùng Be Vietnam Pro. [Giấy phép kèm theo](../public/third-party-licenses.txt).
-- [Chuyển động CSS](../src/styles/effects.css) đi theo [sự kiện trận](../src/battle/Effects.tsx). Kéo có bản nổi, gọi có tia sáng, bẫy lật tại ô, đòn đánh nối hai đích, lá mất vỡ mờ, LP nổi số, kết quả hiện huy hiệu. Có chế độ giảm chuyển động theo hệ điều hành và nút tắt âm thanh. [Âm báo ngắn](../src/ui/sound.ts) tạo tại máy.
+- [Chuyển động CSS](../src/styles/effects.css) đi theo [sự kiện trận](../src/battle/Effects.tsx). Kéo có bản nổi, gọi bài hạ xuống mặt bàn với con dấu đồng, bẫy lật hai mặt tại ô, đòn đánh như nhát mực nối hai đích, lá bị phá tách thành các mảnh giấy, LP nổi dấu sổ và Cột Triều dịch nhẹ, kết quả hiện huy hiệu. Có chế độ giảm chuyển động theo hệ điều hành và nút tắt âm thanh. [Âm báo ngắn](../src/ui/sound.ts) tạo tại máy.
 
 ## Quy tắc đọc màn hình
 
-Viền xanh ngọc chỉ lựa chọn có thể dùng, dấu cộng chỉ ô trống có thể đặt, huy hiệu kiếm vàng chỉ quân có thể đánh và đích đỏ có dự báo. Hiệu ứng ẩn của đối thủ không được tính vào dự báo. Huy hiệu khiên và kiếm chéo mô tả tư thế. Màn ngang nhỏ lược tên quái trên sân để dành chỗ cho chỉ số. Chạm quái để xem tên, phóng to để đọc điều kiện và [nguồn thay đổi chỉ số](screenshots/stats-mobile.jpg). Các màn [sưu tập](screenshots/collection.jpg), [xây bài](screenshots/builder.jpg) và [chi tiết](screenshots/detail.jpg) dùng chung dữ liệu với màn đấu.
+Viền xanh ngọc chỉ lựa chọn có thể dùng, dấu cộng chỉ ô trống có thể đặt, huy hiệu kiếm vàng chỉ quân có thể đánh và đích đỏ có dự báo. Hiệu ứng ẩn của đối thủ không được tính vào dự báo. Huy hiệu khiên và kiếm chéo mô tả tư thế. Các lá quái trên bàn có tranh gần vuông ở trái, tên in trên giấy sáng và hai chỉ số xếp dọc bên phải. Cột Triều hiện dấu +200 và ô kế tiếp; giảm độ nổi khi đang chọn đích tấn công. Bài úp của máy được xếp gọn với số lá thật, không bị cắt khỏi khung nhìn. Chạm quái để xem tên, phóng to để đọc điều kiện và [nguồn thay đổi chỉ số](screenshots/stats-mobile.jpg). Các màn [sưu tập](screenshots/collection.jpg), [xây bài](screenshots/builder.jpg) và [chi tiết](screenshots/detail.jpg) dùng chung dữ liệu với màn đấu.
 
 ## Rà soát sở hữu trí tuệ trước phát hành
 

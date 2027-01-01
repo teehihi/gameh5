@@ -36,6 +36,10 @@ export default function Battle({ setup, leave, again, settings, update }: Battle
   const pick = (item: Selection | null) => setFocus({ revision, item })
   const options = active === 0 ? legal(match) : []
   const targets = destinations(match, selected, options)
+  const aimingAttack =
+    selected?.kind === 'unit' &&
+    selected.owner === 0 &&
+    [...targets.values()].some((move) => move.type === 'attack')
   const act = (move: Play) => {
     if (result || active !== 0) return
     if (move.type === 'battle') {
@@ -77,7 +81,10 @@ export default function Battle({ setup, leave, again, settings, update }: Battle
     <>
       <main
         className={
-          'arena ' + (active === 0 ? 'my-turn' : 'ai-turn') + (controls.drag ? ' dragging' : '')
+          'arena ' +
+          (active === 0 ? 'my-turn' : 'ai-turn') +
+          (controls.drag ? ' dragging' : '') +
+          (aimingAttack ? ' choosing-target' : '')
         }
         inert={!!result}
       >
@@ -85,8 +92,7 @@ export default function Battle({ setup, leave, again, settings, update }: Battle
         <Info {...me} />
         <Life {...me} />
         <div className="center">
-          <div className="sea-chart" aria-hidden="true" />
-          <div className="sea-chart near" aria-hidden="true" />
+          <div className="duel-table" aria-hidden="true" />
           <OpponentHand count={match.players[1].hand.length} />
           <Backline {...bot} />
           <Ranks {...bot} />

@@ -88,21 +88,30 @@ export function Ranks({
               exhausted ? 'spent' : '',
             ].join(' ')}
             data-zone={zone}
-            aria-label={message + (pending || ready ? ' • Sẵn sàng tấn công' : '')}
+            aria-label={
+              message +
+              (pending || ready ? ' • Sẵn sàng tấn công' : '') +
+              (target?.type === 'attack' ? ' • ' + forecast(s, target) : '')
+            }
             aria-pressed={chosen}
             {...controls.handle(item, c, ready, () =>
               target ? act(target) : pick(chosen ? null : item),
             )}
           >
-            <span className="unit-face">
+            <span className={'unit-face ' + c.faction + ' rank-' + c.rarity}>
               <Art card={c} />
               <span className="unit-shade" />
               <span className="stance-icon">{dir ? <Swords /> : <Shield />}</span>
               {exhausted && <span className="spent-label">Đã đánh</span>}
+              <span className="unit-seal" aria-hidden="true">
+                <Mark name={c.faction} />
+                {c.rarity !== 'common' && <Mark name="rare" />}
+              </span>
               <span className="unit-name">{c.name}</span>
               <Values atk={atk} def={def} active={u.stance} />
             </span>
             {target?.type === 'attack' && <span className="forecast">{forecast(s, target)}</span>}
+            {chosen && ready && targets.size > 0 && <span className="attacker-label">Ra đòn</span>}
             {(ready || (pending && !selected)) && !chosen && (
               <span className={pending ? 'ready-dot pending' : 'ready-dot'}>
                 <Mark name="atk" />
@@ -211,24 +220,18 @@ export function Backline({
 }
 
 export function OpponentHand({ count }: { count: number }) {
-  const n = Math.min(9, count)
+  const n = Math.min(3, count)
   return (
     <div className="opponent-hand" role="img" aria-label={'Máy cầm ' + count + ' lá'}>
-      {Array.from({ length: n }, (_, i) => (
-        <span
-          key={i}
-          className="card-back"
-          style={{
-            transform:
-              'rotate(' +
-              ((n - 1) / 2 - i) * 5 +
-              'deg) translateY(' +
-              -Math.abs((n - 1) / 2 - i) * 5 +
-              '%)',
-          }}
-        />
-      ))}
-      {count > 9 && <b>+{count - 9}</b>}
+      <span className="enemy-stock" aria-hidden="true">
+        {Array.from({ length: n }, (_, i) => (
+          <span key={i} className="card-back" style={{ rotate: (i - (n - 1) / 2) * 6 + 'deg' }} />
+        ))}
+        {!count && <span className="empty-stock" />}
+      </span>
+      <span className="enemy-hand-count">
+        <b>{count}</b> lá trên tay
+      </span>
     </div>
   )
 }

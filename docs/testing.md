@@ -1,5 +1,7 @@
 # Kiểm thử bản chơi v1
 
+> Đây là hồ sơ kiểm thử bản gốc. Xem [đợt hoàn thiện Atelier ngày 01/01/2027](arena-polish.md) để biết kết quả giao diện mới và các giới hạn của đợt kiểm tra hiện tại.
+
 Đợt kiểm tra cuối chạy ngày 31/12/2026 UTC, tức rạng sáng 01/01/2027 tại Việt Nam. [Mã ứng dụng đã kiểm tra](https://github.com/teehihi/gameh5/tree/b8f844fbe1bd38eaaabd81e7358290eb29039bd3) dùng Node.js 24.22.3, npm 11.19.1, TypeScript 5.9.3, Vite 8.4.6, Vitest 4.1.12 và Playwright 1.60.0 trên Linux. Bộ cài lấy từ `package-lock.json` trong một bản sao mới của kho.
 
 ## Kết quả

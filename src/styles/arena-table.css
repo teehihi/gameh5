@@ -1,0 +1,694 @@
+/* Arena atelier: the illustrated cove is a setting, not a second playfield.
+   Match objects rest on a single inlaid board; warm stock is reserved for
+   actual cards, and high-chroma marks are reserved for actionable targets. */
+.in-battle .harbor {
+  background-image:
+    radial-gradient(ellipse at 50% 47%, #071d1a15 31%, #071c1aa8 100%), url('/art/cove.webp');
+  background-size:
+    100% 100%,
+    cover;
+}
+.arena {
+  --center: min(58vw, 105dvh);
+  --front: calc(var(--center) * 0.257);
+  --front-gap: calc(var(--center) * 0.027);
+  --back: calc(var(--center) * 0.21);
+  --pile: calc(var(--center) * 0.105);
+  --hand-w: min(calc(var(--center) * 0.165), 14.8dvh);
+  --margin: max(1.7vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --wing: calc((100vw - var(--center)) / 2 - var(--margin) - 1.15vw);
+  column-gap: 1.15vw;
+  background: linear-gradient(0deg, #081b1cc9, #091e2010 30% 70%, #091e2030);
+}
+.arena .center {
+  isolation: isolate;
+  grid-template-rows: 7.8% 11% 1.8% 17.8% 6% 17.8% 1.8% 11% 2.2% minmax(0, 1fr);
+  padding-block: max(3px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-bottom));
+}
+.duel-table {
+  grid-column: 1;
+  grid-row: 2/9;
+  align-self: stretch;
+  justify-self: center;
+  width: 100%;
+  margin-block: -2dvh -2.05dvh;
+  background: url('/ui/table.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 7px 4px #041412a8) drop-shadow(0 15px 16px #051b1ab3);
+  pointer-events: none;
+  z-index: -1;
+}
+.arena .opponent-hand {
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 0.7vw, 12px);
+  bottom: auto;
+  padding-block: 3px;
+  margin-bottom: 0.9dvh;
+  font-size: clamp(10px, 1.5dvh, 13.5px);
+  letter-spacing: 0.02em;
+  filter: none;
+  overflow: visible;
+}
+.enemy-stock {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 4px;
+}
+.opponent-hand .card-back {
+  height: 90%;
+  max-height: 5.8dvh;
+  width: auto;
+  aspect-ratio: 120/174;
+  margin-inline: -2.8px;
+  box-shadow: 0 2px 4px #000b;
+  border: 1px solid #967f52;
+  transform: none;
+  transform-origin: center;
+}
+.opponent-hand .enemy-hand-count {
+  white-space: nowrap;
+  border-block: 1px solid #bca77b58;
+  background: #0b2324a6;
+  color: #d9ceb1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.38em;
+  padding: 0.22em 0.7em;
+  text-shadow: 0 1px 3px #051b1a;
+}
+.opponent-hand .enemy-hand-count b {
+  position: static;
+  color: #fff0cd;
+  font-size: 1.14em;
+}
+.empty-stock {
+  display: block;
+  height: 76%;
+  aspect-ratio: 120/174;
+  border: 1px dashed #b6aa8180;
+  border-radius: var(--rad);
+}
+.arena .ranks,
+.arena .backline {
+  position: relative;
+  z-index: 1;
+}
+.arena .backline {
+  gap: calc(var(--center) * 0.026);
+}
+.arena .backline > * {
+  margin-block: 0.42dvh;
+}
+.slot-face,
+.pile .stack {
+  background: #0b232676;
+  border: 1px solid #a6ad846f;
+  box-shadow:
+    inset 0 1px 5px #061d1cb8,
+    0 1px 0 #cfb98036;
+}
+.arena .slot-face {
+  color: #9bbab0a1;
+}
+.slot-face > svg {
+  height: 20cqw;
+  max-height: 57%;
+  width: 20cqw;
+}
+.arena .unit-slot.lit {
+  --border: #99c0a8;
+}
+.arena .lit .slot-face {
+  color: #9ebfb1;
+  background: #204943b3;
+  border-color: #7aab9c;
+}
+.arena .unit-slot.lit::before {
+  inset: -3px;
+  border: 1px dashed #96c2af;
+  background: #538c7320;
+  box-shadow: none;
+}
+.arena .unit-face {
+  --stock: #f3dfb1;
+  --slot-rim: #b68d56;
+  background: linear-gradient(90deg, #172c2b 0 57%, #f0dab0 57% 98%, #172a29 98%);
+  border: 1px solid var(--slot-rim);
+  box-shadow:
+    0 0 0 1px #0e1715,
+    0 3px 0 #563e31,
+    0 6px 7px #041c1ab8;
+}
+.arena .unit-face.rank-rare {
+  --slot-rim: #90b7aa;
+}
+.arena .unit-face.rank-legend {
+  --slot-rim: #eec68e;
+  border-image: linear-gradient(124deg, #754c32, #f9d6a0 33%, #bca982 49%, #f2db95 67%, #9b6746) 1;
+}
+.arena .unit-slot.defense .unit-face {
+  --slot-rim: #a5c9c5;
+}
+.arena .unit-face .art {
+  /* Landscape face: a nearly square artwork on the left, ink-on-stock
+     title and vertically stacked counters on the right. */
+  inset: 2.5% 43.5% 2.5% 2%;
+  border: 1px solid #322a24;
+}
+.arena .unit-shade {
+  background: none;
+  box-shadow: inset 0 0 0 1px #e1be7940;
+  pointer-events: none;
+}
+.arena .unit-name {
+  display: grid;
+  align-content: center;
+  position: absolute;
+  inset: 2.5% 2% 47% 57.5%;
+  height: auto;
+  font: 700 clamp(10px, 7.4cqw, 16px)/1.16 var(--display);
+  color: #203133;
+  background: linear-gradient(90deg, #d2b688, var(--stock) 14% 86%, #d2b688);
+  text-shadow: none;
+  white-space: normal;
+  text-wrap: balance;
+  overflow: hidden;
+  padding: 1.8%;
+  border-left: 1px solid #a89064;
+  text-align: center;
+}
+.arena .unit-face .stats {
+  position: absolute;
+  inset: 54% 2% 2.5% 57.5%;
+  width: auto;
+  height: auto;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+  font-size: clamp(12px, 9.5cqw, 20px);
+  letter-spacing: -0.035em;
+  border-top: 1px solid #d3b77e6b;
+}
+.arena .unit-face .stats.attack .atk {
+  background: #773c2b;
+}
+.arena .unit-face .stats.defense .def {
+  background: #245a60;
+}
+.arena .unit-face .stance-icon {
+  left: 6%;
+  width: 16%;
+  max-height: 46%;
+  border: 1px solid #e7bc7d9c;
+}
+.unit-seal {
+  position: absolute;
+  right: 44.5%;
+  top: 4%;
+  padding: 0.16em 0.28em;
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  font-size: clamp(9px, 7.8cqw, 15px);
+  background: #142a2be8;
+  border: 1px solid #c7ad7d9e;
+  color: var(--accent);
+}
+.unit-seal .mark {
+  width: 1em;
+  height: 1em;
+}
+.rank-rare .unit-seal .mark + .mark {
+  color: #a1dfd2;
+}
+.rank-legend .unit-seal .mark + .mark {
+  color: #f8d38e;
+}
+.arena .unit-slot .spent-label {
+  right: auto;
+  left: 3%;
+  top: auto;
+  bottom: 3%;
+  border: 1px solid #cfb88866;
+}
+.arena .ready-dot {
+  right: 44.5%;
+  top: auto;
+  bottom: 3%;
+  animation: none;
+  width: 14%;
+  max-height: 37%;
+  border: 1px solid #e8bd6e;
+  box-shadow: none;
+}
+.arena .can-strike:not(.focused):not(.target) {
+  outline: 1px solid #e8bd6e8a;
+  outline-offset: 2px;
+}
+.arena .support-card {
+  border-width: 1px;
+  box-shadow:
+    0 0 0 1px #0e1715,
+    0 3px 0 #4f4633,
+    0 5px 6px #081b1ab8;
+}
+.arena .support-card > .art {
+  inset: 3% 2% 18%;
+}
+.arena .support-name {
+  background: #e9d4a5;
+  color: #162e30;
+  border-top: 1px solid #7f7253;
+  font-weight: 700;
+  font-size: clamp(9px, 7.8cqw, 13px);
+  text-shadow: none;
+}
+.arena .facedown .support-name {
+  background: #673b2c;
+  color: #fff0d1;
+}
+.arena .pile .stack {
+  border-color: #b9a47a62;
+  inset: 2px 4%;
+}
+.arena .pile.deck .stack {
+  box-shadow:
+    1px 2px #142f31,
+    2px 3px #927d58,
+    3px 5px #172424,
+    0 4px 5px #001b17c0;
+}
+.arena .tide-line::before,
+.arena .tide-line::after {
+  left: 10%;
+  right: 10%;
+  background: linear-gradient(90deg, transparent, #d4c09150 15% 85%, transparent);
+}
+.arena .tide-line > span {
+  height: min(65%, 3.5dvh);
+  text-shadow: none;
+  color: #c7bd9e;
+  font-size: clamp(10px, 1.62dvh, 14px);
+}
+.arena .tide-line > .current {
+  height: min(72%, 3.65dvh);
+  color: #d6f4e4;
+  background: #315e53;
+  clip-path: none;
+  border: 1px solid #9cbda6;
+  box-shadow: inset 0 1px #d2e2b52c;
+  border-radius: 2px;
+  font-size: clamp(10px, 1.72dvh, 15px);
+}
+.arena .tide-line > .current strong {
+  font-weight: 700;
+}
+.arena .tide-line > .next {
+  color: #f1d7a7;
+  border: 1px dashed #d3bb7a84;
+  background: #263f3d;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.arena .tide-line > .next svg {
+  transform: none;
+  stroke-width: 2.3;
+}
+.arena .tide-line i {
+  background: #cebc8e66;
+}
+.arena.choosing-target .unit-slot.lit::before {
+  border-color: #7290827d;
+  background: transparent;
+}
+.arena.choosing-target .lit .slot-face {
+  background: #102c2b8f;
+  border-color: #627c6f;
+  color: #75948a;
+}
+.arena.choosing-target .tide-line > .current {
+  background: #173b38;
+  color: #c4d9cb;
+  border-color: #739383;
+}
+.arena .unit-slot.focused .unit-face,
+.arena .unit-slot.target .unit-face {
+  border-color: var(--show);
+}
+.arena .unit-slot.hostile,
+.arena .support-slot.hostile {
+  --show: #ff9b82;
+  outline-width: 2px;
+}
+.arena .forecast,
+.attacker-label {
+  position: absolute;
+  top: -3px;
+  left: 2%;
+  right: auto;
+  background: #932b25;
+  border: 1px solid #f2b794;
+  color: #fff2d3;
+  padding: 0.22em 0.48em;
+  font:
+    700 clamp(10px, 8.2cqw, 14px)/1.18 'Be Vietnam Pro',
+    sans-serif;
+  z-index: 4;
+  box-shadow: 0 1px 3px #1b1510;
+}
+.arena .attacker-label {
+  top: -5%;
+  left: 3%;
+  background: #ecce83;
+  color: #442e1c;
+  border-color: #f4dcaa;
+  padding: 0.18em 0.5em;
+}
+.arena .hand-scroll {
+  inset: -0.7dvh -1vw 0;
+  align-items: center;
+  padding-block: 0.6dvh 1.25dvh;
+}
+.arena .hand-card {
+  filter: drop-shadow(0 3px 3px #061b17e3);
+}
+.arena .hand-card + .hand-card {
+  margin-left: 0.55vw;
+}
+.arena .hand-card.playable::before {
+  inset: -1px;
+  background: #a5d4bc;
+}
+.arena .hand-card.picked::before {
+  inset: -2px;
+  background: #e8c57e;
+}
+.arena .hand-card.picked,
+.arena .hand-card:hover {
+  translate: 0 -4% !important;
+  scale: 1;
+}
+.arena .hand-card .tile {
+  box-shadow: inset 0 1px #fff0c955;
+}
+.arena .crowded .hand-scroll {
+  inset-inline: 0;
+  padding-inline: 2.5rem;
+}
+.arena .hand-card.inactive .tile {
+  filter: saturate(0.68) brightness(0.86);
+}
+.arena .info,
+.arena .dash,
+.arena .commands,
+.arena .life {
+  width: 100%;
+}
+.arena .info {
+  border-block-color: #9f8962b8;
+  box-shadow: 0 3px 7px #031b1780;
+}
+.arena .console {
+  padding-block-start: max(3.3dvh, env(safe-area-inset-top));
+  padding-block-end: max(3.7dvh, env(safe-area-inset-bottom));
+}
+.arena .console .tools {
+  gap: clamp(4px, 0.48vw, 8px);
+}
+.arena .readout {
+  padding: 0.94em 0.8em;
+}
+.arena .feed.compact {
+  padding-inline: 0.7em;
+}
+.arena .phase strong {
+  white-space: normal;
+}
+.arena .commands .gold,
+.arena .commands .outline {
+  min-height: max(32px, 6.2dvh);
+  padding: 0.72em 0.44em;
+}
+.arena .life-track {
+  transform: none;
+}
+@media (orientation: landscape) and (max-height: 630px) {
+  .arena {
+    --center: min(59vw, 133dvh);
+    --hand-w: min(calc(var(--center) * 0.174), 19.4dvh);
+    --margin: max(1.35vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  .arena .center {
+    grid-template-rows: 8% 11.6% 1.8% 17.5% 6.6% 17.5% 1.8% 11.6% 1.8% minmax(0, 1fr);
+  }
+  .arena .duel-table {
+    margin-block: -1.6dvh -1.75dvh;
+    filter: drop-shadow(0 4px 3px #031c19be) drop-shadow(0 8px 9px #03181488);
+  }
+  .arena .unit-slot.lit::before {
+    inset: -2px;
+  }
+  .arena .unit-name {
+    font:
+      700 clamp(8px, 7.9cqw, 11px)/1.12 'Be Vietnam Pro',
+      sans-serif;
+    padding: 1.5%;
+    inset: 3% 2% 45% 57.5%;
+  }
+  .arena .unit-face .stats {
+    inset: 55% 2% 2.5% 57.5%;
+    font-size: clamp(10px, 9cqw, 14px);
+  }
+  .arena .unit-face .stats .mark {
+    width: 0.8em;
+    height: 0.8em;
+  }
+  .arena .unit-face .stance-icon {
+    width: 15%;
+    padding-bottom: 1%;
+    font-size: 0.9rem;
+  }
+  .arena .unit-seal {
+    top: 4%;
+    font-size: clamp(7px, 6.5cqw, 10px);
+    padding: 0.08em 0.2em;
+  }
+  .arena .spent-label {
+    font-size: max(8px, 7.7cqw);
+  }
+  .arena .forecast,
+  .arena .attacker-label {
+    top: -3px;
+    font-size: clamp(9px, 8.9cqw, 11px);
+  }
+  .arena .attacker-label {
+    top: -4px;
+  }
+  .arena .tide-caption {
+    display: inline;
+    font-size: 0.83em;
+  }
+  .arena .tide-line > .current,
+  .arena .tide-line > .next {
+    height: 76%;
+    font-size: clamp(9px, 2.7dvh, 11px);
+  }
+  .arena .hand-scroll {
+    padding-block: 0.2dvh 0.9dvh;
+    inset: -0.8dvh -1vw 0;
+  }
+  .arena .hand-card .tile {
+    aspect-ratio: 1/1.12;
+  }
+  .arena .hand-card .tile-name {
+    font-size: max(8px, 11.5cqw);
+  }
+  .arena .hand-card .tile .stats {
+    font-size: max(9px, 12cqw);
+  }
+  .arena .hand-card + .hand-card {
+    margin-inline-start: 0.6vw;
+  }
+  .arena .console .tools {
+    gap: clamp(2px, 0.35vw, 4px);
+  }
+  .arena .console .tools .icon {
+    width: min(7.8dvh, calc((var(--wing) - 4 * 4px) / 5));
+    height: min(7.8dvh, calc((var(--wing) - 4 * 4px) / 5));
+    font-size: 11px;
+  }
+  .arena .console .tools .pause {
+    flex: none;
+  }
+  .arena .life-panel {
+    padding-inline-end: 5%;
+  }
+  .arena .dash {
+    gap: 1.2dvh;
+  }
+  .arena .turn-panel {
+    gap: 0.45em;
+  }
+  .arena .clock {
+    width: min(5.75vw, 10.4dvh);
+    flex: none;
+  }
+  .arena .phase strong {
+    font-size: clamp(13px, 3.55dvh, 20px);
+  }
+  .arena .phase small {
+    font-size: max(10px, 2.5dvh);
+  }
+  .arena .phase > div {
+    gap: 0.34em;
+    flex-wrap: wrap;
+  }
+  .arena .normal-state,
+  .arena .action-text {
+    font-size: clamp(10px, 2.75dvh, 13px);
+  }
+  .arena .commands .outline,
+  .arena .commands .gold {
+    font-size: clamp(11px, 3dvh, 14px);
+    min-height: max(36px, 9.5dvh);
+    padding: 0.45em 0.35em;
+  }
+  .arena .log-link {
+    font-size: clamp(11px, 3dvh, 14px);
+    padding: 0.55em 0.58em;
+    gap: 0.42em;
+  }
+  .arena .feed.compact li {
+    font-size: clamp(10px, 2.7dvh, 12px);
+  }
+  .arena .feed.compact .event-mark {
+    width: 1.8em;
+  }
+  .arena .feed.compact li:nth-child(n + 3) {
+    display: none;
+  }
+  .arena .choice-row button {
+    font-size: clamp(10px, 2.55dvh, 13px);
+    min-height: 9dvh;
+    padding: 0.25em 0.1em;
+    gap: 0.14em;
+  }
+  .arena .choice-row button svg {
+    width: 1em;
+  }
+  .arena .readout .stats {
+    font-size: clamp(11px, 3.1dvh, 15px);
+  }
+  .arena .readout p {
+    font-size: max(10px, 0.9em);
+  }
+}
+@media (orientation: landscape) and (max-width: 745px) {
+  .arena {
+    --center: 58vw;
+  }
+  .arena .console .tools .icon {
+    width: min(8.8dvh, calc((var(--wing) - 12px) / 4));
+    height: min(8.8dvh, calc((var(--wing) - 12px) / 4));
+  }
+  .arena .life > .avatar {
+    width: 30%;
+  }
+  .arena .life-panel {
+    padding-right: 4%;
+  }
+  .arena .player-name {
+    font-size: clamp(9.5px, 2.9dvh, 12px);
+  }
+  .arena .player-name small {
+    font-size: 8px;
+  }
+  .arena .lp b {
+    font-size: 1.4em;
+  }
+  .arena .unit-face .stance-icon {
+    left: 3%;
+  }
+  .arena .unit-seal {
+    padding: 0.08em 0.12em;
+  }
+}
+@media (orientation: landscape) and (max-height: 365px) {
+  .arena .slot-face .dual {
+    font-size: 12cqw;
+  }
+  .arena .readout {
+    padding: 0.5em 0.55em;
+    font-size: 10.5px;
+  }
+  .arena .readout .detail-open {
+    margin-top: 0.35em;
+    padding-top: 0.4em;
+  }
+  .arena .console {
+    padding-block: max(5px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-bottom));
+  }
+  .arena .phase strong {
+    font-size: clamp(12px, 3.6dvh, 15px);
+  }
+  .arena .commands .gold,
+  .arena .commands .outline {
+    min-height: 36px;
+  }
+  .arena .choice-row button {
+    min-height: 28px;
+  }
+}
+@media (orientation: portrait) {
+  .arena {
+    --margin: max(3vw, env(safe-area-inset-left), env(safe-area-inset-right));
+    --center: calc(100vw - 2 * var(--margin));
+    --front: min(calc(var(--center) * 0.27), 12.6dvh);
+    --back: min(calc(var(--center) * 0.22), 9.3dvh);
+    --pile: min(calc(var(--center) * 0.104), 5dvh);
+    --front-gap: 2.4vw;
+    --hand-w: min(17vw, 8.85dvh);
+  }
+  .arena .center {
+    grid-template-rows: 7% 12% 1.7% 17% 6.4% 17% 1.7% 12% 1.2% minmax(0, 1fr);
+  }
+  .arena .duel-table {
+    margin-block: -1.2dvh -1dvh;
+  }
+  .arena .opponent-hand {
+    margin-bottom: 0.1dvh;
+    padding-block: 1px;
+  }
+  .arena .opponent-hand .card-back {
+    max-height: 3.6dvh;
+  }
+  .arena .unit-name {
+    font:
+      700 clamp(8.5px, 9.5cqw, 13px)/1.12 'Be Vietnam Pro',
+      sans-serif;
+    padding: 1.2%;
+  }
+  .arena .unit-face .stats {
+    font-size: clamp(10px, 11cqw, 13px);
+  }
+  .arena .console {
+    padding-block-start: 0;
+    padding-block-end: max(0.8dvh, env(safe-area-inset-bottom));
+  }
+  .arena .commands .gold,
+  .arena .commands .outline {
+    min-height: 3.25em;
+    padding: 0.55em 0.4em;
+  }
+  .arena .hand-scroll {
+    padding-block: 0.15dvh 0.6dvh;
+  }
+  .arena .info.inspecting {
+    width: min(87vw, calc(100% - 2 * var(--margin)));
+  }
+  .arena .console .commands:has(> :nth-child(3)) button {
+    min-height: 4.35dvh;
+    padding: 0.24em;
+  }
+}
