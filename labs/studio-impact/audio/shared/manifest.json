@@ -1,0 +1,100 @@
+{
+  "license": "CC0-1.0",
+  "sample_rate": 48000,
+  "design": "Shared one asset per semantic outcome. User chose C: hard stone block (ATK <= DEF), not metallic clang. Three contacts use same hit sound with gain variation; destruction once only upon confirmed break. Optional shared swing and summon. No change to rule engine.",
+  "sources": [
+    {
+      "role": "Hit",
+      "author_title": "egomassive / Thump.ogg (original recording: Caida by Zerit Freeman)",
+      "url": "https://freesound.org/people/egomassive/sounds/536768/",
+      "license": "CC0-1.0"
+    },
+    {
+      "role": "Phá hủy",
+      "author_title": "loganzsound / Concrete Breaks Several Denoised",
+      "url": "https://freesound.org/people/loganzsound/sounds/843339/",
+      "license": "CC0-1.0"
+    },
+    {
+      "role": "Triệu hồi & vung đòn",
+      "author_title": "Sadiquecat / Stick Whooshes",
+      "url": "https://freesound.org/people/Sadiquecat/sounds/802469/",
+      "license": "CC0-1.0"
+    },
+    {
+      "role": "Guard (selected C)",
+      "author_title": "aerror / stonehit2.wav",
+      "url": "https://freesound.org/people/aerror/sounds/350749/",
+      "license": "CC0-1.0"
+    },
+    {
+      "role": "Guard (selected C)",
+      "author_title": "vestibule-door / heavy thumps on stone.wav",
+      "url": "https://freesound.org/people/vestibule-door/sounds/669719/",
+      "license": "CC0-1.0"
+    }
+  ],
+  "cuts": {
+    "hit": [
+      0.135,
+      0.37,
+      0.94,
+      95,
+      3500,
+      -2.5
+    ],
+    "guard": "910–1045ms .88x BP 140–3400Hz; 5842–6130ms .89x BP 75–750Hz at +8ms, two foley sources baked into one asset, peak normalized",
+    "destroy": [
+      3.199,
+      3.72,
+      0.82,
+      90,
+      3500,
+      -3.0
+    ],
+    "summon": [
+      0.025,
+      0.5,
+      0.65,
+      70,
+      3000,
+      -6.5
+    ],
+    "swing": [
+      9.11,
+      9.34,
+      1,
+      140,
+      4200,
+      -15.0
+    ]
+  },
+  "event_times": {
+    "guard": [
+      0.3333333333333333
+    ],
+    "hit": [
+      0.3,
+      0.533333,
+      0.8
+    ],
+    "destroy": [
+      0.86
+    ]
+  },
+  "hashes": {
+    "guard.wav": "8ee5229879b1b0d6b56598de4a00687ebeaca94380f3e876e95cde0f7da0a993",
+    "summon.wav": "80dd1f5aea76f684884ef966f6dad345e840e395c39810f40e5c7a7bfcdcaf1f",
+    "swing.wav": "c5ab8ddd2b782875dc6415628cd722c58417584e5307c2eba06af35e9f7d2668",
+    "destroy.wav": "aacd579aac9bfe1c3a8e184317388b2228aef5c5f7f072046d7b7acb1c7b213a",
+    "hit.wav": "3d333ebce497cd499d9850f55f1f580f890ffc86a477710091daf84ba812d138"
+  },
+  "source_hashes": {
+    "802469.mp3": "a1b59a9fca10b310cb0ac841086ae22bc65cfeff66f6f1466cf3e26f6fb4568b",
+    "536768.mp3": "95651f61632f7136587ee88d291df4122c5c4a740439193e42ced46154297aea",
+    "843339.mp3": "62c99bed763b6c8cc7c5d75480dbf63ef35b628c7c4cc255dfbf4f71c150802f",
+    "669719.mp3": "da6f3b942234966737112da0e06fc3638b5602e8ffbe711f863abbcb3ef3eba4",
+    "350749.mp3": "f0acc02d5bcee8620338cb77d3f76e21cdc14476481d404a61823005755bfdee"
+  },
+  "approved": "Thiên chose variant C on 2027-01-01 18:50 ICT (\"C hay hơn á chớ\"). Other samples are working choices, not final approval."
+}
