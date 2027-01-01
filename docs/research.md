@@ -2,6 +2,8 @@
 
 > Nghiên cứu lịch sử trước lần mở rộng 5+5. Luật hiện tại ở [game-design.md](game-design.md) và [realms-and-five-lanes.md](realms-and-five-lanes.md).
 
+> Tài liệu nghiên cứu lịch sử của bản thử Atelier (3+2). Bến Giao Triều đã mở rộng sang 5+5; xem [sân và luật hiện tại](realms-and-five-lanes.md).
+
 **Câu hỏi thiết kế.** Làm sao giữ được cảm giác lật thế trận bằng đúng một lá bẫy, khi người chơi chỉ có hai ngón cái và vài phút rảnh? Bản thử đưa ra hai lựa chọn dễ nhìn thấy trên sân. Bạn chọn vị trí quái cho lượt hiện tại hoặc lượt tới. Bạn dành một trong hai ô hàng sau cho sức mạnh công khai hoặc một lần phản ứng bí mật.
 
 Đối tượng thử đầu tiên là người đã biết công, thủ và thích tự chọn mục tiêu, cùng người mới cần chơi được mà chưa phải tự dựng bộ. Mục tiêu thử với người thật là 5–9 phút một ván trên điện thoại ngang. Đây là giả thuyết sản phẩm. Chưa đo thời lượng người chơi, quy mô thị trường hay tỉ lệ quay lại.

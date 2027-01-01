@@ -4,14 +4,14 @@ Bản chơi thử tiếng Việt cho máy tính và điện thoại ngang. Chọ
 
 ![Nhật Vệ gặp Vân Lộc ở lượt 5](docs/screenshots/battle.jpg)
 
-[Tải mã nguồn nhánh thử Atelier (ZIP)](https://github.com/teehihi/gameh5/archive/refs/heads/feat/tidebound-atelier.zip) · [Luật và sơ đồ lượt](docs/game-design.md) · [Danh mục 44 mẫu](docs/card-list.md) · [Kết quả kiểm thử](docs/testing.md)
+[Tải mã nguồn Bến Giao Triều (ZIP)](https://github.com/teehihi/gameh5/archive/refs/heads/feat/tidebound-realms.zip) · [Luật và sơ đồ lượt](docs/game-design.md) · [Danh mục 44 mẫu](docs/card-list.md) · [Kết quả kiểm thử](docs/testing.md)
 
 ## Chạy trên máy
 
 Dùng Node.js 24 hoặc Node.js 22 từ 22.16, kèm npm. Thực hiện từ thư mục chứa `package.json`. Nếu đã tải ZIP, giải nén và bỏ qua hai lệnh đầu.
 
 ```sh
-git clone --branch feat/tidebound-atelier https://github.com/teehihi/gameh5.git
+git clone --branch feat/tidebound-realms https://github.com/teehihi/gameh5.git
 cd gameh5
 npm ci
 npm run dev
@@ -73,7 +73,7 @@ npm run balance -- 1000
 - `npm run test:e2e` dựng cả bản PWA và HTML độc lập, tự mở máy chủ xem thử cổng 4187 rồi chạy Playwright desktop và cảm ứng ngang. Xem [hướng dẫn chạy thêm Firefox, WebKit và chụp lại ảnh](docs/testing.md).
 - Sau khi sửa thẻ, chạy `npm run validate -- --export` để tái tạo schema và danh mục. Chạy `npm run balance -- 1000 --save` để cập nhật báo cáo. Đổi thứ tự đi trước trên cùng tay mở đầu để giảm ảnh hưởng của hạt xáo bài.
 
-**Bản Bến Giao Triều.** 56 Vitest đạt; sáu ca browser mới chạy thật trên Chromium desktop và cảm ứng ngang, kiểm tra đúng năm ô của từng hàng, bảy kích thước, 10 quái trên sân và 12 chương lore. 20.000 ván máy có trung vị 10 lượt đơn; tỷ lệ thắng khi đấu khác phe 46,8%–54,8%, bên đi trước 45,8%. Xem [kết quả thử mới](docs/realms-and-five-lanes.md) và [mô phỏng](docs/simulation.md). Chưa đo FPS hoặc cân bằng với người thật trên điện thoại vật lý.
+**Bản Bến Giao Triều.** 56 Vitest đạt; sáu ca browser mới chạy thật trên Chromium desktop và cảm ứng ngang, kiểm tra đúng năm ô của từng hàng, bảy kích thước, 10 quái trên sân và 12 chương lore. 20.000 ván máy có trung vị 10 lượt đơn; tỷ lệ thắng khi đấu khác phe 46,8%–54,8%, bên đi trước 45,8%. Xem [kết quả thử mới](docs/realms-and-five-lanes.md) và [mô phỏng](docs/simulation.md). Chưa đo FPS hoặc cân bằng với người thật trên điện thoại vật lý. Máy không có WebGL2 tự giữ thẻ 2D; nếu trình duyệt dùng bộ dựng hình bằng CPU gây chậm, mở Tạm dừng → Mô hình triệu hồi · 3D để chuyển sang 2D mà không đổi luật. Có thể bật lại bất cứ lúc nào.
 
 ## Kiến trúc và phạm vi
 

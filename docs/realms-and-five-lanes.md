@@ -25,7 +25,7 @@ Bản vẽ [bến đá khắc](../public/ui/realm-table.svg) được tạo từ
 
 ### Thử nghiệm
 
-56 Vitest, bảo toàn card identity và luật 5+5, các vị trí ngoài cùng, cấm thêm ô thứ sáu, xoay triều đầy năm cột và đủ 44 lore thuộc đúng 12 chương. Chromium chạy thao tác thực, kiểm tra desktop và mobile mô phỏng, không đo FPS thiết bị thật.
+56 Vitest, bảo toàn card identity và luật 5+5, các vị trí ngoài cùng, cấm thêm ô thứ sáu, xoay triều đầy năm cột và đủ 44 lore thuộc đúng 12 chương. Chromium chạy thao tác thực, kiểm tra desktop và mobile mô phỏng, không đo FPS thiết bị thật. Một ca hồi quy hiệu ứng phá thẻ (Nhật Vệ đấu Vân Lộc, hạt 700) vượt thời gian chờ 8,5 giây khi máy dựng WebGL trên CPU SwiftShader có hai Hồ Ly; cùng ca đạt khi tắt WebGL và khi chọn chế độ 2D trên cùng trình duyệt SwiftShader. Không thay đổi thời gian kiểm thử, hiệu ứng hoặc luật để bỏ qua lỗi. Người dùng thiết bị chậm có thể chọn 2D trong Tạm dừng; chưa có kết quả đo hiệu năng GPU thiết bị thật.
 
 ![Hai bên có đầy năm quái trong trận thật](screenshots/realms-five-desktop.jpg)
 ![Sử ký Vân Lộc](screenshots/realms-chronicle-desktop.jpg)
