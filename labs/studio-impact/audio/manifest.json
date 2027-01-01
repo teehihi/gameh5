@@ -1,0 +1,213 @@
+{
+  "source_license": "CC0-1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_files": [
+    {
+      "file": "raw/cloth1.ogg",
+      "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/rpg-audio",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/rpg-audio/cloth1.ogg",
+      "local_prior_archive_sha256_match": true
+    },
+    {
+      "file": "raw/cloth2.ogg",
+      "sha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/rpg-audio",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/rpg-audio/cloth2.ogg",
+      "local_prior_archive_sha256_match": true
+    },
+    {
+      "file": "raw/dropLeather.ogg",
+      "sha256": "097e1d3b74949b0145fda0519d40b7e0773ab82ec4858727f95be830927e1a45",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/rpg-audio",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/rpg-audio/dropLeather.ogg",
+      "local_prior_archive_sha256_match": true
+    },
+    {
+      "file": "raw/impactGeneric_light_003.ogg",
+      "sha256": "0e8896706130f6bc88cdf1f0157aaacdbe88dce86cf0330f9136e44eb1209e81",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/impact-sounds",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactGeneric_light_003.ogg",
+      "local_prior_archive_sha256_match": true
+    },
+    {
+      "file": "raw/impactMetal_heavy_004.ogg",
+      "sha256": "6d65b463c0555dd5be16b8db6d2cbe23a94e07a4637779b8ad17d0db3e500a87",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/impact-sounds",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactMetal_heavy_004.ogg",
+      "local_prior_archive_sha256_match": true
+    },
+    {
+      "file": "raw/impactMetal_medium_000.ogg",
+      "sha256": "a96f879fec0864a8938e0c745b6996a6c5679c16a234ce31a01cc995e8401003",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/impact-sounds",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactMetal_medium_000.ogg",
+      "local_prior_archive_sha256_match": true
+    },
+    {
+      "file": "raw/impactPlate_heavy_001.ogg",
+      "sha256": "142fd6c77f13d25f318265901163f70f8dfe12f87829169a570025be43de7011",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/impact-sounds",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactPlate_heavy_001.ogg",
+      "local_prior_archive_sha256_match": true
+    },
+    {
+      "file": "raw/impactSoft_heavy_001.ogg",
+      "sha256": "4d0096364ba9e46119d2ff6df493fdc101bd2e1efae061da5e5f77a53b3fdcb6",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/impact-sounds",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactSoft_heavy_001.ogg",
+      "local_prior_archive_sha256_match": true
+    },
+    {
+      "file": "raw/impactWood_heavy_001.ogg",
+      "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/impact-sounds",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactWood_heavy_001.ogg",
+      "local_prior_archive_sha256_match": true
+    },
+    {
+      "file": "raw/knifeSlice2.ogg",
+      "sha256": "6c2064d0ef988d1ec3d56868e823ea8823a5cac00f2742560052633529407def",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/rpg-audio",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/rpg-audio/knifeSlice2.ogg",
+      "local_prior_archive_sha256_match": true
+    },
+    {
+      "file": "raw/metalClick.ogg",
+      "sha256": "9851a69d0c613e13bceef08060ecc4148f098ef487927cbebe270d642398a3b3",
+      "author": "Kenney",
+      "license_page": "https://kenney.nl/assets/rpg-audio",
+      "retrieved_url": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/34bbe8b525b5ceff3804915ea745532af11f6055/audio/rpg-audio/metalClick.ogg",
+      "local_prior_archive_sha256_match": true
+    }
+  ],
+  "contact_s": 0.333,
+  "event_offsets_s": {
+    "anticipation": 0.036,
+    "strike": ".161\u2013.198 depending on variant",
+    "impact": 0.333,
+    "metal": 0.34,
+    "tail": 0.402
+  },
+  "render": "48 kHz stereo 16-bit PCM WAV / Ogg Vorbis q6; 820 ms per stem, all timeline aligned; no music or commercial game audio; all audio based on samples",
+  "report": [
+    {
+      "variant": "A",
+      "label": "Raptor \u2014 fast, muscular crack",
+      "peak_dbfs": -1.72,
+      "mono_peak_dbfs": -1.76,
+      "peak_time": 0.342,
+      "wind_rms": -33.76,
+      "impact_rms": -14.47,
+      "phone_wind_rms": -36.39,
+      "phone_impact_rms": -22.32,
+      "tail_rms": -105.22,
+      "gain": 1.029552270366762,
+      "params": {
+        "id": "A",
+        "name": "Raptor \u2014 fast, muscular crack",
+        "cloth": "cloth2",
+        "clothstart": 0.078,
+        "wind": "cloth1",
+        "windstart": 0.105,
+        "windrev": true,
+        "airdur": 0.155,
+        "windgain": 0.26,
+        "body": "impactSoft_heavy_001",
+        "rate": 0.79,
+        "bodydur": 0.18,
+        "bodygain": 0.7,
+        "dec": 0.064,
+        "crack": "impactWood_heavy_001",
+        "crackrate": 1.12,
+        "crackgain": 0.57,
+        "metal": "impactMetal_heavy_004",
+        "metalrate": 0.87,
+        "metalgain": 0.24,
+        "tail": 0.08
+      }
+    },
+    {
+      "variant": "B",
+      "label": "Rend \u2014 lean, dry claw snap",
+      "peak_dbfs": -1.72,
+      "mono_peak_dbfs": -1.81,
+      "peak_time": 0.3422,
+      "wind_rms": -24.85,
+      "impact_rms": -15.72,
+      "phone_wind_rms": -27.69,
+      "phone_impact_rms": -18.72,
+      "tail_rms": -108.95,
+      "gain": 1.2469466657952275,
+      "params": {
+        "id": "B",
+        "name": "Rend \u2014 lean, dry claw snap",
+        "cloth": "cloth1",
+        "clothstart": 0.15,
+        "wind": "knifeSlice2",
+        "windstart": 0.16,
+        "windrev": false,
+        "airdur": 0.135,
+        "windgain": 0.32,
+        "body": "impactSoft_heavy_001",
+        "rate": 1.08,
+        "bodydur": 0.14,
+        "bodygain": 0.55,
+        "dec": 0.038,
+        "crack": "impactGeneric_light_003",
+        "crackrate": 0.93,
+        "crackgain": 0.72,
+        "metal": "impactMetal_medium_000",
+        "metalrate": 1.17,
+        "metalgain": 0.17,
+        "tail": 0.043
+      }
+    },
+    {
+      "variant": "C",
+      "label": "Breach \u2014 armored body knock",
+      "peak_dbfs": -1.72,
+      "mono_peak_dbfs": -1.81,
+      "peak_time": 0.3442,
+      "wind_rms": -31.69,
+      "impact_rms": -15.02,
+      "phone_wind_rms": -32.94,
+      "phone_impact_rms": -24.43,
+      "tail_rms": -95.33,
+      "gain": 0.9520804781410606,
+      "params": {
+        "id": "C",
+        "name": "Breach \u2014 armored body knock",
+        "cloth": "dropLeather",
+        "clothstart": 0.072,
+        "wind": "cloth2",
+        "windstart": 0.084,
+        "windrev": true,
+        "airdur": 0.172,
+        "windgain": 0.23,
+        "body": "impactSoft_heavy_001",
+        "rate": 0.65,
+        "bodydur": 0.24,
+        "bodygain": 0.78,
+        "dec": 0.09,
+        "crack": "impactWood_heavy_001",
+        "crackrate": 0.86,
+        "crackgain": 0.45,
+        "metal": "impactPlate_heavy_001",
+        "metalrate": 0.82,
+        "metalgain": 0.34,
+        "tail": 0.15
+      }
+    }
+  ],
+  "verification_note": "All raw bytes downloaded anew from pinned mirror; byte-for-byte comparison to prior local archive copies. Original Kenney CC0 pack page verification was documented by earlier Gold FX Lab (same exact pack and pinned mirror). This task did not reuse any processed Gold Lab assets. A Sound Effect and Riot tutorials were used as general design references, not sampled."
+}

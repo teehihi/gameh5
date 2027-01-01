@@ -1,0 +1,12 @@
+# Character motion studio — original GameH5 assets
+
+Recommend **alternate/wild-ly-studio.glb**; first pass root wild-ly-studio.glb is not recommended for the final integration. Crab final is gear-cang-studio.glb. The matched editable .blend and Python modeling/generation scripts are beside each model.
+
+* Original fox is a continuous fused/remeshed sculpture, 21 deforming bones, normalized and relaxed skin weights, analytic two-segment foot IK, 14,619 Blender vertices/26,664 triangular faces, 6 matte material primitives.
+* Original crab is intentional cast angular mechanical plates, 19 skeletal bones, one painted material primitive. All geometry and pigments generated locally, no imported external artwork or model. Blender file is editable; original Python source fully reproduces geometry.
+* Authoring Blender coordinate +X forward and Z up, exported glTF +X and Y up. Fox rest bounds from Three actual parsed vertices: x[-1.970,1.648], y[-0.001,2.381], z[-0.623,0.623]; crab x[-1.018,2.253], y[.022,1.45], z[-1.743,1.712]. No root-lane travel baked. Contact attack at 0.333333s, fox +X reach at that instant 1.762; lead paw joint world (1.558,.925,.480) glTF, claws ~1.76. Crab Idle front pincer max (2.253,.646,1.237) or body front ~1.02 at y1.06.
+* Both have genuine 30Hz animation tracks Idle 0–2.4s, Attack 0–1.0s, Hit 0–.733333s, Summon 0–.8s. Use SkeletonUtils.clone with AnimationMixer and explicit time. Contact time belongs to attack animation, hitstop/reticle/SFX integration belongs to arena code.
+* Vertex pigment colors are exported, PBR materials have zero metalness and high roughness. A restrained diffuse/cel material retaining vertex color is recommended; avoid washed-out ambient light or excessive gloss.
+* Study input: Riot Character Animation (poses, timing, spacing, transitions), School Battle SIGNATURE.md (distinct movement rhythm, no uniform attack), original GameH5 fox art sample. Only technique/generic principles referenced; no borrowed art/audio/code.
+
+Viewed original close renders, pose comparison at game scale and final stripped contact strip. Three.js GLTFLoader loaded both skins; SkeletonUtils clone and AnimationMixer sampled all vertices at several times, no NaNs or gross bounds errors. Full-game performance and rendering on physical phone must be checked separately. This studio proof does not prove perceived quality or full production integration.
