@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Bến Giao Triều — Gold FX Lab</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          14px/1.45 system-ui,
+          -apple-system,
+          sans-serif;
+        background: #101b1c;
+        color: #edebd8;
+        --muted: #94a5a1;
+        --gold: #c3a979;
+        --jade: #83cbb3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: linear-gradient(160deg, #142222, #0c1417);
+        display: grid;
+        place-items: center;
+      }
+      main {
+        width: min(1440px, 100%);
+        padding: clamp(10px, 2vw, 26px);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 12px;
+      }
+      .kicker {
+        font: 600 10px/1.2 system-ui;
+        letter-spacing: 0.2em;
+        color: var(--gold);
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(17px, 2vw, 28px);
+        letter-spacing: -0.03em;
+        margin: 3px 0 0;
+        font-weight: 650;
+      }
+      .status {
+        color: var(--muted);
+        font-size: 12px;
+        text-align: right;
+      }
+      .scene {
+        position: relative;
+        background: #0a1617;
+        border: 1px solid #69847766;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        box-shadow: 0 20px 70px #0006;
+      }
+      .scene canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .label {
+        padding: 8px 11px;
+        background: #111d1ddc;
+        border-left: 2px solid #8dac91;
+        min-width: 136px;
+        box-shadow: 0 2px 10px #0003;
+      }
+      .label.foe {
+        border-color: #bb9166;
+        text-align: right;
+      }
+      .label small {
+        font: 10px system-ui;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        display: block;
+      }
+      .label b {
+        display: block;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .label strong {
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+        color: #f5ead2;
+      }
+      .label span {
+        font-size: 10px;
+        color: #aebdb3;
+      }
+      .delta {
+        font-size: 12px;
+        color: #e8b27f;
+        opacity: 0;
+        margin-left: 8px;
+      }
+      .cue {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #e3deca;
+        background: #111b1dc4;
+        border: 1px solid #b2b99b46;
+        white-space: nowrap;
+        padding: 7px 15px;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        pointer-events: none;
+      }
+      .controls {
+        margin-top: 16px;
+        display: grid;
+        gap: 12px;
+      }
+      .row {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      button,
+      select {
+        background: #233431;
+        border: 1px solid #73988b85;
+        border-radius: 4px;
+        color: #e4eee6;
+        padding: 9px 14px;
+        font: 600 13px system-ui;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #355049;
+      }
+      button.primary {
+        background: #d4be91;
+        color: #202c27;
+        border-color: #e7cc9c;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .row label {
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+      }
+      .spacer {
+        flex: 1;
+      }
+      .timeline {
+        position: relative;
+        display: grid;
+        gap: 2px;
+      }
+      .timeline input {
+        width: 100%;
+        height: 24px;
+        accent-color: #9fc8b2;
+        cursor: ew-resize;
+      }
+      .ticks {
+        height: 26px;
+        position: relative;
+        margin: 0 8px;
+      }
+      .ticks span {
+        position: absolute;
+        top: 0;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        color: #a6b3a7;
+        font: 10px system-ui;
+      }
+      .ticks span:before {
+        content: '';
+        position: absolute;
+        width: 1px;
+        height: 4px;
+        left: 50%;
+        top: -5px;
+        background: #6d8b7e;
+      }
+      .ticks span:first-child {
+        transform: none;
+      }
+      .time {
+        font-variant-numeric: tabular-nums;
+        color: #d5e3cf;
+        font-size: 12px;
+      }
+      .notes {
+        color: #9aaca4;
+        font-size: 12px;
+        border-top: 1px solid #8cab9b27;
+        padding-top: 10px;
+      }
+      .notes b {
+        color: #d3dfce;
+      }
+      #error {
+        color: #efba91;
+        display: none;
+      }
+      .record {
+        color: #e6af91;
+      }
+      .mobileHint {
+        display: none;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 10px;
+        }
+        .overlay {
+          padding: 6px;
+        }
+        .label {
+          padding: 4px 6px;
+          min-width: 0;
+        }
+        .label b {
+          font-size: 10px;
+        }
+        .label strong {
+          font-size: 16px;
+        }
+        .label small,
+        .label span {
+          font-size: 8px;
+        }
+        .cue {
+          bottom: 5px;
+          font-size: 10px;
+          padding: 3px 7px;
+        }
+        .ticks span {
+          font-size: 8px;
+        }
+        .row {
+          gap: 5px;
+        }
+        button,
+        select {
+          font-size: 11px;
+          padding: 7px 9px;
+        }
+        .status {
+          font-size: 10px;
+        }
+        .mobileHint {
+          display: inline;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="kicker">Bến Giao Triều / FX Authoring</div>
+          <h1>Gold FX Lab · Hồ Ly × Càng Đồng</h1>
+        </div>
+        <div class="status" id="status">Đang nạp mô hình…<br />Vertical slice · không tích hợp luật</div>
+      </header>
+      <div class="scene">
+        <canvas
+          id="stage"
+          width="1280"
+          height="720"
+          aria-label="Mô phỏng va chạm của Hồ Ly và Càng Đồng"
+        ></canvas>
+        <div class="overlay">
+          <div class="label">
+            <small>VÂN LỘC / NGUỒN</small><b>Hồ Ly Chuông Ngọc</b><strong>1400</strong> <span>ATK</span>
+          </div>
+          <div class="label foe">
+            <small>HẢI CƠ / ĐÍCH</small><b>Càng Kẹp Đồng</b><strong id="lp">4000</strong> <span>LP</span
+            ><span class="delta" id="delta">−50</span>
+          </div>
+        </div>
+        <div class="cue" id="cue">Đợi phát</div>
+      </div>
+      <div class="controls">
+        <div class="row">
+          <button class="primary" id="play" disabled>Phát</button
+          ><button id="reset" disabled>Về đầu</button><button id="rec" disabled>Quay có âm</button
+          ><label
+            >Tốc độ
+            <select id="speed">
+              <option value="1">1×</option>
+              <option value=".5">0,5×</option>
+              <option value=".25">0,25×</option>
+            </select></label
+          ><label><input id="vfx" type="checkbox" checked /> VFX</label
+          ><label><input id="sfx" type="checkbox" checked /> SFX</label
+          ><label><input id="break" type="checkbox" checked /> Phá hủy</label><span class="spacer"></span
+          ><span class="time" id="read">0,000 s / 3,100 s</span>
+        </div>
+        <div class="timeline">
+          <input
+            id="seek"
+            type="range"
+            min="0"
+            max="3.1"
+            value="0"
+            step=".001"
+            aria-label="Thời gian diễn hoạt"
+          />
+          <div class="ticks">
+            <span style="left: 0%">Idle</span><span style="left: 18%">Lấy đà</span
+            ><span style="left: 29%">Lao</span><span style="left: 35.64%">Chạm</span
+            ><span style="left: 51.3%">Vỡ giáp</span><span style="left: 78%">Hồi vị</span>
+          </div>
+        </div>
+        <div class="notes">
+          <b>Chỉ một hành động duyệt chất lượng.</b> Shader vệt động và va chạm theo quỹ đạo, độ trễ cơ
+          thể 74ms, mảnh kim loại có trọng lực. Âm thanh là mẫu CC0 được dựng lớp, không có nhạc. Hành
+          động, LP và đích đều là kịch bản minh họa; không sửa dữ liệu trận thật.
+          <span class="mobileHint">Xoay ngang để xem cảnh rõ hơn.</span>
+          <div id="error"></div>
+        </div>
+      </div>
+    </main>
+    <!-- SCRIPT -->
+  </body>
+</html>
