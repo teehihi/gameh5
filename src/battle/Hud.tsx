@@ -1,8 +1,10 @@
 import {
   Archive,
-  Clock3,
+  ScrollText,
   Eye,
   History,
+  Heart,
+  Wind,
   Layers3,
   Pause,
   Shield,
@@ -48,6 +50,7 @@ export function Life({ match: s, seat, targets, act, recent, overlay, controls }
       </span>
       <div className="life-panel">
         <span className="player-name">
+          <Mark name={p.faction} />
           {d.name}
           <small>{name}</small>
         </span>
@@ -104,8 +107,29 @@ export function Log({ entries, compact = false }: { entries: Entry[]; compact?: 
       {trim.map((event, i) => (
         <li key={i} className={'s' + event.seat + ' ' + event.type}>
           {!compact && <time>L{event.turn}</time>}
-          <span>{event.seat ? 'Máy' : 'Bạn'}</span>
-          <p>{event.text}</p>
+          {compact ? (
+            <>
+              <span className="event-mark">
+                {event.card ? (
+                  <Art card={catalog[event.card]} />
+                ) : event.type === 'set' ? (
+                  <Mark name="trap" />
+                ) : event.type === 'heal' || event.type === 'damage' ? (
+                  <Heart />
+                ) : (
+                  <Wind />
+                )}
+              </span>
+              <p>
+                <b>{event.seat ? 'Máy' : 'Bạn'}</b> {event.text}
+              </p>
+            </>
+          ) : (
+            <>
+              <span>{event.seat ? 'Máy' : 'Bạn'}</span>
+              <p>{event.text}</p>
+            </>
+          )}
         </li>
       ))}
     </ol>
@@ -136,15 +160,19 @@ export function Info({ match: s, selected: item, pick, overlay, options }: Board
       {!item && (
         <>
           <button className="log-link" onClick={() => overlay({ kind: 'history' })}>
-            <History />
+            <ScrollText />
             Lịch sử đấu
             <ArrowRight />
           </button>
           {first ? (
             <div className="opening-note">
-              <i />
-              <p>Mỗi bên rút 5 lá.</p>
-              <p>{s.active === 0 ? 'Bạn' : 'Máy'} đi trước, không rút thêm hoặc tấn công ở lượt 1.</p>
+              <p>{s.active === 0 ? 'Bạn' : 'Máy'} đi trước. Lượt đầu không rút thêm hoặc tấn công.</p>
+              <button onClick={() => overlay({ kind: 'tide' })}>
+                <Mark name="tide" />
+                <span>
+                  <b>Cột Triều</b> tăng 200 ATK và DEF cho cả hai bên.
+                </span>
+              </button>
             </div>
           ) : (
             <Log entries={s.log} compact />
@@ -243,6 +271,14 @@ function Timer({ seconds, s }: { seconds: number; s: Match }) {
     <div className={'turn-panel ' + (own ? 'own' : 'theirs') + (seconds <= 15 ? ' low' : '')}>
       <div className="clock">
         <svg viewBox="0 0 60 60" aria-hidden="true">
+          <circle
+            cx="30"
+            cy="30"
+            r="22.8"
+            strokeDasharray="0.75 3.229"
+            strokeWidth="2.2"
+            className="ticks"
+          />
           <circle cx="30" cy="30" r="27" />
           <circle
             cx="30"
@@ -253,7 +289,6 @@ function Timer({ seconds, s }: { seconds: number; s: Match }) {
           />
         </svg>
         <span role="timer" aria-label={'Còn ' + seconds + ' giây'}>
-          <Clock3 />
           {seconds}
         </span>
       </div>
