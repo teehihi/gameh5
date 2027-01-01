@@ -10,6 +10,7 @@ import {
   Wind,
   Home,
   CircleHelp,
+  Box,
 } from 'lucide-react'
 import { schools, catalog } from '../engine/catalog'
 import type { Match, Seat } from '../engine/model'
@@ -190,6 +191,14 @@ export function More({ match: s, modal, show, pickCard, settings, update, resign
       <button className="outline" onClick={() => update({ fast: !settings.fast })}>
         <SkipForward />
         Tốc độ máy · {settings.fast ? '×2' : '×1'}
+      </button>
+      <button
+        className="outline"
+        aria-pressed={settings.models3d}
+        onClick={() => update({ models3d: !settings.models3d })}
+      >
+        <Box />
+        Mô hình triệu hồi · {settings.models3d ? '3D' : '2D'}
       </button>
       <button className="resign" onClick={() => show({ kind: 'surrender' })}>
         <Flag />

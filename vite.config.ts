@@ -32,4 +32,4 @@ function offline(): Plugin {
     },
   }
 }
-export default defineConfig({ base: './', plugins: [react(), offline()] })
+export default defineConfig({ base: './', assetsInclude: ['**/*.glb'], plugins: [react(), offline()] })

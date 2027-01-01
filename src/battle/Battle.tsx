@@ -10,6 +10,8 @@ import { useDrag } from './Drag'
 import { useDuel } from './useDuel'
 import { More, Resolution } from './Dialogs'
 import Effects from './Effects'
+import { SummonStage } from './SummonStage'
+import { hasSummonModel } from './summonModels'
 
 interface BattleProps {
   setup: Rules
@@ -100,6 +102,15 @@ export default function Battle({ setup, leave, again, settings, update }: Battle
           <Ranks {...me} />
           <Backline {...me} />
           <Hand {...me} />
+          <SummonStage
+            active={
+              settings.models3d &&
+              match.players.some((player) =>
+                player.field.some((unit) => unit && hasSummonModel(unit.id)),
+              )
+            }
+            paused={!!modal || !!result}
+          />
         </div>
         <Commands {...me} seconds={seconds} settings={settings} update={update} end={end} />
         <Effects key={revision} events={recent} />

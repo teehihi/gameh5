@@ -18,6 +18,7 @@ import './styles/cards.css'
 import './styles/battle.css'
 import './styles/effects.css'
 import './styles/arena-table.css'
+import './styles/summon-stage.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(

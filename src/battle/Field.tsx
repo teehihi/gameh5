@@ -6,6 +6,7 @@ import { canStrike, stats, handMoves } from '../engine/rules'
 import { Mark, Art } from '../ui/kit'
 import { Tile, Values } from '../ui/Card'
 import { forecast, selectHand, supportZone, unitZone, type Overlay, type Selection } from './selection'
+import { hasSummonModel } from './summonModels'
 import type { DragControls } from './Drag'
 
 export interface BoardProps {
@@ -88,6 +89,8 @@ export function Ranks({
               exhausted ? 'spent' : '',
             ].join(' ')}
             data-zone={zone}
+            data-summon-model={hasSummonModel(c.id) ? c.id : undefined}
+            data-summon-uid={u.uid}
             aria-label={
               message +
               (pending || ready ? ' • Sẵn sàng tấn công' : '') +
@@ -100,6 +103,12 @@ export function Ranks({
           >
             <span className={'unit-face ' + c.faction + ' rank-' + c.rarity}>
               <Art card={c} />
+              {hasSummonModel(c.id) && (
+                <span className="summon-stage" aria-hidden="true">
+                  <i className="sculpt-platform" />
+                  <i className="sculpt-ring" />
+                </span>
+              )}
               <span className="unit-shade" />
               <span className="stance-icon">{dir ? <Swords /> : <Shield />}</span>
               {exhausted && <span className="spent-label">Đã đánh</span>}

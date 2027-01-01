@@ -9,6 +9,7 @@ const settings = z.object({
   audio: z.boolean(),
   decks: z.partialRecord(actor, z.array(z.string())),
   fast: z.boolean(),
+  models3d: z.boolean().default(true),
 })
 export type Settings = z.infer<typeof settings>
 const key = 'gameh5.preferences.v1'
@@ -26,7 +27,15 @@ export function loadSettings(): Settings {
   } catch {
     /* Storage might be disabled. */
   }
-  return { selected: 'moon', opponent: 'random', order: 'player', audio: true, decks: {}, fast: false }
+  return {
+    selected: 'moon',
+    opponent: 'random',
+    order: 'player',
+    audio: true,
+    decks: {},
+    fast: false,
+    models3d: true,
+  }
 }
 export function saveSettings(s: Settings) {
   try {
