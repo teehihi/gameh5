@@ -4,14 +4,14 @@ Bản chơi thử tiếng Việt cho máy tính và điện thoại ngang. Chọ
 
 ![Bến Giao Triều trên màn hình ngang](docs/screenshots/realms-five-landscape.jpg)
 
-[Tải mã nguồn bản Manga (ZIP)](https://github.com/teehihi/gameh5/archive/refs/heads/feat/tidebound-manga.zip) · [Luật và sơ đồ lượt](docs/game-design.md) · [Danh mục 44 mẫu](docs/card-list.md) · [Kết quả kiểm thử](docs/testing.md)
+[Tải mã nguồn bản Living Duel (ZIP)](https://github.com/teehihi/gameh5/archive/refs/heads/feat/tidebound-living-duel.zip) · [Luật và sơ đồ lượt](docs/game-design.md) · [Danh mục 44 mẫu](docs/card-list.md) · [Kết quả kiểm thử](docs/testing.md)
 
 ## Chạy trên máy
 
 Dùng Node.js 24 hoặc Node.js 22 từ 22.16, kèm npm. Thực hiện từ thư mục chứa `package.json`. Nếu đã tải ZIP, giải nén và bỏ qua hai lệnh đầu.
 
 ```sh
-git clone --branch feat/tidebound-manga https://github.com/teehihi/gameh5.git
+git clone --branch feat/tidebound-living-duel https://github.com/teehihi/gameh5.git
 cd gameh5
 npm ci
 npm run dev
@@ -40,6 +40,10 @@ Chạm quái trên sân và mở **Xem chi tiết** để đọc nguồn từng 
 Bốn phe có **44 tranh manga** gắn với 12 chương Sử ký. Hồ Ly Chuông Ngọc và Càng Kẹp Đồng có mô hình 3D thật. Các lá khác dùng minh họa 2D. Hoạt ảnh lấy kết quả từ luật đã xử lý và không trừ LP thêm lần nào. Xem [nghiên cứu chuyển động](docs/manga-motion.md) và [nguồn mỹ thuật](docs/identity.md).
 
 ![Tranh theo từng hàng Dệt Trăng, Vân Lộc, Nhật Vệ và Hải Cơ](docs/screenshots/manga-44.webp)
+
+## Living Duel · quái sống, âm thanh và va chạm
+
+Hai mô hình Hồ Ly Chuông Ngọc và Càng Đồng có các khớp rời chuyển động thực sự trên sân: đuôi, tai, chân, chuông, càng và hai ngón càng. Triệu hồi nhô từ lá bài; đánh có nhịp lấy đà, chạm đích, phản ứng và trở về. 27 âm thanh gốc ngắn được tổng hợp ngay trong trình duyệt, cùng các nét hiệu ứng riêng cho bốn phe. [Chi tiết kỹ thuật và cách kiểm thử](docs/living-duel.md). Bộ 44 tranh manga giữ nguyên.
 
 ## Bến Giao Triều và sử ký bốn cõi
 

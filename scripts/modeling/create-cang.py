@@ -56,6 +56,9 @@ def torus(name,loc,major,minor,material,rot=(0,0,0)):
     for p in o.data.polygons:p.use_smooth=True
     return o
 
+def tag_since(before,name):
+    for obj in set(bpy.context.scene.objects)-before:obj['rig_part']=name
+
 # Dark underbody and stepped, rounded copper armor concentric like a ship's hull.
 ell('Hull underside',(-.1,0,.76),(.77,1.02,.34),ink)
 ell('Copper armored carapace',(-.07,0,1.0),(.80,1.02,.43),copper,seg=24,rings=14)
@@ -74,6 +77,7 @@ for j in range(-2,3):
 for side in (-1,1):
     # Two independently layered teal optical discs, dark rim and brass collar.
     sy=side
+    side_name='l' if side<0 else 'r'
     cylinder('Eye stalk',(.48,sy*.56,1.03),(.62,sy*.62,1.48),.11,ink)
     ell('Eye pivot',(.64,sy*.62,1.46),(.19,.19,.19),shadow)
     torus('Copper optical rim',(.80,sy*.62,1.51),.23,.055,copper,(0,pi/2,0))
@@ -82,6 +86,7 @@ for side in (-1,1):
     ell('Pale central lens',(.920,sy*.62,1.51),(.045,.119,.119),cyan)
     ell('Lens reflection',(.950,sy*.58,1.56),(.015,.032,.032),glint,seg=10,rings=6)
     # Three articulated pincer-bearing mechanical legs on each flank.
+    before_legs=set(bpy.context.scene.objects)
     for j,x in enumerate((.21,-.25,-.66)):
         root=(x,sy*.86,.87); knee=(x-.05-j*.13,sy*1.39,1.03-j*.055); ankle=(x-.12-j*.15,sy*1.77,.47);tip=(x+.03-j*.16,sy*1.91,.13)
         ell('Leg shoulder bearing',root,(.15,.15,.15),ink)
@@ -91,15 +96,19 @@ for side in (-1,1):
         loft('Angular shin shell',[(*knee,.14,.13),((knee[0]+ankle[0])*.5,(knee[1]+ankle[1])*.5,.75,.14,.13),(*ankle,.1,.075),(*tip,.025,.025)],copper,12)
         cylinder('Shin piston',knee,ankle,.045,edge,10)
         ell('Foot dark point',tip,(.05,.06,.045),ink,seg=8,rings=6)
+    tag_since(before_legs,'crab_legs_'+side_name)
     # Hero claws with substantial curved shells and real open gaps.
+    before_arm=set(bpy.context.scene.objects)
     amount=1.08 if side==-1 else .88
     root=(.44,sy*.68,.83);joint=(.95,sy*.91,.72);palm=(1.34,sy*1.02,.66)
     cylinder('Claw steel piston',root,joint,.15,ink)
     ell('Claw elbow',joint,(.23,.22,.22),shadow)
     loft('Forearm armor',[(*root,.22,.19),(.76,sy*.88,.87,.31,.25),(*joint,.21,.19),(*palm,.18,.16)],copper,16)
     ell('Closed pincer palm',palm,(.36*amount,.30*amount,.26*amount),copper)
+    tag_since(before_arm,'crab_arm_'+side_name)
     # Two opposing fingers taper and curl into a visibly jagged open pincer's mouth.
     for finger in (-1,1):
+        before_finger=set(bpy.context.scene.objects)
         cy=sy*1.02
         start=(1.38,cy+finger*.19,.67)
         loft('Pincer hook',[
@@ -118,33 +127,57 @@ for side in (-1,1):
         ],ink,10)
         for k in range(3):
             ell('Tiny cutting tooth',(1.76+k*.15,cy+finger*(.115+.013*k),.70),(.045,.042,.045),edge,seg=8,rings=6)
+        tag_since(before_finger,'crab_finger_'+side_name+'_'+('a' if finger<0 else 'b'))
+    before_rivets=set(bpy.context.scene.objects)
     for off in (-.14,.14):
         ell('Pincer plate rivet',(1.48,sy*1.02+off,.88),(.045,.046,.04),gold,seg=10,rings=6)
     cylinder('Claw axle',(1.12,sy*1.02,.42),(1.12,sy*1.02,.91),.12,ink)
     ell('Axle brass cap',(1.12,sy*1.02,.94),(.14,.14,.035),gold,seg=12,rings=6)
+    tag_since(before_rivets,'crab_arm_'+side_name)
 
-# Reduce the renderer's draw calls: same-material meshes become one mesh; each
-# actual component remains in this generator for future rigging/adjustment.
-for material in list(bpy.data.materials):
-    objs=[o for o in bpy.context.scene.objects if o.type=='MESH' and o.data.materials and o.data.materials[0]==material]
+# Actual articulated claw/finger, leg and body pivots. Baked pigment bands
+# keep each segment a single inexpensive mesh and preserve the copper palette.
+def pivot(name,location,parent=None):
+    o=bpy.data.objects.new(name,None);bpy.context.collection.objects.link(o)
+    o.location=location;bpy.context.view_layer.update()
+    if parent:
+        world=o.matrix_world.copy();o.parent=parent;o.matrix_world=world
+    return o
+rig=pivot('crab_body',(0,0,.75))
+pivots={'crab_body':rig}
+for sy,sn in [(-1,'l'),(1,'r')]:
+    pivots['crab_legs_'+sn]=pivot('crab_legs_'+sn,(0,sy*.86,.87),rig)
+    arm=pivot('crab_arm_'+sn,(.44,sy*.68,.83),rig);pivots['crab_arm_'+sn]=arm
+    for f,fn in [(-1,'a'),(1,'b')]:
+        name='crab_finger_'+sn+'_'+fn
+        pivots[name]=pivot(name,(1.38,sy*1.02+f*.19,.67),arm)
+enamel=mat('Baked enamel pigment','FFFFFF')
+nodes=enamel.node_tree.nodes;col=nodes.new('ShaderNodeVertexColor');col.layer_name='Pigment'
+enamel.node_tree.links.new(col.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
+groups={name:[] for name in pivots}
+light=Vector((.55,-.55,.75)).normalized()
+for obj in list(bpy.context.scene.objects):
+    if obj.type!='MESH':continue
+    part=obj.get('rig_part','crab_body')
+    groups[part].append(obj)
+    bpy.ops.object.select_all(action='DESELECT');obj.select_set(True);bpy.context.view_layer.objects.active=obj
+    bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+    bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode='OBJECT')
+    base=tuple(obj.data.materials[0].diffuse_color) if obj.data.materials else (1,1,1,1)
+    attr=obj.data.color_attributes.new(name='Pigment',type='FLOAT_COLOR',domain='POINT')
+    for v in obj.data.vertices:
+        d=v.normal.dot(light);factor=.50 if d<-.15 else .76 if d<.28 else 1.0
+        attr.data[v.index].color=tuple(min(1,c*factor) for c in base[:3])+(1,)
+    obj.data.materials.clear();obj.data.materials.append(enamel)
+    for poly in obj.data.polygons:poly.material_index=0
+for part,objs in groups.items():
     if not objs:continue
     bpy.ops.object.select_all(action='DESELECT')
-    for o in objs:o.select_set(True)
+    for obj in objs:obj.select_set(True)
     bpy.context.view_layer.objects.active=objs[0]
     if len(objs)>1:bpy.ops.object.join()
-    bpy.context.object.name=material.name
-    bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
-    # Baked three-band enamel shading is inexpensive even when several
-    # 3D figures share the browser's canvas. Preserve actual geometry.
-    obj=bpy.context.object
-    bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode='OBJECT')
-    attr=obj.data.color_attributes.new(name='Pigment',type='FLOAT_COLOR',domain='POINT')
-    light=Vector((.55,-.55,.75)).normalized()
-    for v in obj.data.vertices:
-        dot=v.normal.dot(light)
-        factor=.50 if dot<-.15 else .76 if dot<.28 else 1.0
-        attr.data[v.index].color=tuple(min(1,c*factor) for c in material.diffuse_color[:3])+(1,)
-    nodes=material.node_tree.nodes;col=nodes.new('ShaderNodeVertexColor');col.layer_name='Pigment'
-    material.node_tree.links.new(col.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
+    obj=bpy.context.object;obj.name=part+'_mesh'
+    world=obj.matrix_world.copy();obj.parent=pivots[part];obj.matrix_world=world
+    bpy.context.view_layer.update()
 bpy.ops.object.select_all(action='SELECT')
-bpy.ops.export_scene.gltf(filepath=os.path.abspath('src/assets/gear-cang.glb'),export_format='GLB',use_selection=True)
+bpy.ops.export_scene.gltf(filepath=os.path.abspath('src/assets/gear-cang.glb'),export_format='GLB',use_selection=True,export_yup=True)

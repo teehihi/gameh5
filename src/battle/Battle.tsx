@@ -12,6 +12,7 @@ import { More, Resolution } from './Dialogs'
 import Effects from './Effects'
 import { SummonStage } from './SummonStage'
 import { hasSummonModel } from './summonModels'
+import { useCombatSound } from './useCombatSound'
 
 interface BattleProps {
   setup: Rules
@@ -27,13 +28,15 @@ export default function Battle({ setup, leave, again, settings, update }: Battle
     revision: 0,
     item: null,
   })
-  const {
-    match,
-    act: dispatch,
-    seconds,
-    recent,
-  } = useDuel(setup, !!modal, settings.fast, settings.audio)
+  const { match, act: dispatch, seconds, recent } = useDuel(setup, !!modal, settings.fast)
   const { active, revision, result } = match
+  const onContact = useCombatSound(
+    recent,
+    revision,
+    settings.audio,
+    settings.models3d,
+    result ? (result.winner === 0 ? 'win' : 'end') : undefined,
+  )
   const selected = focus.revision === revision ? focus.item : null
   const pick = (item: Selection | null) => setFocus({ revision, item })
   const options = active === 0 ? legal(match) : []
@@ -121,6 +124,7 @@ export default function Battle({ setup, leave, again, settings, update }: Battle
             aiTurn={active === 1}
             events={recent}
             revision={revision}
+            onContact={onContact}
           />
         </div>
         <Commands {...me} seconds={seconds} settings={settings} update={update} end={end} />

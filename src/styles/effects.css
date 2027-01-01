@@ -661,3 +661,271 @@
     display: none;
   }
 }
+
+/* Original material-based accents: silk strokes, leaf lines, hot metal,
+   hydraulic joints. All small and anchored; no fullscreen bloom/flash. */
+.fx > .summon-cues {
+  display: contents;
+}
+.summon-cues > span {
+  position: absolute;
+  pointer-events: none;
+}
+.fx-summon-ink,
+.fx-enchant {
+  width: clamp(42px, calc(var(--front) * 0.82), 126px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  color: #d6d5a5;
+  opacity: 0;
+  isolation: isolate;
+}
+.fx-summon-ink {
+  animation: ink-formation 0.76s 0.06s cubic-bezier(0.23, 0.72, 0.21, 1) both;
+}
+.fx-enchant {
+  animation: enchant-wash 0.47s 0.1s ease-out both;
+}
+.fx-summon-ink svg,
+.fx-enchant svg,
+.spell-ink svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 0 #1b302b);
+}
+.fx-summon-ink.moon,
+.fx-enchant.moon,
+.fx-spell.moon {
+  color: #dbc4f6;
+}
+.fx-summon-ink.wild,
+.fx-enchant.wild,
+.fx-spell.wild {
+  color: #bce897;
+}
+.fx-summon-ink.sun,
+.fx-enchant.sun,
+.fx-spell.sun {
+  color: #ffc17d;
+}
+.fx-summon-ink.gear,
+.fx-enchant.gear,
+.fx-spell.gear {
+  color: #a3d9dc;
+}
+.ink-flecks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ink-flecks .fleck {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(2px, 0.8dvh, 5px);
+  height: clamp(6px, 1.9dvh, 13px);
+  background: currentColor;
+  transform-origin: center;
+  clip-path: polygon(0 21%, 100% 0, 66% 100%, 24% 72%);
+  animation: ink-fleck 0.39s ease-out both;
+}
+.fleck.f0 {
+  --dx: -28px;
+  --dy: -24px;
+  --spin: -30deg;
+}
+.fleck.f1 {
+  --dx: 24px;
+  --dy: -33px;
+  --spin: 48deg;
+}
+.fleck.f2 {
+  --dx: -36px;
+  --dy: 5px;
+  --spin: -72deg;
+}
+.fleck.f3 {
+  --dx: 35px;
+  --dy: 10px;
+  --spin: 65deg;
+}
+.fleck.f4 {
+  --dx: -17px;
+  --dy: 30px;
+  --spin: 28deg;
+}
+.fleck.f5 {
+  --dx: 18px;
+  --dy: 31px;
+  --spin: -18deg;
+}
+.fx-summon-ink .ink-flecks .fleck {
+  animation-duration: 0.62s;
+  animation-delay: 0.12s;
+}
+.fx-spell .spell-ink {
+  position: absolute;
+  inset: -12% -15%;
+  pointer-events: none;
+  z-index: -1;
+  animation: enchant-wash 0.66s 0.08s ease-out both;
+}
+.fx-spell .spell-ink svg {
+  stroke-width: 3px;
+}
+.fx-trap .trap-latch {
+  position: absolute;
+  width: 27%;
+  aspect-ratio: 1;
+  top: -12%;
+  right: -11%;
+  color: #f9c58f;
+  z-index: 5;
+  background: #482c2a;
+  border: 1px solid #f0b176;
+  border-radius: 3px;
+  animation: latch-snap 0.44s 0.15s both;
+}
+.trap-latch svg {
+  width: 100%;
+  height: 100%;
+}
+.clash-impact .impact-beat {
+  position: absolute;
+  inset: 24%;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  animation: contact-ring 0.28s ease-out both;
+}
+.clash-impact .ink-flecks .fleck {
+  animation-duration: 0.32s;
+}
+.fx-model-clash .clash-impact .ink-flecks .fleck,
+.fx-model-clash .clash-impact .impact-beat {
+  animation-play-state: paused;
+}
+.arena:has(.summon-canvas[data-contact-fired]) .fx-model-clash .clash-impact .ink-flecks .fleck,
+.arena:has(.summon-canvas[data-contact-fired]) .fx-model-clash .clash-impact .impact-beat,
+.arena:not(:has(.summon-canvas[data-state='ready'])) .fx-model-clash .clash-impact .fleck,
+.arena:not(:has(.summon-canvas[data-state='ready'])) .fx-model-clash .clash-impact .impact-beat {
+  animation-play-state: running;
+}
+.fx-shatter.model-shatter {
+  width: calc(var(--front) * 0.56);
+  aspect-ratio: 1.6;
+}
+.fx-shatter.model-shatter .tile {
+  transform: rotateX(34deg);
+}
+.arena:has(.summon-canvas[data-state='ready']:not([data-contact-fired]))
+  .fx-model-clash
+  .physical
+  .strike-line {
+  visibility: visible;
+  opacity: 0.58;
+  height: clamp(4px, 0.85dvh, 8px);
+  animation: dash-ink 0.25s 0.04s ease-out both;
+}
+.fx-model-clash .physical .strike-line em {
+  display: none;
+}
+@keyframes ink-formation {
+  0% {
+    opacity: 0;
+    transform: translateY(23%) scale(0.65, 0.25);
+  }
+  20% {
+    opacity: 0.92;
+    transform: translateY(12%) scale(0.87, 0.6);
+  }
+  52% {
+    opacity: 0.9;
+    transform: translateY(-9%) scale(0.99, 1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34%) scale(1.04, 0.95);
+  }
+}
+@keyframes enchant-wash {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) rotate(-12deg);
+  }
+  36% {
+    opacity: 0.91;
+    transform: scale(0.96) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25) translateY(-19%);
+  }
+}
+@keyframes ink-fleck {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--spin)) scale(0.65);
+  }
+}
+@keyframes latch-snap {
+  0% {
+    opacity: 0;
+    transform: translateY(-25%) rotate(-12deg) scale(0.7);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(0) rotate(5deg) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(9%) scale(0.92);
+  }
+}
+@keyframes contact-ring {
+  0% {
+    opacity: 0.8;
+    scale: 0.5;
+  }
+  100% {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+@keyframes dash-ink {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.03) translateX(-3%);
+  }
+  55% {
+    opacity: 0.5;
+    transform: scaleX(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.98) translateX(4%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-summon-ink,
+  .fx-enchant,
+  .spell-ink,
+  .ink-flecks,
+  .trap-latch,
+  .impact-beat {
+    display: none;
+  }
+}

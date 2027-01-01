@@ -112,6 +112,10 @@ def sweep(name, path, materials, paint=None, sides=18, sub=5, shape=1.0):
     bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode='OBJECT');obj.select_set(False)
     return obj
 
+def tag(obj,part):
+    obj['rig_part']=part
+    return obj
+
 def cord(name,points,r,material):
     return sweep(name,[(*p,r,r) for p in points],[material],sides=8,sub=3)
 
@@ -134,12 +138,12 @@ for i,(front,sy,points) in enumerate([
     (False,-1,[(-.70,-.20,1.02,.19,.25),(-.52,-.26,.68,.19,.18),(-.84,-.29,.52,.12,.12),(-1.17,-.27,.49,.095,.083),(-1.38,-.27,.43,.08,.06),(-1.51,-.25,.44,.032,.03)]),
     (False,1,[(-.72,.19,1.02,.17,.20),(-.88,.23,.72,.15,.15),(-1.17,.25,.69,.10,.11),(-1.43,.27,.66,.072,.061),(-1.57,.25,.57,.035,.033)])
 ]):
-    sweep('Leg %s'%i,points,[orange,cream,ink,scarlet],lambda t,a:2 if t>.72 else(1 if t<.46 and sin(a)<-.6 else 0),sides=18,sub=5,shape=.88)
+    tag(sweep('Leg %s'%i,points,[orange,cream,ink,scarlet],lambda t,a:2 if t>.72 else(1 if t<.46 and sin(a)<-.6 else 0),sides=18,sub=5,shape=.88),'fox_leg_'+str(i))
     p=points[-2]
     for n in range(2):
         yy=p[1]+(.022 if n==0 else -.022)
         # shallow lines, stylized separation of toes at tips
-        cord('Paw relief',[ (p[0]-.035,yy,p[2]+.042),(p[0]+.055,yy,p[2]+.033)],.009,sepia)
+        tag(cord('Paw relief',[ (p[0]-.035,yy,p[2]+.042),(p[0]+.055,yy,p[2]+.033)],.009,sepia),'fox_leg_'+str(i))
 
 # Swept tapered brush tail, arched behind with a dipped ivory tip.
 sweep('05 · brush tail',[
@@ -172,10 +176,13 @@ for sy in (-1,1):
     for j in range(3):
         fur('Ruff strand',[(.64-j*.04,sy*.22,1.36-j*.11),(.44-j*.10,sy*.31,1.23-j*.10),(.14-j*.11,sy*.16,1.11-j*.11)],cream if j<2 else ivory,.10,.068)
     # Dark pointy ears shaped as a wide, curved closed wedge, not cones.
+    ear_part='fox_ear_'+('l' if sy<0 else 'r')
+    ear_before=set(bpy.context.scene.objects)
     sweep('Sculpted ear',[(.84,sy*.19,1.70,.10,.13),(.80,sy*.245,1.86,.12,.115),(.72,sy*.29,2.07,.073,.062),(.68,sy*.29,2.25,.007,.008)],[orange,ink],lambda t,a:1 if t>.60 else 0,sides=18,sub=5,shape=.82)
     # Dark inner inset wedge, near lateral face
     sweep('Ear inset',[(.86,sy*.265,1.76,.052,.08),(.80,sy*.321,1.88,.063,.10),(.74,sy*.338,2.04,.033,.05),(.70,sy*.314,2.19,.002,.003)],[ink],sides=14,sub=5,shape=.8)
     fur('Ear pale ridge',[(.79,sy*.29,1.79),(.76,sy*.35,1.96),(.70,sy*.319,2.11)],cream,.032,.024)
+    for obj in set(bpy.context.scene.objects)-ear_before: tag(obj,ear_part)
 
     # Almond-shaped eye on lateral forward-sloping head plane.
     # A flattened lens mesh, layered outlines and a tilted vertical slit.
@@ -216,16 +223,51 @@ cord('Bell incised groove',[(.842,-.386,.807),(.93,-.416,.755),(1.012,-.378,.806
 # true triangular little claws / facets on Bell clasp
 ell('Bell clasp',(.93,-.29,.99),(.05,.05,.06),brass)
 
-# Select model only; export triangulated + material colors, no render setup in GLB.
+# A segmented articulation rig, not a flat prop. Keep one pigment mesh
+# per named pivot, so idle/attack poses can move ears, tail, legs and bell
+# independently without dozens of material draw calls.
+def pivot(name,location,parent=None):
+    o=bpy.data.objects.new(name,None);bpy.context.collection.objects.link(o)
+    o.location=location;bpy.context.view_layer.update()
+    if parent:
+        world=o.matrix_world.copy();o.parent=parent;o.matrix_world=world
+    return o
+def parent_keep(obj,root):
+    world=obj.matrix_world.copy();obj.parent=root;obj.matrix_world=world
+    bpy.context.view_layer.update()
+rig=pivot('fox_body',(0,0,1.0))
+pivots={'fox_body':rig,'fox_tail':pivot('fox_tail',(-.87,.02,1.11),rig),
+        'fox_ear_l':pivot('fox_ear_l',(.84,-.19,1.70),rig),
+        'fox_ear_r':pivot('fox_ear_r',(.84,.19,1.70),rig),
+        'fox_bell':pivot('fox_bell',(.91,-.27,1.015),rig)}
+for i,pt in enumerate([(.48,-.20,1.07),(.53,.20,1.01),(-.70,-.20,1.02),(-.72,.19,1.02)]):
+    pivots['fox_leg_'+str(i)]=pivot('fox_leg_'+str(i),pt,rig)
+groups={name:[] for name in pivots}
+for obj in list(bpy.context.scene.objects):
+    if obj.type!='MESH':continue
+    part=obj.get('rig_part','fox_body')
+    if obj.name.startswith(('05 · brush tail','Tail grain')):part='fox_tail'
+    if obj.name.startswith(('Brass bell ring','Carved jade bell','Bell pale','Bell sound','Bell incised','Bell clasp')):part='fox_bell'
+    groups[part].append(obj)
+    # Existing blended pigment remains; metal and relief parts keep their
+    # individual colors embedded as vertices under the single toon material.
+    attr=obj.data.color_attributes.get('Pigment')
+    if not attr:
+        color=tuple(obj.data.materials[0].diffuse_color) if obj.data.materials else (1,1,1,1)
+        attr=obj.data.color_attributes.new(name='Pigment',type='FLOAT_COLOR',domain='POINT')
+        for value in attr.data:value.color=color
+    obj.data.materials.clear();obj.data.materials.append(painted)
+    for poly in obj.data.polygons:poly.material_index=0
+for part,objs in groups.items():
+    if not objs:continue
+    bpy.ops.object.select_all(action='DESELECT')
+    for obj in objs:obj.select_set(True)
+    bpy.context.view_layer.objects.active=objs[0]
+    if len(objs)>1:bpy.ops.object.join()
+    obj=bpy.context.object;obj.name=part+'_mesh'
+    bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+    parent_keep(obj,pivots[part])
 bpy.ops.object.select_all(action='SELECT')
-bpy.context.view_layer.objects.active=body
-# Keep the original pigment groups but merge the many small authored
-# details into a single mesh to minimize WebGL draw calls.
-for obj in [o for o in bpy.context.selected_objects if o.type=='MESH' and not o.data.color_attributes.get('Pigment')]:
-    attr=obj.data.color_attributes.new(name='Pigment',type='FLOAT_COLOR',domain='POINT')
-    for value in attr.data: value.color=(1,1,1,1)
-bpy.ops.object.join()
-bpy.context.object.name='Hồ Ly Chuông Ngọc · lacquer miniature'
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT,'wild-ly.glb'),export_format='GLB',export_apply=True,use_selection=True,export_yup=True)
 if os.environ.get('SKIP_PREVIEW')=='1':
     raise SystemExit

@@ -1,37 +1,53 @@
-// Short non-musical cues. Allocate the context only after a user gesture.
+import { SAMPLE_RATE, synthSfx, type Cue } from './soundSynth'
+export type { Cue } from './soundSynth'
+
+// Cache original short PCM effects; one limiter/master keeps stacked effects
+// from clipping. Start audio only with the normal user gesture policy.
 let context: AudioContext | undefined
-export type Cue = 'click' | 'place' | 'attack' | 'trap' | 'win' | 'end'
-export function sound(cue: Cue) {
-  if (typeof AudioContext === 'undefined') return
+let master: GainNode | undefined
+let enabled = true
+const buffers = new Map<Cue, AudioBuffer>()
+export const setSoundEnabled = (value: boolean) => {
+  enabled = value
+  if (master && context) {
+    master.gain.cancelScheduledValues(context.currentTime)
+    master.gain.setTargetAtTime(value ? 0.75 : 0, context.currentTime, 0.015)
+  }
+}
+export function sound(cue: Cue, delay = 0) {
+  if (!enabled || typeof AudioContext === 'undefined') return
   try {
     const ctx = (context ??= new AudioContext())
-    if (ctx.state === 'suspended') void ctx.resume()
-    const now = ctx.currentTime
-    const [length, from, to, level] = {
-      click: [0.045, 1200, 360, 0.028],
-      place: [0.14, 360, 100, 0.075],
-      attack: [0.21, 2050, 52, 0.11],
-      trap: [0.23, 260, 1940, 0.055],
-      win: [0.6, 820, 2400, 0.048],
-      end: [0.4, 500, 52, 0.06],
-    }[cue]
-    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate)
-    const data = buffer.getChannelData(0)
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
-    const node = ctx.createBufferSource(),
-      filter = ctx.createBiquadFilter(),
-      volume = ctx.createGain()
+    if (ctx.state === 'suspended') void ctx.resume().catch(() => undefined)
+    if (!master) {
+      master = ctx.createGain()
+      master.gain.value = 0.75
+      const limiter = ctx.createDynamicsCompressor()
+      limiter.threshold.value = -16
+      limiter.knee.value = 18
+      limiter.ratio.value = 3.5
+      limiter.attack.value = 0.002
+      limiter.release.value = 0.14
+      master.connect(limiter).connect(ctx.destination)
+    }
+    let buffer = buffers.get(cue)
+    if (!buffer) {
+      const data = synthSfx(cue)
+      buffer = ctx.createBuffer(1, data.length, SAMPLE_RATE)
+      buffer.getChannelData(0).set(data)
+      buffers.set(cue, buffer)
+    }
+    const node = ctx.createBufferSource()
     node.buffer = buffer
-    filter.type = 'bandpass'
-    filter.Q.value = 1.3
-    filter.frequency.setValueAtTime(from, now)
-    filter.frequency.exponentialRampToValueAtTime(to, now + length)
-    volume.gain.setValueAtTime(0.0001, now)
-    volume.gain.exponentialRampToValueAtTime(level, now + 0.012)
-    volume.gain.exponentialRampToValueAtTime(0.0001, now + length)
-    node.connect(filter).connect(volume).connect(ctx.destination)
-    node.start()
+    node.connect(master)
+    node.start(ctx.currentTime + Math.max(0, delay) / 1000)
+    // A lightweight, optional observation hook for accessibility/QA. No game
+    // action or input depends on it. Our real-frame recorder reuses exact cues.
+    window.dispatchEvent(
+      new CustomEvent('gameh5:sfx', { detail: { cue, ms: performance.now() + Math.max(0, delay) } }),
+    )
+    node.onended = () => node.disconnect()
   } catch {
-    /* Silent play when device audio is unavailable. */
+    /* Silent play if sound is unavailable. */
   }
 }

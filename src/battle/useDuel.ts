@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { choose } from '../engine/ai'
 import { forfeit, newMatch, submit, tick } from '../engine/match'
 import type { Match, Play, Rules } from '../engine/model'
-import { sound, type Cue } from '../ui/sound'
 
 function advance(old: Match, now: number, action?: Play | 'resign') {
   if (!action) return tick(old, now)
@@ -11,13 +10,12 @@ function advance(old: Match, now: number, action?: Play | 'resign') {
 }
 const secondsLeft = (match: Match, now: number) => Math.max(0, Math.ceil((match.expires - now) / 1000))
 
-export function useDuel(setup: Rules, paused: boolean, fast: boolean, audio: boolean) {
+export function useDuel(setup: Rules, paused: boolean, fast: boolean) {
   const [frame, setFrame] = useState(() => ({ match: newMatch(setup), start: 0 }))
   const { match, start } = frame
   const [seconds, setSeconds] = useState(() => secondsLeft(match, setup.now))
   const pauseOffset = useRef(0)
   const pausedAt = useRef<number | null>(null)
-  const seen = useRef(-1)
   const act = useCallback(
     (action?: Play | 'resign') => {
       // A dialog may submit "end" or "resign" before its effect cleans up.
@@ -31,18 +29,6 @@ export function useDuel(setup: Rules, paused: boolean, fast: boolean, audio: boo
     },
     [match.revision],
   )
-
-  useEffect(() => {
-    if (seen.current === match.revision) return
-    seen.current = match.revision
-    if (!audio) return
-    const events = match.log.slice(start)
-    let cue: Cue = 'place'
-    if (events.some((e) => e.type === 'attack')) cue = 'attack'
-    if (events.some((e) => e.type === 'trap')) cue = 'trap'
-    if (match.result) cue = match.result.winner === 0 ? 'win' : 'end'
-    sound(cue)
-  }, [match, start, audio])
 
   useEffect(() => {
     if (match.result) return

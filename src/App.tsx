@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { factions, type Faction } from './engine/catalog'
 import { type Rules } from './engine/model'
@@ -7,7 +7,7 @@ import { Guide } from './ui/Guide'
 import Lobby, { Header, type Page } from './ui/Lobby'
 import { Builder, Collection } from './ui/Library'
 import { loadSettings, saveSettings, type Settings } from './ui/preferences'
-import { sound } from './ui/sound'
+import { sound, setSoundEnabled } from './ui/sound'
 import Battle from './battle/Battle'
 
 const randomIndex = (n: number) => Math.floor(Math.random() * n)
@@ -25,6 +25,7 @@ function setup(settings: Settings, opponent?: Faction): Rules {
 export default function App() {
   const [page, route] = useState<Page>('lobby')
   const [settings, configure] = useState(loadSettings)
+  useEffect(() => setSoundEnabled(settings.audio), [settings.audio])
   const [game, launch] = useState<Rules | null>(null)
   const [guide, help] = useState(false)
   const [pending, navigate] = useState<Page | null>(null)

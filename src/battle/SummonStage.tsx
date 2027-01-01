@@ -12,12 +12,15 @@ import {
   MeshStandardMaterial,
   MeshToonMaterial,
   NearestFilter,
+  Object3D,
   OrthographicCamera,
   PlaneGeometry,
   RedFormat,
   Scene,
   SRGBColorSpace,
   Vector3,
+  Euler,
+  Quaternion,
   WebGLRenderer,
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -25,6 +28,38 @@ import { other, type Entry } from '../engine/model'
 import { playerZone, unitZone } from './selection'
 import { clashPose, reactionPose, CLASH_MS, CONTACT_MS } from './clashMotion'
 import { MODELS } from './summonModels'
+import { idleWindow, rigPose, type RigMode } from './rigMotion'
+
+type Joint = { node: Object3D; rest: Quaternion; scale: Vector3 }
+const articulated =
+  /^(fox|crab)_(body|tail|bell|ear_[lr]|leg_[0-3]|legs_[lr]|arm_[lr]|finger_[lr]_[ab])$/
+function collectJoints(group: Group) {
+  const joints = new Map<string, Joint>()
+  group.traverse((node) => {
+    if (articulated.test(node.name))
+      joints.set(node.name, { node, rest: node.quaternion.clone(), scale: node.scale.clone() })
+  })
+  return joints
+}
+const rotation = new Euler()
+const offset = new Quaternion()
+function applyRig(
+  fig: Figurine,
+  mode: RigMode,
+  seconds: number,
+  progress: number,
+  idleWeight: number,
+  seed: number,
+) {
+  const pose = rigPose(fig.model, mode, seconds, progress, idleWeight, seed)
+  for (const [name, joint] of fig.joints) {
+    const p = pose[name] ?? {}
+    offset.setFromEuler(rotation.set(p.x ?? 0, p.y ?? 0, p.z ?? 0))
+    joint.node.quaternion.copy(joint.rest).multiply(offset)
+    joint.node.scale.copy(joint.scale)
+    joint.node.scale.y *= 1 + (p.breath ?? 0)
+  }
+}
 
 type Figurine = {
   group: Group
@@ -33,8 +68,17 @@ type Figurine = {
   slot: HTMLElement
   zone: string
   model: string
+  joints: Map<string, Joint>
 }
-type Clash = { source: string; destination: string; at: number; cancelled: boolean; broken: Set<string> }
+type Clash = {
+  source: string
+  destination: string
+  at: number
+  cancelled: boolean
+  broken: Set<string>
+  revision: number
+  contactSent: boolean
+}
 type Bounds = { x: number; y: number; width: number; height: number }
 
 function shade() {
@@ -78,12 +122,14 @@ export function SummonStage({
   aiTurn,
   events,
   revision,
+  onContact,
 }: {
   active: boolean
   paused: boolean
   aiTurn: boolean
   events: Entry[]
   revision: number
+  onContact: (revision: number) => void
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const pausedRef = useRef(paused)
@@ -91,6 +137,10 @@ export function SummonStage({
   useEffect(() => {
     aiRef.current = aiTurn
   }, [aiTurn])
+  const contactRef = useRef(onContact)
+  useEffect(() => {
+    contactRef.current = onContact
+  }, [onContact])
   const clashRef = useRef<Clash | null>(null)
   const seen = useRef(-1)
   useEffect(() => {
@@ -107,6 +157,8 @@ export function SummonStage({
       source: unitZone(attack.seat, attack.lane!),
       destination: attack.target == null ? playerZone(foe) : unitZone(foe, attack.target),
       at: performance.now(),
+      revision,
+      contactSent: false,
       cancelled: events.some((e) => e.type === 'cancel'),
       broken: new Set(
         events.flatMap((e) =>
@@ -180,12 +232,15 @@ export function SummonStage({
     let signature = '',
       costlyFrames = 0,
       assetChanged = true,
-      wasClashing = false
+      wasClashing = false,
+      lastIdleTick = -2
 
     function clearSlots() {
-      arena!
-        .querySelectorAll('[data-model-rendered]')
-        .forEach((slot) => slot.removeAttribute('data-model-rendered'))
+      arena!.querySelectorAll('[data-model-rendered]').forEach((slot) => {
+        slot.removeAttribute('data-model-rendered')
+        slot.removeAttribute('data-rig')
+        slot.removeAttribute('data-joint-angle')
+      })
     }
     function requestAsset(id: string) {
       if (sources.has(id) || loading.has(id) || failed.has(id)) return
@@ -252,6 +307,8 @@ export function SummonStage({
     }
     function remove(uid: string, f: Figurine) {
       f.slot.removeAttribute('data-model-rendered')
+      f.slot.removeAttribute('data-rig')
+      f.slot.removeAttribute('data-joint-angle')
       scene.remove(f.group, f.shadow)
       figures.delete(uid)
     }
@@ -309,10 +366,22 @@ export function SummonStage({
           ].join(':')
         }),
       ].join('/')
-      // Static frames are retained even on hardware GPUs. No expensive idle
-      // loop with ten slots; only summon, strike, resize or real UI changes.
-      if (nextSignature === signature && !assetChanged && !stillRising && !fighting && !wasClashing)
+      const idle =
+        !motion.matches && !fighting && !stillRising && figures.size
+          ? idleWindow(now, economical, figures.size)
+          : { weight: 0, tick: -1 }
+      // Cap idle to a modest 10 Hz; on software/packed boards a brief 4 Hz
+      // breathing gesture is retained, then the canvas becomes static again.
+      if (
+        nextSignature === signature &&
+        !assetChanged &&
+        !stillRising &&
+        !fighting &&
+        !wasClashing &&
+        lastIdleTick === idle.tick
+      )
         return
+      lastIdleTick = idle.tick
       signature = nextSignature
       assetChanged = false
       wasClashing = fighting
@@ -344,6 +413,7 @@ export function SummonStage({
             slot,
             zone: slot.dataset.zone!,
             model: id,
+            joints: collectJoints(group),
           }
           figures.set(uid, f)
         }
@@ -413,7 +483,9 @@ export function SummonStage({
           x += (dx / len) * react.recoil * base.width * 0.15
           y += (dy / len) * react.recoil * base.height * 0.15
           scale = react.scale
-          tilt = react.recoil * 0.12
+          tilt =
+            react.recoil * 0.12 -
+            (broken ? (Math.max(0, age - CONTACT_MS) / (CLASH_MS - CONTACT_MS)) * 0.43 : 0)
           if (f.model === 'gear-cang') yaw -= react.recoil * 0.35
         } else if (broken) {
           scale = react.scale
@@ -430,6 +502,34 @@ export function SummonStage({
         const born = motion.matches || attacking || defending ? 1 : Math.min(1, (now - f.entered) / 1050)
         const ease = 1 - (1 - born) ** 3
         const lift = Math.sin(Math.PI * born) ** 1.4
+        const mode: RigMode = motion.matches
+          ? 'static'
+          : attacking
+            ? 'attack'
+            : defending || broken
+              ? 'recoil'
+              : born < 1
+                ? 'summon'
+                : idle.weight > 0
+                  ? 'idle'
+                  : 'static'
+        const progress =
+          mode === 'summon'
+            ? born
+            : mode === 'attack'
+              ? age / CLASH_MS
+              : mode === 'recoil'
+                ? Math.max(0, age - CONTACT_MS) / (CLASH_MS - CONTACT_MS)
+                : 0
+        applyRig(f, mode, now / 1000, progress, idle.weight, Number(uid))
+        // Inspectable playback state; never read by the rule engine.
+        if (f.joints.size) {
+          f.slot.dataset.rig = mode
+          const detail = [...f.joints.entries()].find(
+            ([name]) => name === 'fox_tail' || name === 'crab_finger_l_a',
+          )?.[1]
+          if (detail) f.slot.dataset.jointAngle = detail.node.quaternion.y.toFixed(4)
+        }
         f.group.scale.setScalar(scale * (0.15 + 0.85 * ease + 0.035 * lift))
         f.group.position.set(0, 0.03 - 0.63 * (1 - ease) + 0.12 * lift, 0)
         f.group.rotation.set(0, yaw - 0.72 * (1 - ease), tilt)
@@ -456,7 +556,11 @@ export function SummonStage({
           surface!.dataset.clashY = String(Math.round(y + ch / 2))
         }
       }
-      if (clash && age >= CONTACT_MS) surface!.dataset.contactFired = 'true'
+      if (clash && age >= CONTACT_MS && !clash.contactSent) {
+        clash.contactSent = true
+        surface!.dataset.contactFired = 'true'
+        contactRef.current(clash.revision)
+      }
       if (!fighting) {
         surface!.removeAttribute('data-clash')
         surface!.removeAttribute('data-clash-x')
