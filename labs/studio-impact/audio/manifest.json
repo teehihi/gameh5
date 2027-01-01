@@ -1,6 +1,5 @@
 {
-  "source": "User-provided Drive combat folder, exact verified source checksums",
-  "license": "CC0-1.0; only specified 5 IDs used. Parent independently verified their official Freesound license pages. Original raw previews unchanged. No music, no Sonniss, no commercial game audio, no Kenney.",
+  "source": "Drive CC0 pack exact verified hashes plus independently verified Freesound CC0 ceramic and cutlery/glass recording",
   "sources": [
     {
       "author": "KVV_Audio",
@@ -146,81 +145,137 @@
           "end": 1150
         }
       ]
-    }
-  ],
-  "sample_rate": 48000,
-  "duration_s": 0.86,
-  "timeline_s": {
-    "windup_A": 0.057,
-    "windup_B": 0.039,
-    "strike_A": 0.133,
-    "strike_B": 0.074,
-    "contact_both": 0.333,
-    "tail_A": 0.381,
-    "tail_B": 0.372
-  },
-  "processing": {
-    "A": {
-      "windup": "728521 35–112ms, band 180–2600",
-      "strike": "729225 9100–9470ms accelerated 1.85x, 728521 92–211ms; pre-impact only",
-      "impact": "547035 9–212ms at 1.13x plus short 35–110ms rasp; 728515 10–260ms at 1.03x, weighted 100–480/310–2800Hz, gentle parallel saturation",
-      "tail": "729225 9490–9750ms 1.22x, band 2750–9200 short exp; 95270 7–119ms 0.92x band 850–4300 short exp"
-    },
-    "B": {
-      "windup": "728521 25–120ms, band 125–2250Hz",
-      "strike": "729225 3320–3750ms accelerated 1.66x, 728521 102–219ms at .87x",
-      "impact": "728521 218–405ms at 1.05x, band 100–3700, short exp; 547035 9–250ms at .92x plus short 45–130ms rasp; 728515 14–280ms at .91x, weighted body",
-      "tail": "729225 3700–4200ms at 1.58x short exp plus 95270 7–119ms .92x short exp"
-    }
-  },
-  "report": [
-    {
-      "variant": "A",
-      "peak_dBFS": -1.62,
-      "mono_peak_dBFS": -1.67,
-      "strongest_peak_s": 0.3509,
-      "precontact_rms_dBFS": -27.37,
-      "first_100ms_impact_rms_dBFS": -14.69,
-      "phone_precontact_rms_dBFS": -28.03,
-      "phone_impact_rms_dBFS": -20.39,
-      "phone_delta_dB": 7.63,
-      "tail_rms_after_650ms_dBFS": -240.0
     },
     {
-      "variant": "B",
-      "peak_dBFS": -1.62,
-      "mono_peak_dBFS": -1.68,
-      "strongest_peak_s": 0.3487,
-      "precontact_rms_dBFS": -24.19,
-      "first_100ms_impact_rms_dBFS": -14.58,
-      "phone_precontact_rms_dBFS": -24.92,
-      "phone_impact_rms_dBFS": -18.46,
-      "phone_delta_dB": 6.45,
-      "tail_rms_after_650ms_dBFS": -110.37
+      "id": 524999,
+      "author": "geraldfiebig",
+      "title": "Ceramic cup shatters on tile floor; own Zoom H2 field recording",
+      "url": "https://freesound.org/people/geraldfiebig/sounds/524999/",
+      "link": "https://cdn.freesound.org/previews/524/524999_4438201-hq.mp3",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "bdddd8950ca6b37941a328ec436d5cb193ec01040b28ae2cfa3e1e3db948e69c",
+      "format": "Unmodified Freesound public HQ MP3 preview",
+      "file": "raw/524999.mp3",
+      "verified": "Official Freesound page describes recording and displays Creative Commons 0"
+    },
+    {
+      "id": 686849,
+      "author": "ccen18",
+      "title": "Glass shatter; metal cutlery dropped on glass ceramic surface",
+      "url": "https://freesound.org/people/ccen18/sounds/686849/",
+      "link": "https://cdn.freesound.org/previews/686/686849_14918565-hq.mp3",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "80500bd0bff2346cc03969e8f15d3a12fc1fa5d0b7d1112ebf478a5bbbfebae9",
+      "format": "Unmodified Freesound public HQ MP3 preview",
+      "file": "raw/686849.mp3",
+      "verified": "Official Freesound page describes recording and displays Creative Commons 0"
     }
   ],
+  "sample_rate_hz": 48000,
+  "guard_duration_s": 1,
+  "finisher_duration_s": 1.3333333333333333,
+  "guard_contact_s": 0.333333,
+  "finisher_contact_s": [
+    0.3,
+    0.5333333333333333,
+    0.8
+  ],
+  "finisher_events": [
+    {
+      "file": "finisher_hit1.wav",
+      "schedule_at_s": 0.158,
+      "contact_offset_s": 0.142,
+      "contact_at_s": 0.3
+    },
+    {
+      "file": "finisher_hit2.wav",
+      "schedule_at_s": 0.3903333333333333,
+      "contact_offset_s": 0.143,
+      "contact_at_s": 0.5333333333333333
+    },
+    {
+      "file": "finisher_hit3.wav",
+      "schedule_at_s": 0.6220000000000001,
+      "contact_offset_s": 0.178,
+      "contact_at_s": 0.8
+    },
+    {
+      "file": "destruction.wav",
+      "schedule_at_s": 0.86,
+      "contact_offset_s": 0,
+      "contact_at_s": 0.86
+    }
+  ],
+  "integration": "Play guard_mix.wav or finisher_mix.wav once at clip start (do not layer with event bank). Alternatively schedule individual finisher events at schedule_at_s at unity gain; these match mastered sequential mix because shared linear gain. The dissolution sound only occurs on destroying outcome.",
+  "processing": "Guard = retained Linh Trao whiplash (729225/728521), restrained hard barrier double body resonance using one 95270 metal clang at varied rates, abrupt fade. Finisher = escalating alternating left/right/strong downward physical paw swipe using multiple 729225 whoosh segments, hard whoosh 728521 pre-slam cut, 547035 tactile crack, 728515 phone-focused body. Final cut has additional short 728521 impact, high-band 729225 shear and substantial physical transient. Destruction = ceramic cup shatter 185–690ms 1.13x, cutlery/glass foley 100–490ms 1.10x, further ceramic fragment 397–590ms 1.35x and short airy residue. Stereo narrowed for center impact, no long artificial reverb, filters/envelopes, shared peak-gain; no music/commercial game audio. Exact cuts/gains in build.py.",
+  "metrics": {
+    "guard": {
+      "peak_dbfs": -4.44,
+      "mono_peak_dbfs": -5.99,
+      "contacts": [
+        {
+          "contact_s": 0.333333,
+          "peak_dbfs": -4.44,
+          "phone_rms_dbfs": -20.34,
+          "peak_rel_contact_ms": 12.19
+        }
+      ]
+    },
+    "finisher": {
+      "peak_dbfs": -1.72,
+      "mono_peak_dbfs": -1.73,
+      "contacts": [
+        {
+          "contact_s": 0.3,
+          "peak_dbfs": -2.74,
+          "phone_rms_dbfs": -21.18,
+          "peak_rel_contact_ms": 12.94
+        },
+        {
+          "contact_s": 0.5333333333333333,
+          "peak_dbfs": -2.81,
+          "phone_rms_dbfs": -19.98,
+          "peak_rel_contact_ms": 14.42
+        },
+        {
+          "contact_s": 0.8,
+          "peak_dbfs": -1.72,
+          "phone_rms_dbfs": -17.17,
+          "peak_rel_contact_ms": 19.54
+        }
+      ]
+    },
+    "destruction": {
+      "peak_dbfs": -7.38,
+      "mono_peak_dbfs": -7.69,
+      "contacts": [
+        {
+          "contact_s": 0.0,
+          "peak_dbfs": -7.38,
+          "phone_rms_dbfs": -23.42,
+          "peak_rel_contact_ms": 8.92
+        }
+      ]
+    },
+    "global_finisher_gain": 0.6487714463746846,
+    "guard_gain": 0.9743100462984922
+  },
   "output_sha256": {
-    "A/impact.ogg": "de010a8c8c982c7c4ed593c5caae85837772ddb6daa958bbe851292dbdb6fe49",
-    "A/impact.wav": "99b99dfebf3945718fcfa02b765f9e2931ce663100fcd167c1a57950dbeb5358",
-    "A/mix.ogg": "5ddda3de0c2b2c9e141a3c5986ae5060fed198a6246b83e16e3ab4f54db72909",
-    "A/mix.wav": "5b14bb20ef2846b4e5eb4c5e095d0317d20378c9dca8a2d3f36780807936603b",
-    "A/strike.ogg": "a8970635de1277788aab1b05ec4d838b4071ef0e638c18ccb778f9304eff4ec4",
-    "A/strike.wav": "58fe2532d958111312a0b81a2f3cf5c604ce6994929d727aabcef2fb5687b5a4",
-    "A/tail.ogg": "e93f15857b94fc69bed1d763b22f6df911f770db1b690b1720c2b9059d699a50",
-    "A/tail.wav": "c02bd24a528ca7d9a59f3074246bc3becb1e0989076b543efffa9d1f708ae19c",
-    "A/windup.ogg": "bb9e62d6dedc5c6264a83d90af1e04051e7a48ccf9b02b52c7bcc946ae556ab0",
-    "A/windup.wav": "acd2db89f98e6327c33e1ae3849a146020fd1ca265270095f9b880decfbf4811",
-    "AB_listen.ogg": "1dd69b8197fa3c25ea559e726d0c336dbb8a567ba972e93fa2c68504b04fe843",
-    "AB_listen.wav": "3cd348520fd2ec0a8be880c206c8eac48fd5bbe0cf41f62f8ef53a99dd2ea8b9",
-    "B/impact.ogg": "dbbcf5a117a75782fe8a5e0121c1ba7c5dd978a65a412d6af8fc47dd82a24068",
-    "B/impact.wav": "5dd2ffff15a4cf6bd6ff3c5076d55d54a02b8eadc23a94ec1879836ed81a3416",
-    "B/mix.ogg": "9c70baedca69d59b7ae77b08d5cafe2c80fc07c4211f2ea80a750b96199af375",
-    "B/mix.wav": "a1d5579b7cbe56a2aee47e4193233c9b77f234084cccc21a071bd26002f99afd",
-    "B/strike.ogg": "8146911b3ee5712cd74ad167d7d99a45627b7b8e2f407e6b0bd5dbb55e7e381d",
-    "B/strike.wav": "f8eba4d36d27b68ba1e1ffa8d88908573a775e7871d41c47523e28340b8e9e74",
-    "B/tail.ogg": "6f1abb5774f80c5f18d6c58c261db8dff95310063490b0c98812150d87d67bce",
-    "B/tail.wav": "fb82506ea3e90ccc81e6ee1a685f06566eee01760474a1bc7268eb5e5e9c5322",
-    "B/windup.ogg": "2a7dd769efd46934552571840246493071b84f0f93ce3b61af6eb532f2b2f0f9",
-    "B/windup.wav": "ed61e14b7d96590f034caf1568f3996af1605a6c02c08c7181914d449ec2688b"
+    "finisher_mix.wav": "5cd508f2e2e82ee80a3f55d3a27d1c0b2fec5de10e573065d5334a0b24eb2d9e",
+    "guard_mix.ogg": "479b76568a66a7c641edefb9945a61c1ae6c2e6d5af931df372e7a150f31ee35",
+    "finisher_hit1.ogg": "a03706608c0bfe3ea4c49270aebd4f5c60d8e6dfec444fbbde4c099ff10f49cc",
+    "guard_finisher_listen.ogg": "5da77f8e774ea2ab68d84fa01e25717767e1f063d0df18e743921e85c0a46dae",
+    "finisher_hit3.ogg": "3455d9f93f054d9af94dc838e48adda1d6ed248a90860c90710af04c7c4279d4",
+    "destruction.wav": "f2132b96853efc78ade3a78fc3f8ea17fa21f220142a0dbbea111245bddda0d8",
+    "guard_finisher_listen.wav": "81779033408bb6b968cbd57a96183e7baa3ce0f87edfa9a4e5f3657e44097b61",
+    "finisher_hit1.wav": "be6b6862fa3a93a2f3e606a16e443875b6deadee9202a67672bf1899f5c4c048",
+    "guard_mix.wav": "d34056d435b3fdac032a812b41573487349985098019b73c0b18573d319235f3",
+    "finisher_mix.ogg": "b961f84d8c8ce128280e4052b7f535af93b5d0e644a5fd54184a5596a21ef0c0",
+    "destruction.ogg": "da5e63a1db5db3b46e03ba7b5ee7bbe340d81bb195c67afd13880b46cb7b23a4",
+    "finisher_hit2.wav": "2d8200151c17630be28bf1a8c942f802e7fdc9216c1296ec1af485bdaf272909",
+    "finisher_hit2.ogg": "f3716c16be67885137a7db3f5ee8ee465be358ae0f0f034815cb0e109df8d261",
+    "finisher_hit3.wav": "0c7c2ff511e633dddf67ed71b9de0e13aedd0b8e6bba293b0c5b2c8c043d6c38"
   }
 }

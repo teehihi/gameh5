@@ -1,13 +1,13 @@
 /* Original studio study: sampled paw trajectory, 3 compact swept-lit marks,
    contact-local illumination and finite-lifetime particles. No external VFX. */
-import {CONTACT,HITSTOP,clamp,ease,out} from './timeline.js'
+import {CONTACT,ease} from './timeline.js'
 function rand(seed){let x=seed>>>0;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296}}
 const r=rand(30277)
 const motes=Array.from({length:13},(_,i)=>({a:(r()-.5)*2.8+(i%3===0?2.6:0),v:75+r()*250,len:4+r()*11,life:.12+r()*.12,delay:r()*.028,w:.65+r()*.95}))
 function strip(ctx,pts,power,colour,alpha,offset=0){
  if(pts.length<2)return
  ctx.fillStyle=colour;ctx.globalAlpha=alpha;ctx.beginPath()
- pts.forEach((p,i)=>{const x=p.x+p.nx*(p.w*power+offset),y=p.y+p.ny*(p.w*power+offset);i?ctx.lineTo(x,y):ctx.moveTo(x,y)})
+ pts.forEach((p,i)=>{const x=p.x+p.nx*(p.w*power+offset),y=p.y+p.ny*(p.w*power+offset);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)})
  for(let i=pts.length-1;i>=0;i--){const p=pts[i];ctx.lineTo(p.x+p.nx*(-p.w*power+offset),p.y+p.ny*(-p.w*power+offset))}
  ctx.closePath();ctx.fill()
 }
