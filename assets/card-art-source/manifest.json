@@ -1,0 +1,2659 @@
+{
+  "project": "GameH5",
+  "revision": "2c3d87fea267a51f268052f4d43d1e8b2703e64f",
+  "branch": "feat/gameh5-integration-handoff",
+  "source_blob_sha1": {
+    "cards.json": "21ec9ed5db4109ce0f2e0cfa0712f2aa02631dc4",
+    "decks.json": "68f93b92e28f0d4f626afbf1e0e7f5fe879200ea",
+    "realms.ts": "e8124f70eb655fa2db7a2080e8e6715cb4201ca6"
+  },
+  "reference_archive_library_id": "libfile_14016e35d4148191ad5f22b0fcc28a79",
+  "reference_sha256": "549605cc6b0dd723980f8db12c4ca676e6300f402fb42f30ed8cdf5e7632401d",
+  "batch": "L08",
+  "previous_library_id": "libfile_dafac2b55564819193991fde640f8dd2",
+  "coverage": {
+    "complete": 44,
+    "total": 44,
+    "missing": 0,
+    "by_deck": {
+      "moon": {
+        "name": "Dệt Trăng",
+        "complete": 11,
+        "target": 11
+      },
+      "wild": {
+        "name": "Vân Lộc",
+        "complete": 11,
+        "target": 11
+      },
+      "sun": {
+        "name": "Nhật Vệ",
+        "complete": 11,
+        "target": 11
+      },
+      "gear": {
+        "name": "Hải Cơ",
+        "complete": 11,
+        "target": 11
+      }
+    }
+  },
+  "new_this_batch": [
+    "wild-loc",
+    "wild-gau",
+    "wild-mat",
+    "gear-loi",
+    "gear-xuong",
+    "gear-siet",
+    "gear-neo",
+    "gear-xich"
+  ],
+  "remaining": [],
+  "generated_not_in_archive": [],
+  "artworks": [
+    {
+      "file": "art/moon-mien.png",
+      "sha256": "dae57dbfa669c9337ade5b38286aa428519be6a62f4a3103fb5dea0ed3e814d4",
+      "pixel_rgba_sha256": "283787fa8099776664ed25a0ff5ce83ad5e94f0d5340e94fb9ec6160524f71ba",
+      "bytes": 1871154,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.490086,
+        "solid_fraction_at_240": 0.468573,
+        "visible_fraction_at_16": 0.484127,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        58,
+        25,
+        1197,
+        1242
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        58,
+        25,
+        57,
+        12
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "moon-mien",
+      "name": "Miên Dệt Nguyệt",
+      "kind": "unit",
+      "faction": "moon",
+      "rarity": "legend",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1600,
+      "defense": 1300,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "LEGEND",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/moon-dan.png",
+      "sha256": "2503c3d9fd821b0a6a7f361ea46e08e3068443a2cb70e75cad5e5d527656d96f",
+      "pixel_rgba_sha256": "41caf78a37db4b1708b81db6ea86e941e0d200c9f1d290ca5f55c0d375db6e74",
+      "bytes": 2333414,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.456958,
+        "solid_fraction_at_240": 0.50744,
+        "visible_fraction_at_16": 0.520495,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        45,
+        60,
+        1189,
+        1209
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        45,
+        60,
+        65,
+        45
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "moon-dan",
+      "name": "Nhạc Sư Tơ Bạc",
+      "kind": "unit",
+      "faction": "moon",
+      "rarity": "common",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1200,
+      "defense": 1200,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/moon-tho.png",
+      "sha256": "278cc5080af38b0ea820eeadc3e7b9b0cbef8d70ebe75d44d0ea76420a297dd9",
+      "pixel_rgba_sha256": "ebc03659e510939120007cb8067498306d72fc29a1d367cfa047113e2e049ad7",
+      "bytes": 1650271,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.590206,
+        "solid_fraction_at_240": 0.3445,
+        "visible_fraction_at_16": 0.355471,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        99,
+        35,
+        1134,
+        1192
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        99,
+        35,
+        120,
+        62
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "moon-tho",
+      "name": "Thỏ Se Chỉ",
+      "kind": "unit",
+      "faction": "moon",
+      "rarity": "common",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 750,
+      "defense": 1500,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/moon-hac.png",
+      "sha256": "2084fb177e92efdb83bbd56784252e2a09bf0f9fb5eb0400a49d877d99ec17fe",
+      "pixel_rgba_sha256": "41d38ef8b839ca0af20d36e0c69b7a6ef45f2161a1bad93a85ff6eb8609b4d53",
+      "bytes": 1197915,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.725263,
+        "solid_fraction_at_240": 0.249269,
+        "visible_fraction_at_16": 0.255929,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        68,
+        105,
+        1197,
+        1185
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        68,
+        105,
+        57,
+        69
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "moon-hac",
+      "name": "Hạc Giấy Đêm",
+      "kind": "unit",
+      "faction": "moon",
+      "rarity": "rare",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 950,
+      "defense": 850,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/moon-buom.png",
+      "sha256": "83bb6164da418325e68f1574ab7963c9b2393a5ca0e810db111b1a4abf993e95",
+      "pixel_rgba_sha256": "fbbfbbd977cafc5da2d49b46e2c7dfd0d12b98a6f38ca2cb1279f59f5c12afeb",
+      "bytes": 1744514,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.606885,
+        "solid_fraction_at_240": 0.360574,
+        "visible_fraction_at_16": 0.372515,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        56,
+        101,
+        1198,
+        1144
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        56,
+        101,
+        56,
+        110
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "moon-buom",
+      "name": "Ngài Tơ Tím",
+      "kind": "unit",
+      "faction": "moon",
+      "rarity": "common",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1050,
+      "defense": 1100,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/moon-an.png",
+      "sha256": "fb385b75d88e47f40a3f765de21aac1023ac8910e4a049d7757dcf148538ca95",
+      "pixel_rgba_sha256": "eb319a13c2890beb32a616c5c93a571a0d01e4901d241862baa06ea209f30b6c",
+      "bytes": 1642000,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.606827,
+        "solid_fraction_at_240": 0.363741,
+        "visible_fraction_at_16": 0.374752,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        130,
+        39,
+        1055,
+        1228
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        130,
+        39,
+        199,
+        26
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "moon-an",
+      "name": "Ẩn Sư Bán Diện",
+      "kind": "unit",
+      "faction": "moon",
+      "rarity": "common",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1450,
+      "defense": 900,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/moon-suot.png",
+      "sha256": "33de7e09d43e5fac95b4eb3e7543688edc4c7c07b0c89295f7c342697dc9fd47",
+      "pixel_rgba_sha256": "5f5820de5c8f668ff105dbf835cbf0de5358c38cf530111d7c62ece8ca3d54f6",
+      "bytes": 1907771,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.5556,
+        "solid_fraction_at_240": 0.416912,
+        "visible_fraction_at_16": 0.426632,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        31,
+        43,
+        1225,
+        1227
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        31,
+        43,
+        29,
+        27
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "moon-suot",
+      "name": "Suốt Tơ Hồng",
+      "kind": "spell",
+      "faction": "moon",
+      "rarity": "common",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/moon-guong.png",
+      "sha256": "926d406af0c4be7856717041dd9dea7ab64e16e98e36c08fb4519140962dd797",
+      "pixel_rgba_sha256": "8f6c92922e858da229c35cbbdf062319c5cd839994f0e367b037f52edeabcda7",
+      "bytes": 1484610,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.624926,
+        "solid_fraction_at_240": 0.361142,
+        "visible_fraction_at_16": 0.366342,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        118,
+        32,
+        1212,
+        1227
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        118,
+        32,
+        42,
+        27
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "moon-guong",
+      "name": "Gương Nguyệt",
+      "kind": "spell",
+      "faction": "moon",
+      "rarity": "rare",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/moon-so.png",
+      "sha256": "905ef8c0dfd8433fc05afd7761522a1cb9dfd06b50ec2912e07ed2c86ce8259d",
+      "pixel_rgba_sha256": "0548c10c4ef72b4de1edc02a8e7859103ed6a4d907dea503b9c44471b36dd143",
+      "bytes": 1978763,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.532933,
+        "solid_fraction_at_240": 0.411733,
+        "visible_fraction_at_16": 0.432965,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        32,
+        34,
+        1220,
+        1236
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        32,
+        34,
+        34,
+        18
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 3,
+      "dominant_fraction_at_128": 0.95882,
+      "origin": "image_gen",
+      "id": "moon-so",
+      "name": "Sổ Tơ",
+      "kind": "spell",
+      "faction": "moon",
+      "rarity": "common",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/moon-luoi.png",
+      "sha256": "3ee1db2dc5946091d49df72db09712b7984d6ad2293f2f9cd4295375c4aea0bf",
+      "pixel_rgba_sha256": "877eaf6685d86a854d0d86ac27818e2658251b4488997c3852b07869bf0e1cd3",
+      "bytes": 1746742,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.634836,
+        "solid_fraction_at_240": 0.286222,
+        "visible_fraction_at_16": 0.303948,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        40,
+        63,
+        1226,
+        1209
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        40,
+        63,
+        28,
+        45
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 2,
+      "dominant_fraction_at_128": 0.99423,
+      "origin": "image_gen",
+      "id": "moon-luoi",
+      "name": "Lưới Ngân Tuyến",
+      "kind": "trap",
+      "faction": "moon",
+      "rarity": "rare",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/trap.png",
+      "label_vi": "Bài Bẫy",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "trap"
+      }
+    },
+    {
+      "file": "art/moon-thuc.png",
+      "sha256": "ae81fb09e7c81b2f9277cfc896dcac0db5971f35a41bfdb1d4f628256ca27991",
+      "pixel_rgba_sha256": "cc13147e15cc5727bca5b90437314f385b62cad59f51fdcc3f855f58720da944",
+      "bytes": 1546980,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.542687,
+        "solid_fraction_at_240": 0.421874,
+        "visible_fraction_at_16": 0.431199,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        31,
+        38,
+        1236,
+        1193
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        31,
+        38,
+        18,
+        61
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "moon-thuc",
+      "name": "Nguyệt Thực",
+      "kind": "trap",
+      "faction": "moon",
+      "rarity": "rare",
+      "deck": "Dệt Trăng",
+      "background": "backgrounds/moon.png",
+      "review_frame": "frames/trap.png",
+      "label_vi": "Bài Bẫy",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "trap"
+      }
+    },
+    {
+      "file": "art/wild-loc.png",
+      "sha256": "9b12b1c08708aaea404892ae1c2d3e6e72a7ed07163f1fc6ec132802ac20b2f2",
+      "pixel_rgba_sha256": "d97dd473319abd1d9ce31a2abc22026bec62dbedbb3443804d9b19009eeb2da4",
+      "bytes": 1981538,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.5743,
+        "solid_fraction_at_240": 0.378045,
+        "visible_fraction_at_16": 0.393418,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        34,
+        19,
+        1239,
+        1236
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        34,
+        19,
+        15,
+        18
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "wild-loc",
+      "name": "Lộc Vương Vân Đỉnh",
+      "kind": "unit",
+      "faction": "wild",
+      "rarity": "legend",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1550,
+      "defense": 1250,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "LEGEND",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/wild-ly.png",
+      "sha256": "2c707fb1380b7ce527d7272f4775a9246e076a0991ae70455277cbe01e8226ed",
+      "pixel_rgba_sha256": "5abeb32dd945eea813b53ff5517beada30c794d12a5651ab64dda2401be50539",
+      "bytes": 1801549,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.575998,
+        "solid_fraction_at_240": 0.386704,
+        "visible_fraction_at_16": 0.398592,
+        "outer_edge_max": 5,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        89,
+        6,
+        1064,
+        1249
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        89,
+        6,
+        190,
+        5
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "approved_archive",
+      "id": "wild-ly",
+      "name": "Hồ Ly Chuông Ngọc",
+      "kind": "unit",
+      "faction": "wild",
+      "rarity": "rare",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1000,
+      "defense": 1050,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/wild-ho.png",
+      "sha256": "4b22fb9e9bd1edfed9a104d12440cf622738954f6c9e21b7687639dd1c546bca",
+      "pixel_rgba_sha256": "5bea444f804b11ee7fcb131512f2c28b0d127067eb759fa32a37f4700bb7ee4d",
+      "bytes": 1823510,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.568637,
+        "solid_fraction_at_240": 0.411754,
+        "visible_fraction_at_16": 0.418693,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        54,
+        55,
+        1197,
+        1213
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        54,
+        55,
+        57,
+        41
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "wild-ho",
+      "name": "Hổ Vân",
+      "kind": "unit",
+      "faction": "wild",
+      "rarity": "common",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1400,
+      "defense": 1000,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/wild-gau.png",
+      "sha256": "e714d4ceb36fe7e32e2ca7b09180f6694e49eaf28045bd342288705ba02c02a9",
+      "pixel_rgba_sha256": "5137f445854a2551c00e4cf5a514147ed51918ce1c67a0ea6bb97f01eb737a54",
+      "bytes": 2050411,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.4767,
+        "solid_fraction_at_240": 0.502,
+        "visible_fraction_at_16": 0.51005,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        71,
+        21,
+        1167,
+        1213
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        71,
+        21,
+        87,
+        41
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "wild-gau",
+      "name": "Gấu Lá Sen",
+      "kind": "unit",
+      "faction": "wild",
+      "rarity": "common",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 700,
+      "defense": 1600,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/wild-long.png",
+      "sha256": "a31d213129759227b54e2e26dcbbd5643f9ddb9a7b5e18948287638486a5737e",
+      "pixel_rgba_sha256": "afe56a712118f2f60f1653c129e403efc811efafc48dc81bcc4aa0b88a81b03c",
+      "bytes": 1995306,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.544442,
+        "solid_fraction_at_240": 0.405059,
+        "visible_fraction_at_16": 0.419946,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        80,
+        14,
+        1122,
+        1242
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        80,
+        14,
+        132,
+        12
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "wild-long",
+      "name": "Long Mộc",
+      "kind": "unit",
+      "faction": "wild",
+      "rarity": "common",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1500,
+      "defense": 850,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/wild-cong.png",
+      "sha256": "520ec468568e02a060d01b316073406cec3a522a78c1015ef16a2f7c14f954f6",
+      "pixel_rgba_sha256": "0425555df6f8413f8c4e84db7c466961e99523dc91c0c71124ec7a4a4502b6ea",
+      "bytes": 2264999,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.499172,
+        "solid_fraction_at_240": 0.447525,
+        "visible_fraction_at_16": 0.464937,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        37,
+        13,
+        1233,
+        1236
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        37,
+        13,
+        21,
+        18
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "wild-cong",
+      "name": "Công Lưu Ly",
+      "kind": "unit",
+      "faction": "wild",
+      "rarity": "rare",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1100,
+      "defense": 1200,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/wild-sao.png",
+      "sha256": "9724b88f4a9fd8b2881d0e3e5d83ebcbac55318846921c2ffb7a936c16190b01",
+      "pixel_rgba_sha256": "abb5fa9325fe22e714531fe242f2840c35f96bbe026f348c5c61dccab58aeab8",
+      "bytes": 1542194,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.63013,
+        "solid_fraction_at_240": 0.331813,
+        "visible_fraction_at_16": 0.343251,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        59,
+        71,
+        1179,
+        1208
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        59,
+        71,
+        75,
+        46
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 2,
+      "dominant_fraction_at_128": 0.85345,
+      "origin": "image_gen",
+      "id": "wild-sao",
+      "name": "Sáo Gọi Bầy",
+      "kind": "spell",
+      "faction": "wild",
+      "rarity": "common",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/wild-cay.png",
+      "sha256": "9ab6eaa4ef3e6bd9160107e33f4db69ef21ad4c7d588015555847295a2b1df88",
+      "pixel_rgba_sha256": "b11b7709838a9249b3ba5b360655564588bf287f5f50ec806b32982f9f08bd25",
+      "bytes": 2185451,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.504013,
+        "solid_fraction_at_240": 0.432349,
+        "visible_fraction_at_16": 0.454341,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        44,
+        29,
+        1211,
+        1236
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        44,
+        29,
+        43,
+        18
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "wild-cay",
+      "name": "Cội Mây",
+      "kind": "spell",
+      "faction": "wild",
+      "rarity": "rare",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/wild-sen.png",
+      "sha256": "51259a0cf6dbfd84270e6784f27f52a17533e0e694156acce0a75b018015a761",
+      "pixel_rgba_sha256": "be4b9ea7c8812941b051160876ce1fcb2fd5a582525053cf1fc876d428879d02",
+      "bytes": 2035832,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.463326,
+        "solid_fraction_at_240": 0.515365,
+        "visible_fraction_at_16": 0.523097,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        34,
+        69,
+        1229,
+        1175
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        34,
+        69,
+        25,
+        79
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "wild-sen",
+      "name": "Sen Mở Sương",
+      "kind": "spell",
+      "faction": "wild",
+      "rarity": "common",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/wild-gai.png",
+      "sha256": "612cdcab9ad54abe8e6c52d2b3ff71ba5dad6ffc1e836765b8c5997e286a349f",
+      "pixel_rgba_sha256": "2fdd567c77f08b0f6eb6fc3353b2eada3fa1087d45065efdc5516a3f3be0e44a",
+      "bytes": 1664516,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.612927,
+        "solid_fraction_at_240": 0.356904,
+        "visible_fraction_at_16": 0.366803,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        164,
+        43,
+        1140,
+        1200
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        164,
+        43,
+        114,
+        54
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 3,
+      "dominant_fraction_at_128": 0.98955,
+      "origin": "image_gen",
+      "id": "wild-gai",
+      "name": "Vòng Mây Gai",
+      "kind": "trap",
+      "faction": "wild",
+      "rarity": "rare",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/trap.png",
+      "label_vi": "Bài Bẫy",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "trap"
+      }
+    },
+    {
+      "file": "art/wild-mat.png",
+      "sha256": "809be382b2018ac36e5b9ec787aa82d5da9c11a3a0a27521e0826c363c30563f",
+      "pixel_rgba_sha256": "4dfc28a375fa143f2cbacc65dc073ff9ddb4c8b020a5f6b8a9ee3b30227c96dc",
+      "bytes": 1563508,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.630716,
+        "solid_fraction_at_240": 0.321691,
+        "visible_fraction_at_16": 0.331631,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        44,
+        61,
+        1222,
+        1210
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        44,
+        61,
+        32,
+        44
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 3,
+      "dominant_fraction_at_128": 0.96657,
+      "origin": "image_gen",
+      "id": "wild-mat",
+      "name": "Mắt Rừng",
+      "kind": "trap",
+      "faction": "wild",
+      "rarity": "common",
+      "deck": "Vân Lộc",
+      "background": "backgrounds/wild.png",
+      "review_frame": "frames/trap.png",
+      "label_vi": "Bài Bẫy",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "trap"
+      }
+    },
+    {
+      "file": "art/sun-kha.png",
+      "sha256": "7cab63d3a34a24f1bc826dbf50c8e07b1a31a96199c14f00c54d862260060ebb",
+      "pixel_rgba_sha256": "bba53d6c02604b380ebdb1a3aa204502c1defe39a5d6780483ee2c17e520eec3",
+      "bytes": 1799808,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.548428,
+        "solid_fraction_at_240": 0.422312,
+        "visible_fraction_at_16": 0.434382,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        25,
+        27,
+        1218,
+        1231
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        25,
+        27,
+        36,
+        23
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "sun-kha",
+      "name": "Kha Giữ Bình Minh",
+      "kind": "unit",
+      "faction": "sun",
+      "rarity": "legend",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1550,
+      "defense": 1400,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "LEGEND",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/sun-khien.png",
+      "sha256": "0997fa7f2d09223990a1e62a85c496221de5365f29767170c0c5c5b056458144",
+      "pixel_rgba_sha256": "372db83fb9553f67aa85417aee30a1498d4e0d3ea48fac87b0535f4c5212a7fc",
+      "bytes": 2030052,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.454217,
+        "solid_fraction_at_240": 0.529885,
+        "visible_fraction_at_16": 0.535511,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        90,
+        65,
+        1164,
+        1214
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        90,
+        65,
+        90,
+        40
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "sun-khien",
+      "name": "Vệ Binh Khiên Son",
+      "kind": "unit",
+      "faction": "sun",
+      "rarity": "common",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 800,
+      "defense": 1600,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/sun-thuong.png",
+      "sha256": "d68cfc0f8183cb0773c5f758ab750cb3ed34b1cd827bef429a2dc7f84911134e",
+      "pixel_rgba_sha256": "fd02e77cba8bb95460a2861e96e66a7c3941895d8262e136605aa9ee82890f64",
+      "bytes": 1413641,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.652942,
+        "solid_fraction_at_240": 0.31694,
+        "visible_fraction_at_16": 0.328549,
+        "outer_edge_max": 0,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        129,
+        40,
+        1151,
+        1210
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        129,
+        40,
+        103,
+        44
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "sun-thuong",
+      "name": "Kỵ Thương",
+      "kind": "unit",
+      "faction": "sun",
+      "rarity": "common",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1350,
+      "defense": 1000,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/sun-ung.png",
+      "sha256": "9bc4ed882b5b93b7d85353f82e968ce9c42890e89bb3fe2dce502a7e263f207e",
+      "pixel_rgba_sha256": "f917abb69018bee4382c86090c699686a21c747b57163c4249627c74e1fea2b0",
+      "bytes": 1797557,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.558785,
+        "solid_fraction_at_240": 0.404098,
+        "visible_fraction_at_16": 0.416719,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        34,
+        14,
+        1220,
+        1233
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        34,
+        14,
+        34,
+        21
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "sun-ung",
+      "name": "Ưng Lửa",
+      "kind": "unit",
+      "faction": "sun",
+      "rarity": "rare",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 950,
+      "defense": 800,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/sun-cung.png",
+      "sha256": "224438aff3762154932e167ccadd54ea5a430ee2b7741df699897609da1b8cd0",
+      "pixel_rgba_sha256": "9d7021842dcf590973e5e19367028c5205815c89747ada0a89d2775c2c40667f",
+      "bytes": 1501027,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.639283,
+        "solid_fraction_at_240": 0.301437,
+        "visible_fraction_at_16": 0.31852,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        40,
+        19,
+        1172,
+        1234
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        40,
+        19,
+        82,
+        20
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "sun-cung",
+      "name": "Cung Thủ Nắng",
+      "kind": "unit",
+      "faction": "sun",
+      "rarity": "common",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1250,
+      "defense": 1200,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/sun-bua.png",
+      "sha256": "29048739818865b12cc0793898777c58bfe6619a31bc7cec9897ff3a1628c6f2",
+      "pixel_rgba_sha256": "04c1cbc1043f09a4e03e25c34fcd1a2702e33bbd201f20ecc8a781f038cd0afe",
+      "bytes": 2005534,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.496281,
+        "solid_fraction_at_240": 0.485521,
+        "visible_fraction_at_16": 0.491889,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        88,
+        16,
+        1121,
+        1239
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        88,
+        16,
+        133,
+        15
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "sun-bua",
+      "name": "Lão Tướng Búa Đồng",
+      "kind": "unit",
+      "faction": "sun",
+      "rarity": "common",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1400,
+      "defense": 1350,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/sun-kiem.png",
+      "sha256": "75447a58c572b124d320015595820970e975494b5a5099a8a2827015d42d3d5f",
+      "pixel_rgba_sha256": "6e2a244e65e1419cbfc0035cd97ab5e163350ff4222c11e5358492ebed7cac44",
+      "bytes": 1090837,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.745838,
+        "solid_fraction_at_240": 0.22892,
+        "visible_fraction_at_16": 0.238221,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        100,
+        42,
+        1216,
+        1225
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        100,
+        42,
+        38,
+        29
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 2,
+      "dominant_fraction_at_128": 0.92047,
+      "origin": "image_gen",
+      "id": "sun-kiem",
+      "name": "Kiếm Ban Mai",
+      "kind": "spell",
+      "faction": "sun",
+      "rarity": "common",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/sun-thanh.png",
+      "sha256": "bd17dd9bfd0ba4a665c9f57f05c9d34f8988fb4d80baa967fb3666b1ccac205f",
+      "pixel_rgba_sha256": "d94d617639635fd60af393a2ed94826e440b6ea0f55ea0d1aadaa292fac19cca",
+      "bytes": 1986152,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.468844,
+        "solid_fraction_at_240": 0.510601,
+        "visible_fraction_at_16": 0.517326,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        24,
+        62,
+        1226,
+        1205
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        24,
+        62,
+        28,
+        49
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "sun-thanh",
+      "name": "Lũy Mặt Trời",
+      "kind": "spell",
+      "faction": "sun",
+      "rarity": "rare",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/sun-co.png",
+      "sha256": "2f4e88f49c1a9cd8a6e3c47f06ab1e911bc69849d8d6c2f7d235d73d62df5160",
+      "pixel_rgba_sha256": "e6b4d76615caf7faa9116b848642d838da230c26d4c862a279788cf2ef773c71",
+      "bytes": 1435421,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.627484,
+        "solid_fraction_at_240": 0.340206,
+        "visible_fraction_at_16": 0.350992,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        26,
+        40,
+        1236,
+        1224
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        26,
+        40,
+        18,
+        30
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 2,
+      "dominant_fraction_at_128": 0.83618,
+      "origin": "image_gen",
+      "id": "sun-co",
+      "name": "Cờ Hiệu Phá Vây",
+      "kind": "spell",
+      "faction": "sun",
+      "rarity": "common",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/sun-vom.png",
+      "sha256": "26bafe5e58a4f92c3c1b7136e987b502331e5ca753b05c12b26fa9b461967424",
+      "pixel_rgba_sha256": "d36cfbf73c974fd39a0f9eb231445f5458ae5617491c1bb8d54af39698cbad99",
+      "bytes": 1915089,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.529775,
+        "solid_fraction_at_240": 0.400994,
+        "visible_fraction_at_16": 0.421948,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        30,
+        45,
+        1225,
+        1172
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        30,
+        45,
+        29,
+        82
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 11,
+      "dominant_fraction_at_128": 0.95693,
+      "origin": "image_gen",
+      "id": "sun-vom",
+      "name": "Vòm Lửa",
+      "kind": "trap",
+      "faction": "sun",
+      "rarity": "common",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/trap.png",
+      "label_vi": "Bài Bẫy",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "trap"
+      }
+    },
+    {
+      "file": "art/sun-su.png",
+      "sha256": "47415c433b0d2239c1478c9a6690afd6119cfc791bfd822448e3d4ae1bbe5e07",
+      "pixel_rgba_sha256": "67861049c684becf61678db7cdfa9003b238230d548ba546bcf137e3281b51fe",
+      "bytes": 2057277,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.495725,
+        "solid_fraction_at_240": 0.480072,
+        "visible_fraction_at_16": 0.489132,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        44,
+        48,
+        1220,
+        1207
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        44,
+        48,
+        34,
+        47
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 3,
+      "dominant_fraction_at_128": 0.99717,
+      "origin": "image_gen",
+      "id": "sun-su",
+      "name": "Khiên Sư Tử",
+      "kind": "trap",
+      "faction": "sun",
+      "rarity": "rare",
+      "deck": "Nhật Vệ",
+      "background": "backgrounds/sun.png",
+      "review_frame": "frames/trap.png",
+      "label_vi": "Bài Bẫy",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "trap"
+      }
+    },
+    {
+      "file": "art/gear-khoi.png",
+      "sha256": "a6d7b2e165a2b47aa053c7b65ef62c3f02ddd0b7349cc4a26f99d41c2cc0542c",
+      "pixel_rgba_sha256": "37899615a24e7fc0e4970ad1b3eeeae66330307243d528be75be22def1407112",
+      "bytes": 2437085,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.36346,
+        "solid_fraction_at_240": 0.613211,
+        "visible_fraction_at_16": 0.622761,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        15,
+        26,
+        1245,
+        1230
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        15,
+        26,
+        9,
+        24
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "gear-khoi",
+      "name": "Hải Khôi Số Chín",
+      "kind": "unit",
+      "faction": "gear",
+      "rarity": "legend",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1450,
+      "defense": 1400,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "LEGEND",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/gear-rua.png",
+      "sha256": "6c8046f58e32d598d095384fb5c7f46dbf2de53f581222e3d9aba12e04fe972a",
+      "pixel_rgba_sha256": "d1285c41c14a1ff82eae37b9e3971d25fe6d46a96fcb07b0bc2502fd94223673",
+      "bytes": 1818309,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.467616,
+        "solid_fraction_at_240": 0.419605,
+        "visible_fraction_at_16": 0.426211,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        73,
+        67,
+        1232,
+        1205
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        73,
+        67,
+        22,
+        49
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "gear-rua",
+      "name": "Quy Máy",
+      "kind": "unit",
+      "faction": "gear",
+      "rarity": "common",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 900,
+      "defense": 1500,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/gear-duoi.png",
+      "sha256": "fef5e71714d3cfc37474631181bc1d6daf4c55c2299770643e7d99e8c153bbcb",
+      "pixel_rgba_sha256": "ef82c56e062ba3e3069115de0dffb73aa592a016d03646703fe478e7ecc18aa7",
+      "bytes": 1426723,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.650669,
+        "solid_fraction_at_240": 0.328523,
+        "visible_fraction_at_16": 0.335579,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        28,
+        86,
+        1227,
+        1160
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        28,
+        86,
+        27,
+        94
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "gear-duoi",
+      "name": "Đuối Phản Lực",
+      "kind": "unit",
+      "faction": "gear",
+      "rarity": "rare",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1050,
+      "defense": 900,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/gear-tho.png",
+      "sha256": "d69965ee8483f1bb5254f7c60713d62b1355650968b1249b0b12f4d16213b0c7",
+      "pixel_rgba_sha256": "7158cf2ecb07ebe0417820e463e157796ffaae0ea3b56c944c39f636293dff3c",
+      "bytes": 2089085,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.497837,
+        "solid_fraction_at_240": 0.475345,
+        "visible_fraction_at_16": 0.485537,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        36,
+        9,
+        1085,
+        1232
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        36,
+        9,
+        169,
+        22
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "gear-tho",
+      "name": "Thợ Máy San Hô",
+      "kind": "unit",
+      "faction": "gear",
+      "rarity": "common",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1050,
+      "defense": 1000,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/gear-cang.png",
+      "sha256": "d8d2eb992bb842133548ca5258ca3855adfee464e790417aaef9d58d1059e983",
+      "pixel_rgba_sha256": "20274c04992abd4cca0904de643707e84f9ef76aa0e56f0c1f252caea0b715eb",
+      "bytes": 2141747,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.45292,
+        "solid_fraction_at_240": 0.513958,
+        "visible_fraction_at_16": 0.523375,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        20,
+        57,
+        1238,
+        1208
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        20,
+        57,
+        16,
+        46
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "gear-cang",
+      "name": "Càng Kẹp Đồng",
+      "kind": "unit",
+      "faction": "gear",
+      "rarity": "common",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1350,
+      "defense": 950,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/gear-den.png",
+      "sha256": "217dc6d24c49986be4325dcabf71da27fec0c1aa0ce01d458701fec5bf6763ba",
+      "pixel_rgba_sha256": "86caac09a6dd700f45e0a9af989b3b3c8db67415502b946ba2090bc8e2570f7c",
+      "bytes": 1514172,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.587336,
+        "solid_fraction_at_240": 0.390595,
+        "visible_fraction_at_16": 0.398736,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        55,
+        96,
+        1211,
+        1181
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        55,
+        96,
+        43,
+        73
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "gear-den",
+      "name": "Máy Soi Đáy",
+      "kind": "unit",
+      "faction": "gear",
+      "rarity": "common",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/ornate.png",
+      "atk": 1350,
+      "defense": 1250,
+      "label_vi": "ATK / DEF",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "unit"
+      }
+    },
+    {
+      "file": "art/gear-loi.png",
+      "sha256": "d08a51868aa285f22a3a0b30dd4bfb08f777acdf497f9b5bb62f56370f65b80d",
+      "pixel_rgba_sha256": "975bf32076c5f0d7139d9205da05244d02e68b6af3f2c7ae17c853bcf79791d3",
+      "bytes": 1716687,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.558438,
+        "solid_fraction_at_240": 0.426582,
+        "visible_fraction_at_16": 0.432208,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        55,
+        89,
+        1206,
+        1181
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        55,
+        89,
+        48,
+        73
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "gear-loi",
+      "name": "Lõi Tăng Áp",
+      "kind": "spell",
+      "faction": "gear",
+      "rarity": "common",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/gear-xuong.png",
+      "sha256": "95110c02adc364efe388c287074632fdce1a3e495b7f2d088cb0f0bebd75d7b9",
+      "pixel_rgba_sha256": "69d54c52ee8d54e310f3aec9e16cd76e00c06786b71c1f1437f95124d112bb99",
+      "bytes": 1965376,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.506245,
+        "solid_fraction_at_240": 0.468718,
+        "visible_fraction_at_16": 0.478272,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        57,
+        68,
+        1193,
+        1205
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        57,
+        68,
+        61,
+        49
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 1,
+      "dominant_fraction_at_128": 1.0,
+      "origin": "image_gen",
+      "id": "gear-xuong",
+      "name": "Xưởng Nổi",
+      "kind": "spell",
+      "faction": "gear",
+      "rarity": "rare",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/gear-siet.png",
+      "sha256": "9ae68af6fb7e28c71fe19ffd5a0d882651143384bd6ac8d1508eb3a336652817",
+      "pixel_rgba_sha256": "b4933e44007692764871eefe408256e6aa17762c65ce6d90af6e449bad4dbc73",
+      "bytes": 1474787,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.634821,
+        "solid_fraction_at_240": 0.344421,
+        "visible_fraction_at_16": 0.352122,
+        "outer_edge_max": 0,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        47,
+        72,
+        1204,
+        1215
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        47,
+        72,
+        50,
+        39
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 3,
+      "dominant_fraction_at_128": 0.92496,
+      "origin": "image_gen",
+      "id": "gear-siet",
+      "name": "Siết Khớp",
+      "kind": "spell",
+      "faction": "gear",
+      "rarity": "common",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/spell.png",
+      "label_vi": "Bài Phép",
+      "preview_only": {
+        "badge": "COMMON",
+        "stars": null,
+        "ui_type_mark": "spell"
+      }
+    },
+    {
+      "file": "art/gear-neo.png",
+      "sha256": "9d80a2704c865b169cc34c5ef337bf5635e3cf8fa24999268220747720041aca",
+      "pixel_rgba_sha256": "5b188fb95b53522d20c4c00dbb2118f79200fe3d73c127883c7fa1f3b58049c9",
+      "bytes": 2263215,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.456221,
+        "solid_fraction_at_240": 0.493791,
+        "visible_fraction_at_16": 0.509683,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        36,
+        38,
+        1236,
+        1224
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        36,
+        38,
+        18,
+        30
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 12,
+      "dominant_fraction_at_128": 0.9798,
+      "origin": "image_gen",
+      "id": "gear-neo",
+      "name": "Xoáy Neo",
+      "kind": "trap",
+      "faction": "gear",
+      "rarity": "rare",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/trap.png",
+      "label_vi": "Bài Bẫy",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "trap"
+      }
+    },
+    {
+      "file": "art/gear-xich.png",
+      "sha256": "8b1efe0ecf2c89549cc51c284e5eec35e4c8e813246403d02c31c526dcb4f691",
+      "pixel_rgba_sha256": "dfa72885e2dd427a14e7b58f90a908a9801dd06c4add3a5615915c2bb57d2d2b",
+      "bytes": 2075289,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.472449,
+        "solid_fraction_at_240": 0.505613,
+        "visible_fraction_at_16": 0.514141,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        22,
+        17,
+        1242,
+        1244
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        22,
+        17,
+        12,
+        10
+      ],
+      "safe_edge": true,
+      "native_1254_or_more": true,
+      "components_over_256px": 6,
+      "dominant_fraction_at_128": 0.98304,
+      "origin": "image_gen",
+      "id": "gear-xich",
+      "name": "Xích Quá Tải",
+      "kind": "trap",
+      "faction": "gear",
+      "rarity": "rare",
+      "deck": "Hải Cơ",
+      "background": "backgrounds/gear.png",
+      "review_frame": "frames/trap.png",
+      "label_vi": "Bài Bẫy",
+      "preview_only": {
+        "badge": "RARE",
+        "stars": null,
+        "ui_type_mark": "trap"
+      }
+    }
+  ],
+  "backgrounds": [
+    {
+      "file": "backgrounds/gear.png",
+      "sha256": "69bed25a9ef66c1ded85ba2a016e3c02f53b6eb65025229c4b5b9d7fdbf00e69",
+      "pixel_rgba_sha256": "c30ee35b05f29cc6001dc38b1f8698e2d9f6a450781966001f7a0ec7e635be5c",
+      "bytes": 1249563,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGB",
+      "decoded": true,
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "zero_fraction": 0.0,
+        "solid_fraction_at_240": 1.0,
+        "visible_fraction_at_16": 1.0,
+        "outer_edge_max": 255,
+        "outer_pixels_at_16": 5012
+      },
+      "origin": "image_gen"
+    },
+    {
+      "file": "backgrounds/moon.png",
+      "sha256": "1db6192444874fa48e60d5281866b13119b067ce29070e5942a54942ac13edf1",
+      "pixel_rgba_sha256": "dfc742275d12fac68b95df086026b3481d5ecd1bc7c969e334d06b0f3f7dd1e6",
+      "bytes": 509549,
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "zero_fraction": 0.0,
+        "solid_fraction_at_240": 1.0,
+        "visible_fraction_at_16": 1.0,
+        "outer_edge_max": 255,
+        "outer_pixels_at_16": 4092
+      },
+      "origin": "approved_archive"
+    },
+    {
+      "file": "backgrounds/sun.png",
+      "sha256": "400144346dc61ba0a6022769e8e8af9cb7ce160c792616fbd02173d1e71b2e98",
+      "pixel_rgba_sha256": "1bab88e7cf1d74ad03243176e5b41c2837cfceff8f6e219cdcc56ab8a0c295be",
+      "bytes": 1245262,
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGB",
+      "decoded": true,
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "zero_fraction": 0.0,
+        "solid_fraction_at_240": 1.0,
+        "visible_fraction_at_16": 1.0,
+        "outer_edge_max": 255,
+        "outer_pixels_at_16": 5012
+      },
+      "origin": "image_gen"
+    },
+    {
+      "file": "backgrounds/wild.png",
+      "sha256": "dc4f37f30c8011ff790ab4edcf1621f2764df422ce67459f865f5d119eeaa072",
+      "pixel_rgba_sha256": "fee366907d9a6123e56521d88d34a676dfa209cee186076b4ad0f8580ceb17f7",
+      "bytes": 514859,
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "zero_fraction": 0.0,
+        "solid_fraction_at_240": 1.0,
+        "visible_fraction_at_16": 1.0,
+        "outer_edge_max": 255,
+        "outer_pixels_at_16": 4092
+      },
+      "origin": "approved_archive"
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/ornate.png",
+      "sha256": "51e893828097d0d920135701a75823dfb9c6eb36e8de0ae8fea28d8314644720",
+      "pixel_rgba_sha256": "675c428fa9fbbf57e16ad2d333a7ac7a620e8dbe238fc0024b8b82a2068b12c9",
+      "bytes": 1204659,
+      "width": 1060,
+      "height": 1484,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.58306,
+        "solid_fraction_at_240": 0.35967,
+        "visible_fraction_at_16": 0.36939,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        47,
+        33,
+        1014,
+        1423
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        47,
+        33,
+        46,
+        61
+      ],
+      "safe_edge": true,
+      "clear_center": true,
+      "origin": "approved_archive"
+    },
+    {
+      "file": "frames/spell.png",
+      "sha256": "d7ec9b81b13dfd5a6c77952d7e61d2455c1c6cf449bf8146e3519ab4232c9747",
+      "pixel_rgba_sha256": "8d27eb61c4df6466c27d0783eb852af4c2a622aa359495d27b372d1f0fc5e2f2",
+      "bytes": 916218,
+      "width": 1060,
+      "height": 1484,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.593838,
+        "solid_fraction_at_240": 0.373386,
+        "visible_fraction_at_16": 0.384569,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        43,
+        31,
+        1018,
+        1429
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        43,
+        31,
+        42,
+        55
+      ],
+      "safe_edge": true,
+      "clear_center": true,
+      "origin": "image_gen"
+    },
+    {
+      "file": "frames/trap.png",
+      "sha256": "35c5589f5172ffae5aefb6c4aba26a7dc58c4df2fe5c5eb0d0581623f29f7202",
+      "pixel_rgba_sha256": "7a670e8ef882b6ab0fd601494664028de16dc0fd6a36353b93a7733cf2bfb92f",
+      "bytes": 1083401,
+      "width": 1060,
+      "height": 1484,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.594775,
+        "solid_fraction_at_240": 0.374095,
+        "visible_fraction_at_16": 0.383403,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        44,
+        31,
+        1018,
+        1427
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        44,
+        31,
+        42,
+        57
+      ],
+      "safe_edge": true,
+      "clear_center": true,
+      "origin": "image_gen"
+    },
+    {
+      "file": "frames/vip.png",
+      "sha256": "edf5c018fa2e64b1236ead5f9465cb812cfa206631f817d3c8ff677aad7bc526",
+      "pixel_rgba_sha256": "fba424150fba284f679404806d227499bf3bcfd32034bca59f26d8046e440ba7",
+      "bytes": 1011755,
+      "width": 1042,
+      "height": 1510,
+      "format": "PNG",
+      "mode": "RGBA",
+      "decoded": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero_fraction": 0.564073,
+        "solid_fraction_at_240": 0.389741,
+        "visible_fraction_at_16": 0.400275,
+        "outer_edge_max": 1,
+        "outer_pixels_at_16": 0
+      },
+      "bounds_at_alpha_16": [
+        32,
+        16,
+        1010,
+        1461
+      ],
+      "edge_margins_at_alpha_16_ltrb": [
+        32,
+        16,
+        32,
+        49
+      ],
+      "safe_edge": true,
+      "clear_center": true,
+      "origin": "image_gen"
+    }
+  ],
+  "review_only": [
+    {
+      "file": "qa/moon.png",
+      "sha256": "1b4e11b0b32c31a3b2ae99a03115b480b107ca87e32208e2e46df543575042a6",
+      "pixel_rgba_sha256": "109de24f11530383336562c3cc1a395ca07785627c8abf93e1961ab49fe61d18",
+      "bytes": 1830238,
+      "width": 1440,
+      "height": 1740,
+      "format": "PNG",
+      "mode": "RGB",
+      "decoded": true
+    },
+    {
+      "file": "qa/wild.png",
+      "sha256": "4d484c9cb8b71360e90e66e6874b56723ea45aadbe2cf5bb8611ef5cbb589451",
+      "pixel_rgba_sha256": "5649c61b4805afe5c6cec400aa71f269d828a25fddac221b4215cbd471a0438e",
+      "bytes": 1858547,
+      "width": 1440,
+      "height": 1740,
+      "format": "PNG",
+      "mode": "RGB",
+      "decoded": true
+    },
+    {
+      "file": "qa/sun.png",
+      "sha256": "aa2840e55b61e7a4b989919c0bb47961614ca68c38bd004e46f7132264ea618b",
+      "pixel_rgba_sha256": "574c9fc5dec804dbc4dd6dc63d63f0d2ca1e2b4f4ae169db59aa438718724628",
+      "bytes": 1750367,
+      "width": 1440,
+      "height": 1740,
+      "format": "PNG",
+      "mode": "RGB",
+      "decoded": true
+    },
+    {
+      "file": "qa/gear.png",
+      "sha256": "3f51c6280795095870d9ac96e24df464f074e3bfa627d314e8f3e2ee31f017a1",
+      "pixel_rgba_sha256": "06db04b3c86616104f9e0432f7d8f97663ae2ca583d8f6d8930c389a3b642152",
+      "bytes": 1883821,
+      "width": 1440,
+      "height": 1740,
+      "format": "PNG",
+      "mode": "RGB",
+      "decoded": true
+    },
+    {
+      "file": "qa/phone.png",
+      "sha256": "e6a54760329c4a6e914c5666a1ac8a2ab9e2e0b0353f5d78875940aa704110a8",
+      "pixel_rgba_sha256": "8c039a300d3e9599f65c2fd4089d40b6b3845cf08d128ee6e750946e9103a7ef",
+      "bytes": 931759,
+      "width": 930,
+      "height": 1986,
+      "format": "PNG",
+      "mode": "RGB",
+      "decoded": true
+    },
+    {
+      "file": "qa/alpha.png",
+      "sha256": "c00083635b754579be7942fe40685ec13840191e56880a7e606d8e3a254d9f4d",
+      "pixel_rgba_sha256": "5964d58327baae4c0831594b31bff4a2cb5a36789dc7bb515d7ca1001457f307",
+      "bytes": 3653265,
+      "width": 1200,
+      "height": 3491,
+      "format": "PNG",
+      "mode": "RGB",
+      "decoded": true
+    }
+  ],
+  "qa": {
+    "png_decoded": true,
+    "unique_pixel_and_file_sha256": true,
+    "outer_threshold_alpha": 16,
+    "every_art_margin_above_zero": true,
+    "independent_layers": true,
+    "unmodified_approved_fox": true,
+    "full_resolution_originals": true,
+    "rendered_hand_sizes_px": [
+      58,
+      74
+    ],
+    "frame_positions_vi": "Khung quái đồng, phép xanh lục, bẫy tím. Nền 892 × 890 tại (84,261); tranh trong ô 814 × 814, tâm (530,700); chỉ quái có ATK/DEF, phép/bẫy một nhãn. Cắt khung 982 × 1404 từ (39,28) chỉ trên ảnh xem thử.",
+    "simulation_vi": "Bản thử 2D ngoại tuyến, chưa thử trên thiết bị vật lý hay trong gameplay. Tên và chỉ số chỉ vẽ trên bản so sánh. Không gán cấp sao hoặc sửa rarity. Không dựng model, không giả lập 3D bằng ảnh 2D.",
+    "review_notes_vi": "Đủ 44 ID. Giữ nguyên 13 PNG đầu, bốn nền và ba khung của L03. Vân Lộc có thêm Lộc Vương, Gấu Lá Sen và Mắt Rừng. Hải Cơ có đủ năm phép và bẫy. Khung VIP là tệp rời 1042 × 1510 px, không tự áp dụng cho lá nào. Bản thử vẫn dùng độ hiếm trong dữ liệu. Năm huy hiệu thử nghiệm đóng gói riêng."
+  }
+}

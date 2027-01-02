@@ -1,0 +1,13 @@
+{
+  "artwork_status": "SR visual style approved; final tab has a straight left edge flush with card; N/R/SSR/UR pending. No rarity mapping changed.",
+  "sr_original": {
+    "file": "sr-original.png",
+    "sha256": "e7c4cc06d2fe3ad7de6597f2ae4925023c76c371c3eeb514b22445a8f993bbb0",
+    "dimensions": [
+      1881,
+      836
+    ],
+    "mode": "RGBA",
+    "origin": "ImageGen"
+  }
+}
