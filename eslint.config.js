@@ -5,7 +5,7 @@ import ts from 'typescript-eslint'
 import globals from 'globals'
 
 export default [
-  { ignores: ['dist', 'coverage', 'test-results', 'playwright-report', 'node_modules'] },
+  { ignores: ['dist', 'coverage', 'test-results', 'playwright-report', 'node_modules', '.cache/**'] },
   js.configs.recommended,
   ...ts.configs.recommended,
   {

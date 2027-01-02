@@ -1,0 +1,36 @@
+{
+  "source": "ImageGen",
+  "references": [
+    "frames/ornate.png",
+    "frames/vip.png"
+  ],
+  "retained_original_vip_sha256": "edf5c018fa2e64b1236ead5f9465cb812cfa206631f817d3c8ff677aad7bc526",
+  "images": [
+    {
+      "role": "vip",
+      "source": "frames/vip-plum.png",
+      "sha256": "153379c772705292e3feba51d35cd623821d6d58c930176914cc97ccde7c0b2d",
+      "dimensions": [
+        1060,
+        1484
+      ],
+      "mode": "RGBA",
+      "crop": "978x1414+41+17",
+      "runtime": "public/art/layers/vip.webp",
+      "description": "Blank obsidian and plum enamel with gold ginkgo corners. Transparent aperture and exterior."
+    },
+    {
+      "role": "energy",
+      "source": "icons/energy.png",
+      "sha256": "1f5c067235d05907aaab6a5fec1f698497481e9572db41198c46d2e3a42ff064",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "crop": "1144x1144+46+56",
+      "runtime": "public/art/layers/energy.webp",
+      "description": "Circular lightning icon. Monster preview only. No star or badge association."
+    }
+  ]
+}

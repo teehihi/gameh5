@@ -4,7 +4,7 @@ Approved artwork style, L08 checkpoint, Jan 2, 2027. 44 distinct 1254×1254 RGBA
 
 - `art/`: 44 card-ID PNGs: 24 monsters, 12 spells, 8 traps.
 - `backgrounds/`: four independent deck backgrounds.
-- `frames/`: ornate monster, spell, trap and VIP frames.
+- `frames/` holds the normal, spell and trap frames. The original L08 `vip.png` is retained with the new blank `vip-plum.png` and the separate `icons/energy.png` token. Their hashes and crops are in `finishes.json`.
 - `tags/` holds the new transparent badges, the original SR design and a manifest with the source hashes and WebP crops. Five visual options have no assigned gameplay rarity.
 - `manifest.json`: exact L08 source card IDs, hashes, dimensions and alpha information; historical QA preview references are not runtime dependencies.
 

@@ -53,6 +53,9 @@ for (const name of names) {
       args.push(
         '(',
         input(c),
+        // Reset gravity for every cell, including the second cell in a row.
+        '-gravity',
+        'NorthWest',
         '-crop',
         right - x + 'x' + (bottom - y) + '+' + x + '+' + y,
         '+repage',
@@ -77,6 +80,7 @@ for (const name of names) {
   }
   const file = join(destination, name + '.webp')
   execFileSync('magick', [
+    '-respect-parentheses',
     ...args,
     '-append',
     '-strip',
@@ -86,5 +90,39 @@ for (const name of names) {
     'webp:method=6',
     file,
   ])
+  // Re-read every alpha footprint. A valid unique WebP can still be missing
+  // a paw, wing, or ribbon if crop coordinates inherited the previous gravity.
+  const alpha = execFileSync('magick', [file, '-alpha', 'extract', '-depth', '8', 'gray:-'], {
+    maxBuffer: 16 * 1024 * 1024,
+  })
+  const stride = side * factions.length
+  for (const c of sheet) {
+    const [x, y, r, b] = entries.get(c.id)!.bounds_at_alpha_16
+    const scale = Math.round(side * 0.926) / Math.max(r - x, b - y)
+    let minX = side,
+      maxX = 0,
+      minY = side,
+      maxY = 0
+    const start = c.art.row * side * stride + c.art.column * side
+    for (let j = 0; j < side; j++) {
+      for (let i = 0; i < side; i++) {
+        if (alpha[start + j * stride + i] < 16) continue
+        minX = Math.min(i, minX)
+        maxX = Math.max(i + 1, maxX)
+        minY = Math.min(j, minY)
+        maxY = Math.max(j + 1, maxY)
+      }
+    }
+    if (
+      Math.max(
+        Math.abs(maxX - minX - (r - x) * scale),
+        Math.abs(maxY - minY - (b - y) * scale),
+        Math.abs(minX + maxX - side),
+        Math.abs(minY + maxY - side),
+      ) > 4
+    ) {
+      throw new Error('Incorrect alpha bounds ' + c.id + ' ' + [minX, minY, maxX, maxY])
+    }
+  }
   console.log(name, side * factions.length + ' × ' + side * rows, statSync(file).size, 'bytes')
 }

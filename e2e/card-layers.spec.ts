@@ -28,6 +28,14 @@ test('L08 keeps alpha layers separate and badges flush on all card types', async
         const face = node.getBoundingClientRect()
         const label = node.querySelector('.tile-name')!
         const mark = tag.getBoundingClientRect()
+        const layer = node.querySelector('.art')!.getBoundingClientRect()
+        const subject = node.querySelector('.art i')!.getBoundingClientRect()
+        if (
+          Math.abs(subject.y + subject.height / 2 - (layer.y + layer.height / 2)) > 0.25 ||
+          Math.abs(subject.x + subject.width / 2 - (layer.x + layer.width / 2)) > 0.25 ||
+          subject.height * 0.926 > layer.height + 0.25
+        )
+          throw new Error('Clipped illustration ' + label.textContent)
         for (const layer of [
           tag,
           node.querySelector('.tile-frame')!,
@@ -84,6 +92,67 @@ test('L08 keeps alpha layers separate and badges flush on all card types', async
         })
         if (tag === 'SR' && height === 375)
           await page.screenshot({ path: root + '/hand.png', animations: 'disabled' })
+      }
+      await page.setViewportSize({ width: 844, height: 390 })
+    }
+  }
+})
+
+test('VIP and energy are independent, centered and reserved for units', async ({ page }, info) => {
+  test.setTimeout(120000)
+  await page.addInitScript(() => {
+    Math.random = () => 178 / 4294967296
+  })
+  for (const frame of ['normal', 'vip']) {
+    await page.goto('./?preview=card&tag=SR&frame=' + frame + '&energy=5')
+    await press(button(page, 'Bộ sưu tập'))
+    await expect(page.locator('.card-grid .energy-rail')).toHaveCount(24)
+    await expect(page.locator('.card-grid .energy-rail i')).toHaveCount(120)
+    await expect(page.locator('.card-grid [data-frame="vip"]')).toHaveCount(frame === 'vip' ? 24 : 0)
+    await expect(page.locator('.tile:is(.spell,.trap) :is(.energy-rail,.stats)')).toHaveCount(0)
+    const card = page.locator('.card-grid .tile.unit').first()
+    const center = await card.evaluate((el) => {
+      const tile = el.getBoundingClientRect()
+      const bolt = el.querySelector('.energy-rail i:last-child')!.getBoundingClientRect()
+      return {
+        x: (bolt.right - tile.left) / tile.width,
+        y: (bolt.y + bolt.height / 2 - tile.top) / tile.height,
+        ratio: bolt.width / bolt.height,
+      }
+    })
+    expect(center.x).toBeCloseTo(0.946, 2)
+    expect(center.y).toBeCloseTo(frame === 'vip' ? 0.1474 : 0.1405, 2)
+    expect(center.ratio).toBeCloseTo(1, 1)
+    const root = process.env.CAPTURE_DIR
+    if (root && info.project.use.hasTouch) {
+      await page.evaluate(() => document.fonts.ready)
+      for (const [id, name] of [
+        ['fox', 'Hồ Ly Chuông Ngọc'],
+        ['spell', 'Sáo Gọi Bầy'],
+        ['trap', 'Mắt Rừng'],
+      ]) {
+        if (frame === 'normal' && id !== 'fox') continue
+        await press(button(page, name))
+        await page
+          .locator('.large-wrap .tile')
+          .screenshot({ path: root + '/' + frame + '-' + id + '.png', animations: 'disabled' })
+        await press(button(page, 'Đóng'))
+      }
+      await press(button(page, 'Đấu trường'))
+      await press(button(page, 'Vào trận'))
+      const hand = page.locator('.hand-card .tile.unit').first()
+      await expect(hand).toBeVisible()
+      for (const height of [375, 479]) {
+        await page.setViewportSize({ width: height === 375 ? 812 : 1024, height })
+        await expect
+          .poll(async () => Math.round((await hand.boundingBox())!.width))
+          .toBe(height === 375 ? 58 : 74)
+        await hand.screenshot({
+          path: root + '/' + frame + '-hand-' + height + '.png',
+          animations: 'disabled',
+        })
+        if (height === 375)
+          await page.screenshot({ path: root + '/' + frame + '-phone.png', animations: 'disabled' })
       }
       await page.setViewportSize({ width: 844, height: 390 })
     }

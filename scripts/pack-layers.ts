@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
+import finishes from '../assets/card-art-source/finishes.json' with { type: 'json' }
 import tags from '../assets/card-art-source/tags/manifest.json' with { type: 'json' }
 import { factions } from '../src/engine/catalog'
 
@@ -37,3 +38,6 @@ webp('trap', 'frames/trap.png', '512x736!', '974x1398+43+30')
 
 for (const tag of tags.styles)
   webp('tag-' + tag.text.toLowerCase(), 'tags/' + tag.file, '240x96!', tag.runtime_crop)
+
+for (const layer of finishes.images)
+  webp(layer.role, layer.source, layer.role === 'energy' ? '96x96!' : '512x736!', layer.crop)

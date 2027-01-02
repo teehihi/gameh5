@@ -34,6 +34,13 @@
   inset: 16.3% 3.7% 19.9%;
   overflow: hidden;
 }
+/* Atlas cells have their own transparent bleed. Never apply portrait
+   focus or overscan in a card's almost-square aperture. */
+.tile .art > i {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
 .tile-frame,
 .tile-label {
   inset: 0;
@@ -43,6 +50,34 @@
 }
 .tile.unit .tile-frame {
   background-image: url('/art/layers/unit.webp');
+}
+.tile.unit[data-frame='vip'] .tile-frame {
+  background-image: url('/art/layers/vip.webp');
+}
+.tile.unit[data-frame='vip'] .tile-paint {
+  inset: 17.25% 4% 20%;
+}
+.tile[data-frame='vip'] .type-badge {
+  background: #221225;
+}
+.energy-rail {
+  position: absolute;
+  top: 14.05%;
+  right: 5.4%;
+  height: 3.55%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65cqw;
+}
+.tile[data-frame='vip'] .energy-rail {
+  top: 14.74%;
+}
+.energy-rail > i {
+  width: 4.95cqw;
+  height: 4.95cqw;
+  background: url('/art/layers/energy.webp') center / 100% 100% no-repeat;
 }
 .tile.spell .tile-frame {
   background-image: url('/art/layers/spell.webp');

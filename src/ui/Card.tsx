@@ -4,7 +4,7 @@ import { catalog, schools, type Card } from '../engine/catalog'
 import { cardType, condition, effectText, rarityText } from '../engine/text'
 import { cardOrigin } from '../engine/realms'
 import { Art, Mark, Modal } from './kit'
-import { printProof, type CardFinish } from './cardFinish'
+import { printableEnergy, printProof, type CardFinish } from './cardFinish'
 
 export function Values({
   atk,
@@ -43,9 +43,13 @@ export function Tile({
   const { kind, faction, rarity } = card
   // A cosmetic proof is only active through an explicit preview link.
   // The three existing gameplay rarities do not imply a five-tier badge.
-  const { tag } = finish ?? printProof
+  const { tag, frame, energy } = finish ?? printProof
+  const bolts = kind === 'unit' ? printableEnergy(energy) : undefined
   return (
-    <span className={['tile', kind, faction, rarity, hand ? 'compact' : ''].join(' ')}>
+    <span
+      className={['tile', kind, faction, rarity, hand ? 'compact' : ''].join(' ')}
+      data-frame={kind === 'unit' ? frame : undefined}
+    >
       <span className="tile-paint">
         <Art card={card} />
       </span>
@@ -63,6 +67,13 @@ export function Tile({
           <span className="kind-name">{kind === 'spell' ? 'Bài Phép' : 'Bài Bẫy'}</span>
         )}
       </span>
+      {bolts && (
+        <span className="energy-rail" role="img" aria-label={'Cấp năng lượng ' + bolts}>
+          {Array.from({ length: bolts }, (_, index) => (
+            <i key={index} />
+          ))}
+        </span>
+      )}
       {tag && <span className="card-tag" data-tag={tag} role="img" aria-label={'Huy hiệu ' + tag} />}
       {count !== undefined && <span className="tile-count">×{count}</span>}
     </span>
