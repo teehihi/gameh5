@@ -19,6 +19,13 @@ function offline(): Plugin {
             .replaceAll('\\', '/'),
         )
         .sort()
+      // Source packs stay in assets/. Fail closed on accidental additions
+      // instead of silently shipping a 76 MB development archive offline.
+      const master = files.find(
+        (path) =>
+          /(^|\/)card-art-source\/|\.zip$|\.png$/i.test(path) && !/^ui\/icon-(192|512)\.png$/.test(path),
+      )
+      if (master) throw new Error('Unexpected source asset in the offline build: ' + master)
       const worker = readFileSync('scripts/service-worker.js', 'utf8')
       const hash = createHash('sha256').update(worker)
       for (const file of files) hash.update(file).update(readFileSync(join(out, file)))

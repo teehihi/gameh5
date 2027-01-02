@@ -4,6 +4,7 @@ import { catalog, schools, type Card } from '../engine/catalog'
 import { cardType, condition, effectText, rarityText } from '../engine/text'
 import { cardOrigin } from '../engine/realms'
 import { Art, Mark, Modal } from './kit'
+import { printProof, type CardFinish } from './cardFinish'
 
 export function Values({
   atk,
@@ -28,36 +29,42 @@ export function Values({
   )
 }
 
-export function Tile({ card, hand = false, count }: { card: Card; hand?: boolean; count?: number }) {
+export function Tile({
+  card,
+  hand = false,
+  count,
+  finish,
+}: {
+  card: Card
+  hand?: boolean
+  count?: number
+  finish?: CardFinish
+}) {
   const { kind, faction, rarity } = card
+  // A cosmetic proof is only active through an explicit preview link.
+  // The three existing gameplay rarities do not imply a five-tier badge.
+  const { tag } = finish ?? printProof
   return (
     <span className={['tile', kind, faction, rarity, hand ? 'compact' : ''].join(' ')}>
       <span className="tile-paint">
         <Art card={card} />
       </span>
       <span className="tile-frame" />
-      <span className="type-badge" aria-label={cardType(card)}>
-        <Mark name={kind} />
-      </span>
-      {!hand && count === undefined && (
-        <span className="tile-school">
-          <Mark name={faction} />
-        </span>
-      )}
-      {count !== undefined && <span className="tile-count">×{count}</span>}
-      <span className={'rarity ' + rarity} aria-label={rarityText[rarity]}>
-        {Array.from({ length: rarity === 'legend' ? 3 : rarity === 'rare' ? 2 : 1 }, (_, i) => (
-          <Mark key={i} name="rare" />
-        ))}
-      </span>
       <span className="tile-label">
-        <span className="tile-name">{card.name}</span>
+        <span className="tile-name" style={{ fontSize: Math.min(7.25, 124 / card.name.length) + 'cqw' }}>
+          {card.name}
+        </span>
+        <span className="type-badge" aria-label={cardType(card)}>
+          <Mark name={kind} />
+        </span>
         {kind === 'unit' ? (
           <Values atk={card.atk} def={card.def} />
         ) : (
-          <span className="kind-name">{cardType(card)}</span>
+          <span className="kind-name">{kind === 'spell' ? 'Bài Phép' : 'Bài Bẫy'}</span>
         )}
       </span>
+      {tag && <span className="card-tag" data-tag={tag} role="img" aria-label={'Huy hiệu ' + tag} />}
+      {count !== undefined && <span className="tile-count">×{count}</span>}
     </span>
   )
 }

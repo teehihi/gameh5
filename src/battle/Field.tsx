@@ -115,10 +115,6 @@ export function Ranks({
               <span className="unit-shade" />
               <span className="stance-icon">{dir ? <Swords /> : <Shield />}</span>
               {exhausted && <span className="spent-label">Đã đánh</span>}
-              <span className="unit-seal" aria-hidden="true">
-                <Mark name={c.faction} />
-                {c.rarity !== 'common' && <Mark name="rare" />}
-              </span>
               <span className="unit-name">{c.name}</span>
               <Values atk={atk} def={def} active={u.stance} />
             </span>

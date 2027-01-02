@@ -201,12 +201,6 @@
   max-height: 30%;
   padding-bottom: 1%;
 }
-.arena .unit-seal {
-  right: 2%;
-  top: 3%;
-  font-size: clamp(8px, 9.8cqw, 15px);
-  padding: 0.15em 0.2em;
-}
 .arena .ready-dot {
   right: 4%;
   top: auto;
@@ -297,7 +291,7 @@
 @media (orientation: landscape) and (max-height: 630px) {
   .arena {
     --center: min(66.5vw, 147dvh);
-    --hand-w: min(calc(var(--center) * 0.134), 19dvh);
+    --hand-w: min(calc(var(--center) * 0.134), 15.45dvh);
   }
   .arena .center {
     grid-template-rows: 7.8% 10.8% 1.5% 18.4% 5.8% 18.4% 1.5% 10.8% 2.1% minmax(0, 1fr);
@@ -335,9 +329,6 @@
     width: 18%;
     top: 2%;
     left: 3%;
-  }
-  .arena .unit-seal {
-    font-size: clamp(7.5px, 9.6cqw, 11px);
   }
   .arena .ready-dot {
     width: 16%;
@@ -445,9 +436,6 @@
   }
   .arena .slot-face {
     font-size: 9px;
-  }
-  .arena .unit-seal {
-    font-size: clamp(7px, 10cqw, 10px);
   }
   .arena .tide-line > .next {
     font-size: 7.8px;

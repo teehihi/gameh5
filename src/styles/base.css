@@ -229,6 +229,21 @@ button {
   overflow: hidden;
   container-type: size;
   pointer-events: none;
+  /* Keep the background behind the independent subject. */
+  background-size: cover;
+  background-position: center;
+}
+.art.print-moon {
+  background-image: url('/art/layers/moon.webp');
+}
+.art.print-gear {
+  background-image: url('/art/layers/gear.webp');
+}
+.art.print-wild {
+  background-image: url('/art/layers/wild.webp');
+}
+.art.print-sun {
+  background-image: url('/art/layers/sun.webp');
 }
 .art > i {
   display: block;

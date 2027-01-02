@@ -1,5 +1,5 @@
 {
-  "artwork_status": "SR visual style approved; final tab has a straight left edge flush with card; N/R/SSR/UR pending. No rarity mapping changed.",
+  "artwork_status": "Flat-left badge set. These are display options only. The catalog's 25 common, 15 rare and 4 legend entries have not been remapped.",
   "sr_original": {
     "file": "sr-original.png",
     "sha256": "e7c4cc06d2fe3ad7de6597f2ae4925023c76c371c3eeb514b22445a8f993bbb0",
@@ -8,6 +8,78 @@
       836
     ],
     "mode": "RGBA",
-    "origin": "ImageGen"
-  }
+    "origin": "ImageGen",
+    "library_id": "libfile_62c9910280c0819187ba76bf89bceabc"
+  },
+  "layout_reference": {
+    "file": "GameH5-SR-tab-layout.png",
+    "library_id": "libfile_fe18a0e5c1c08191abeec9442824dbfd"
+  },
+  "styles": [
+    {
+      "text": "N",
+      "file": "n.png",
+      "sha256": "9be7c903fd8109dd0a76a4ffbf1c34fcf52d29f567a0604bdb451509d8c01212",
+      "dimensions": [
+        1983,
+        793
+      ],
+      "mode": "RGBA",
+      "origin": "ImageGen",
+      "description": "Tier N. Dark gunmetal slate enamel with strong light ivory satin silver letter N. Understated polished pale gold border. Single clear smoky quartz diamond at right.",
+      "runtime_crop": "1795x644+116+69"
+    },
+    {
+      "text": "R",
+      "file": "r.png",
+      "sha256": "6bf9533982298fa331ff8838c0b153a22750f531bedcf57ac611162e49d86078",
+      "dimensions": [
+        1983,
+        793
+      ],
+      "mode": "RGBA",
+      "origin": "ImageGen",
+      "description": "Tier R. Deep sapphire-blue enamel with a bright white silver raised R and a single blue sapphire at right, warm antique gold border.",
+      "runtime_crop": "1772x641+130+73"
+    },
+    {
+      "text": "SR",
+      "file": "sr.png",
+      "sha256": "bed3341b6c0f75ae194d94ded170c435f8022a2aab8b623c80db884fe18ad231",
+      "dimensions": [
+        1983,
+        793
+      ],
+      "mode": "RGBA",
+      "origin": "ImageGen",
+      "description": "Violet enamel, raised gold letters and amethyst",
+      "runtime_crop": "1788x643+118+70"
+    },
+    {
+      "text": "SSR",
+      "file": "ssr.png",
+      "sha256": "321d3a1bfa19d163c474e12501f5f7ce0d055d6cec839567d653c5a87c2d7084",
+      "dimensions": [
+        1983,
+        793
+      ],
+      "mode": "RGBA",
+      "origin": "ImageGen",
+      "description": "Tier SSR. Deep crimson ruby red enamel with three large luminous warm gold letters SSR. Make room by condensed bold lettering, no distortion. Sharp diamond ruby gem inside a double gold curl at the right. Don't make the plaque any wider.",
+      "runtime_crop": "1782x638+119+74"
+    },
+    {
+      "text": "UR",
+      "file": "ur.png",
+      "sha256": "109fec1751f6baacd45ac61186593182fc7d781e78c16f81a10e9a8e726cd016",
+      "dimensions": [
+        1983,
+        793
+      ],
+      "mode": "RGBA",
+      "origin": "ImageGen",
+      "description": "Tier UR. Prismatic aurora blue-green and indigo subtly iridescent color-shifting enamel with dominant dark teal, luminous burnished pale yellow gold UR with white gleaming edges and single rainbow opal gem in gold ornament at right. Highest rank, readable restrained luxury.",
+      "runtime_crop": "1798x644+113+69"
+    }
+  ]
 }

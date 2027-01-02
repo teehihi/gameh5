@@ -51,7 +51,11 @@ export function Art({ card, poster = false }: { card: Card; poster?: boolean }) 
     backgroundPosition: (column / 3) * 100 + '% ' + (rows === 1 ? 0 : (100 * row) / (rows - 1)) + '%',
   } as CSSProperties
   return (
-    <span aria-hidden="true" data-art={card.id} className={'art ' + sheet + (poster ? ' poster' : '')}>
+    <span
+      aria-hidden="true"
+      data-art={card.id}
+      className={'art print-' + card.faction + ' ' + sheet + (poster ? ' poster' : '')}
+    >
       <i style={style} />
     </span>
   )

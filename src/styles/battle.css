@@ -1772,9 +1772,6 @@ button.hand-total::after {
     align-items: center;
     padding-top: 1.6dvh;
   }
-  .hand-card .tile {
-    aspect-ratio: 4/5;
-  }
   .hand-card + .hand-card {
     margin-left: 0.58vw;
   }

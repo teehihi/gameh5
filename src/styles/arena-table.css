@@ -202,29 +202,6 @@
   max-height: 46%;
   border: 1px solid #e7bc7d9c;
 }
-.unit-seal {
-  position: absolute;
-  right: 44.5%;
-  top: 4%;
-  padding: 0.16em 0.28em;
-  display: flex;
-  align-items: center;
-  gap: 0.18em;
-  font-size: clamp(9px, 7.8cqw, 15px);
-  background: #142a2be8;
-  border: 1px solid #c7ad7d9e;
-  color: var(--accent);
-}
-.unit-seal .mark {
-  width: 1em;
-  height: 1em;
-}
-.rank-rare .unit-seal .mark + .mark {
-  color: #a1dfd2;
-}
-.rank-legend .unit-seal .mark + .mark {
-  color: #f8d38e;
-}
 .arena .unit-slot .spent-label {
   right: auto;
   left: 3%;
@@ -436,7 +413,7 @@
 @media (orientation: landscape) and (max-height: 630px) {
   .arena {
     --center: min(59vw, 133dvh);
-    --hand-w: min(calc(var(--center) * 0.174), 19.4dvh);
+    --hand-w: min(calc(var(--center) * 0.174), 15.45dvh);
     --margin: max(1.35vw, env(safe-area-inset-left), env(safe-area-inset-right));
   }
   .arena .center {
@@ -469,11 +446,6 @@
     padding-bottom: 1%;
     font-size: 0.9rem;
   }
-  .arena .unit-seal {
-    top: 4%;
-    font-size: clamp(7px, 6.5cqw, 10px);
-    padding: 0.08em 0.2em;
-  }
   .arena .spent-label {
     font-size: max(8px, 7.7cqw);
   }
@@ -497,15 +469,6 @@
   .arena .hand-scroll {
     padding-block: 0.2dvh 0.9dvh;
     inset: -0.8dvh -1vw 0;
-  }
-  .arena .hand-card .tile {
-    aspect-ratio: 1/1.12;
-  }
-  .arena .hand-card .tile-name {
-    font-size: max(8px, 11.5cqw);
-  }
-  .arena .hand-card .tile .stats {
-    font-size: max(9px, 12cqw);
   }
   .arena .hand-card + .hand-card {
     margin-inline-start: 0.6vw;
@@ -609,9 +572,6 @@
   }
   .arena .unit-face .stance-icon {
     left: 3%;
-  }
-  .arena .unit-seal {
-    padding: 0.08em 0.12em;
   }
 }
 @media (orientation: landscape) and (max-height: 365px) {

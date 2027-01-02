@@ -355,7 +355,4 @@
   .chapter-cards {
     gap: 0.4rem;
   }
-  .chapter-content .tile-name {
-    font-size: clamp(8px, 12cqw, 13px);
-  }
 }

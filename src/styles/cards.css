@@ -1,22 +1,20 @@
-/* A 200 × 280 print. The illustration, title stock and stat line follow
-   the same cuts as the three vector plates, even in shorter hand cards. */
+/* L08 layered print. Distances are fractions of the trimmed outer bezel. */
 .unit {
   --kind: #f7d48a;
   --edge: #cda15c;
-  --plate: #142f31;
+  --plate: #3c1914;
 }
 .spell {
-  --kind: #99ead2;
+  --kind: #a8f5cd;
   --edge: #45b999;
   --plate: #0c514c;
 }
 .trap {
-  --kind: #ffb48a;
-  --edge: #e27551;
-  --plate: #862e25;
+  --kind: #edc6ff;
+  --edge: #bf86dc;
+  --plate: #47205c;
 }
 .tile {
-  --paper: #f9e9c2;
   display: block;
   position: relative;
   width: 100%;
@@ -24,153 +22,114 @@
   isolation: isolate;
   container-type: inline-size;
   color: #fff7de;
-  overflow: hidden;
-  border-radius: 3.5% / 2.5%;
-  background: var(--plate);
   user-select: none;
+  line-height: 1;
+  font-family: 'Be Vietnam Pro', sans-serif;
 }
-.tile-paint,
-.tile-frame,
-.tile-label {
+.tile > * {
   position: absolute;
-  inset: 0;
   pointer-events: none;
 }
 .tile-paint {
-  inset: 1.5% 2% 34.9%;
+  inset: 16.3% 3.7% 19.9%;
+  overflow: hidden;
+}
+.tile-frame,
+.tile-label {
+  inset: 0;
 }
 .tile-frame {
   background-size: 100% 100%;
-  z-index: 2;
 }
 .tile.unit .tile-frame {
-  background-image: url('/ui/frame-unit.svg');
+  background-image: url('/art/layers/unit.webp');
 }
 .tile.spell .tile-frame {
-  background-image: url('/ui/frame-spell.svg');
+  background-image: url('/art/layers/spell.webp');
 }
 .tile.trap .tile-frame {
-  background-image: url('/ui/frame-trap.svg');
+  background-image: url('/art/layers/trap.webp');
 }
+.tile-name,
 .type-badge,
-.tile-school,
 .tile-count,
-.rarity {
+.kind-name,
+.tile .stats {
   position: absolute;
   display: grid;
   place-items: center;
-  z-index: 3;
-}
-/* The kind is encoded in both the cut of the pennant and its symbol. */
-.type-badge {
-  top: 1.55%;
-  left: 6.8%;
-  width: 18.5%;
-  aspect-ratio: 0.8;
-  clip-path: polygon(0 0, 100% 0, 100% 77%, 50% 100%, 0 77%);
-  color: var(--kind);
-  background: var(--kind);
-}
-.spell .type-badge {
-  clip-path: none;
-  border-radius: 0 0 50% 50% / 0 0 36% 36%;
-}
-.trap .type-badge {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 81%, 0 100%);
-}
-.type-badge::before {
-  content: '';
-  position: absolute;
-  inset: 0 5% 5%;
-  clip-path: inherit;
-  border-radius: inherit;
-  background: var(--plate);
-}
-.type-badge .mark {
-  width: 72%;
-  height: 58%;
-  translate: 0 -14%;
-}
-.spell .type-badge .mark {
-  translate: 0 -6%;
-}
-.tile-school,
-.tile-count {
-  right: 5.5%;
-  top: 4%;
-  width: 14.5%;
-  aspect-ratio: 1;
-  background: var(--paper);
-  color: var(--deep);
-  outline: 0.65cqw solid currentColor;
-  outline-offset: -1.35cqw;
-}
-.tile-school .mark {
-  width: 72%;
-  height: 72%;
-}
-.tile-count {
-  aspect-ratio: auto;
-  width: 23%;
-  background: var(--plate);
-  color: #fff8d9;
-  font-size: 10cqw;
-  font-weight: 700;
-  line-height: 1.6;
-  outline-color: var(--kind);
-}
-.rarity {
-  top: 65%;
-  left: 50%;
-  height: 7.5%;
-  transform: translate(-50%, -50%);
-  grid-auto-flow: column;
-  gap: 0.35cqw;
-  color: #e5d4b4;
-  background: #152d30;
-  padding-inline: 6.2cqw;
-  clip-path: polygon(0 50%, 5cqw 0, calc(100% - 5cqw) 0, 100% 50%, calc(100% - 5cqw) 100%, 5cqw 100%);
-}
-.rarity .mark {
-  width: 6.6cqw;
-  height: 6.6cqw;
-}
-.rarity.rare {
-  color: #88e6d9;
-}
-.rarity.legend {
-  background: #7b321e;
-  color: #ffde80;
-}
-.rarity.legend .mark:nth-child(2) {
-  width: 8.3cqw;
-  height: 8.3cqw;
-}
-.tile-label {
-  top: 65%;
-  background: linear-gradient(90deg, #e2c690, var(--paper) 20% 80%, #e2c690) top / 100% 60% no-repeat;
-  display: grid;
-  grid-template-rows: 60% 34%;
-  justify-items: center;
-  align-items: center;
-  line-height: 1;
 }
 .tile-name {
-  padding-top: 3cqw;
-  color: #15272a;
+  left: 9%;
+  width: 77%;
+  top: 1.4%;
+  height: 9.4%;
+  color: #fff8e2;
   text-align: center;
-  font: 700 9.25cqw/1.16 var(--display);
-  letter-spacing: -0.027em;
-  text-wrap: balance;
-  max-width: 83%;
-  z-index: 3;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0.3cqw 0.7cqw #000;
+}
+.type-badge {
+  top: 3.2%;
+  right: 5.5%;
+  width: 9.3%;
+  aspect-ratio: 1;
+  color: var(--kind);
+  background: var(--plate);
+  border: 0.48cqw solid var(--kind);
+  border-radius: 50%;
+}
+.type-badge .mark {
+  width: 80%;
+  height: 80%;
+}
+.tile-count {
+  right: 4.4%;
+  bottom: 20.5%;
+  min-width: 23%;
+  font-size: 10cqw;
+  font-weight: 700;
+  line-height: 1.48;
+  background: var(--plate);
+  color: #fff8d9;
+  box-shadow: inset 0 0 0 0.75cqw var(--kind);
+  border-radius: 2cqw;
+}
+.card-tag {
+  top: 20.8%;
+  left: 0;
+  width: 24.9%;
+  aspect-ratio: 2.5;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 0.4cqw 0.5cqw #1509178c);
+}
+.card-tag[data-tag='N'] {
+  background-image: url('/art/layers/tag-n.webp');
+}
+.card-tag[data-tag='R'] {
+  background-image: url('/art/layers/tag-r.webp');
+}
+.card-tag[data-tag='SR'] {
+  background-image: url('/art/layers/tag-sr.webp');
+}
+.card-tag[data-tag='SSR'] {
+  background-image: url('/art/layers/tag-ssr.webp');
+}
+.card-tag[data-tag='UR'] {
+  background-image: url('/art/layers/tag-ur.webp');
 }
 .kind-name {
-  font-size: 9.55cqw;
-  font-weight: 600;
-  letter-spacing: 0.012em;
-  color: #fff0cd;
+  top: 80.4%;
+  width: 100%;
+  height: 17.4%;
+  color: #fff4d7;
+  font-weight: 700;
+  font-size: 11.5cqw;
+  text-shadow: 0 0.6cqw 0.55cqw #170f16;
 }
+
 .stats {
   display: flex;
   align-items: center;
@@ -197,88 +156,46 @@
   color: #87dcdc;
 }
 .tile .stats {
-  font-size: 10.7cqw;
-  letter-spacing: -0.03em;
-  justify-content: space-between;
-  width: 88%;
+  grid-template-columns: 1fr 1fr;
+  top: 81.1%;
+  left: 4%;
+  width: 92%;
+  height: 16.3%;
+  font-size: 9.9cqw;
+  letter-spacing: -0.035em;
+  color: #fff8e4;
   gap: 0;
 }
 .tile .stats > span {
+  flex-direction: column;
   justify-content: center;
-  width: 45%;
+  font-weight: 700;
+  gap: 0.15em;
+  line-height: 1.04;
 }
 .tile .stats .mark {
-  width: 0.98em;
-  height: 0.98em;
+  display: none;
 }
-/* Small faces reserve the full strip for two readable lines of type.
-   Rarity moves to the free corner in a hand; all cards there share a faction. */
-.compact .tile-name {
-  font:
-    600 10.6cqw/1.1 'Be Vietnam Pro',
-    sans-serif;
-  padding-top: 0;
-  max-width: 87%;
+.tile .stats > span::before {
+  color: #f4d092;
+  font-size: 5.55cqw;
+  letter-spacing: 0.025em;
 }
-.compact .rarity {
-  left: auto;
-  top: 3.5%;
-  right: 5.5%;
-  transform: none;
-  padding-inline: 4cqw;
-  clip-path: polygon(0 50%, 3cqw 0, 100% 0, 100% 100%, 3cqw 100%);
+.tile .stats .atk::before {
+  content: 'ATK';
 }
-.compact .type-badge {
-  width: 21%;
+.tile .stats .def::before {
+  content: 'DEF';
 }
 @container (max-width: 100px) {
   .tile .stats {
-    font-size: 12.1cqw;
-    letter-spacing: -0.04em;
-    width: 91%;
-  }
-  .tile .stats .mark {
-    width: 0.78em;
+    font-size: 12.6cqw;
   }
   .tile .stats > span {
-    gap: 0;
+    gap: 0.06em;
   }
-  .tile .kind-name {
-    font-size: 10.9cqw;
-    letter-spacing: -0.015em;
-  }
-  .compact .tile-frame {
-    background-size: 0 0;
-    box-shadow:
-      inset 0 0 0 1.1cqw #142828,
-      inset 0 0 0 2.6cqw var(--edge);
-  }
-  .compact .tile-paint {
-    bottom: 40%;
-  }
-  .compact .tile-label {
-    top: 60%;
-    background: linear-gradient(var(--paper) 61%, transparent 61%);
-    grid-template-rows: 61% 34%;
-  }
-  .compact .tile-name {
-    max-width: 93%;
-    letter-spacing: -0.028em;
-    font-size: max(7.4px, 12.2cqw);
-    line-height: 1.08;
-  }
-  .compact .stats,
-  .compact .kind-name {
-    font-size: max(8.5px, 13cqw);
-    line-height: 1;
-  }
-  .compact .stats > span {
-    width: 48%;
-  }
-}
-@container (max-width: 62px) {
-  .compact .stats > span {
-    transform: scaleX(0.85);
+  .tile .stats > span::before {
+    font-size: 6.9cqw;
   }
 }
 .tile-button,

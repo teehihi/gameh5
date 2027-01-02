@@ -1,13 +1,18 @@
 // Offline art step only. Keeps the original paintings out of the app bundle.
-// Usage: npx tsx scripts/pack-art.ts /path/to/square-pngs [output directory]
+// Usage: npx tsx scripts/pack-art.ts [art directory] [output directory]
 // Requires ImageMagick 7 with WebP. No external assets or downloads.
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { cards, factions, type Card } from '../src/engine/catalog'
 
-const source = process.argv[2]
-if (!source) throw new Error('Cần thư mục tranh gốc, mỗi ảnh vuông đặt tên theo mã lá <id>.png.')
+const source = resolve(process.argv[2] ?? 'assets/card-art-source/art')
+const manifest: {
+  artworks: Array<{ id: string; sha256: string; bounds_at_alpha_16: number[] }>
+} = JSON.parse(readFileSync(resolve(source, '../manifest.json'), 'utf8'))
+const entries = new Map(manifest.artworks.map((entry) => [entry.id, entry]))
+if (entries.size !== cards.length) throw new Error('Sai số lượng lá trong bộ tranh')
 const destination = resolve(process.argv[3] ?? 'public/art')
 const cell = { captains: 512, companions: 448, allies: 448, rites: 416 }
 const names = Object.keys(cell) as Card['art']['sheet'][]
@@ -15,6 +20,10 @@ const input = (c: Card) => resolve(source, c.id + '.png')
 
 for (const c of cards) {
   if (!existsSync(input(c))) throw new Error('Thiếu ' + input(c))
+  const digest = createHash('sha256')
+    .update(readFileSync(input(c)))
+    .digest('hex')
+  if (entries.get(c.id)?.sha256 !== digest) throw new Error('Sai bản gốc ' + c.id)
 }
 const sizes = execFileSync('magick', ['identify', '-ping', '-format', '%w %h\n', ...cards.map(input)], {
   encoding: 'utf8',
@@ -37,16 +46,29 @@ for (const name of names) {
     for (let column = 0; column < factions.length; column++) {
       const c = sheet.find((c) => c.art.column === column && c.art.row === row)
       if (!c) throw new Error('Ô trống ' + [name, row, column].join('/'))
+      // Fit the entire subject into the window. A small transparent bleed
+      // keeps neighbouring cells safe at fractional device-pixel ratios.
+      const [x, y, right, bottom] = entries.get(c.id)!.bounds_at_alpha_16
+      const fit = Math.round(side * 0.926)
       args.push(
         '(',
         input(c),
+        '-crop',
+        right - x + 'x' + (bottom - y) + '+' + x + '+' + y,
+        '+repage',
         '-colorspace',
         'sRGB',
         '-alpha',
-        'off',
+        'on',
         '-filter',
         'Lanczos',
         '-resize',
+        fit + 'x' + fit,
+        '-background',
+        'none',
+        '-gravity',
+        'center',
+        '-extent',
         side + 'x' + side,
         ')',
       )
@@ -59,7 +81,7 @@ for (const name of names) {
     '-append',
     '-strip',
     '-quality',
-    '80',
+    '86',
     '-define',
     'webp:method=6',
     file,
